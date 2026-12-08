@@ -1,0 +1,57 @@
+﻿using Python.Runtime;
+
+namespace CarlaAPI;
+
+public sealed class Actor(PyObject pythonObject) : PythonObject(pythonObject)
+{
+    // Instance variables
+    public Dictionary<object, ActorAttribute> Attributes => GetProperty<Dictionary<object, ActorAttribute>>("attributes")!;
+    public int Id => GetProperty<int>("id");
+    public bool IsAlive => GetProperty<bool>("is_alive");
+    public Actor Parent => GetProperty<Actor>("parent")!;
+    public string SemanticTags => GetProperty<string>("semantic_tags")!;
+    public string TypeId => GetProperty<string>("type_id")!;
+
+    // Getter / setter pair
+    public Vector3D Acceleration => Invoke<Vector3D>("get_acceleration")!;
+    public Vector3D AngularVelocity
+    {
+        get => Invoke<Vector3D>("get_angular_velocity")!;
+        set => Invoke("set_target_angular_velocity", value);
+    }
+    public Location Location
+    {
+        get => Invoke<Location>("get_location")!;
+        set => Invoke("set_location", value);
+    }
+    public Transform Transform
+    {
+        get => Invoke<Transform>("get_transform")!;
+        set => Invoke("set_transform", value);
+    }
+    public Vector3D Velocity
+    {
+        get => Invoke<Vector3D>("get_velocity")!;
+        set => Invoke("set_target_velocity", value);
+    }
+    public World World => Invoke<World>("get_world")!;
+
+    // Methods
+    public void SetEnableGravity(bool enableGravity) => Invoke("set_enable_gravity", enableGravity);
+    public void SetSimulatePhysics(bool simulatePhysics) => Invoke("set_simulate_physics", simulatePhysics);
+
+    public void AddAngularImpulse(Vector3D impulse) => Invoke("add_angular_impulse", impulse);
+    public void AddForce(Vector3D force) => Invoke("add_force", force);
+    public void AddImpulse(Vector3D impulse) => Invoke("add_impulse", impulse);
+    public void AddTorque(Vector3D torque) => Invoke("add_torque", torque);
+    public void OpenDoor(VehicleDoor door) => Invoke("open_door", door);
+    public void CloseDoor(VehicleDoor door) => Invoke("close_door", door);
+    public void DisableConstantVelocity() => Invoke("disable_constant_velocity");
+    public void EnableConstantVelocity(Vector3D velocity) => Invoke("enable_constant_velocity", velocity);
+    public void ShowDebugTelemetry(bool show) => Invoke("show_debug_telemetry", show);
+
+    public void Destroy() => Invoke("destroy");
+    // missed: enable_chrono_physics
+
+    public override string ToString() => $"<Actor: {Id} ({TypeId})>";
+}
