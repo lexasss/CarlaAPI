@@ -3,8 +3,19 @@ using System.Collections;
 
 namespace CarlaAPI;
 
-public sealed class ActorList(PyObject pythonObject) : PythonObject(pythonObject), IReadOnlyList<Actor>
+public sealed class ActorList : PythonObject, IReadOnlyList<Actor>
 {
+    public ActorList(PyObject pythonObject) : base(pythonObject) { }
+    public ActorList() : base(PythonUtils.Create("ActorList")) { }
+
+    public List<Actor> Filter(string wildcardPattern) =>
+        Invoke<List<Actor>>("filter", wildcardPattern) ?? [];
+
+    public Actor? Find(string id) =>
+        Invoke<Actor>("find", id);
+
+    #region IReadOnlyList
+
     public int Count
     {
         get
@@ -21,7 +32,7 @@ public sealed class ActorList(PyObject pythonObject) : PythonObject(pythonObject
             var managed = PythonUtils.ToManaged(PythonObj);
             if (managed is not IEnumerable enumerable)
             {
-                throw new InvalidOperationException("The Carla actor list cannot be indexed.");
+                throw new InvalidOperationException("The list cannot be indexed.");
             }
 
             var list = enumerable.Cast<object?>().ToList();
@@ -44,12 +55,6 @@ public sealed class ActorList(PyObject pythonObject) : PythonObject(pythonObject
             return new Actor(PyObject.FromManagedObject(item));
         }
     }
-
-    public List<Actor> Filter(string wildcardPattern) =>
-        Invoke<List<Actor>>("filter", wildcardPattern)!;
-
-    public Actor? Find(string id) =>
-        Invoke<Actor>("find", id);
 
     public IEnumerator<Actor> GetEnumerator()
     {
@@ -81,4 +86,6 @@ public sealed class ActorList(PyObject pythonObject) : PythonObject(pythonObject
     }
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    #endregion
 }

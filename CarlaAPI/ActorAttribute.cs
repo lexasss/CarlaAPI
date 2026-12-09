@@ -12,12 +12,15 @@ public enum ActorAttributeType : byte
     Vector = 5,
 }
 
-public sealed class ActorAttribute(PyObject pythonObject) : PythonObject(pythonObject)
+public sealed class ActorAttribute : PythonObject
 {
+    public ActorAttribute(PyObject pythonObject) : base(pythonObject) { }
+    public ActorAttribute() : base(PythonUtils.Create("ActorAttribute")) { }
+
     // Instance variables
-    public string Id => GetProperty<string>("id")!;
+    public string Id => GetProperty<string>("id") ?? string.Empty;
     public bool IsModifiable => GetProperty<bool>("is_modifiable");
-    public List<string> RecommendedValues => GetProperty<List<string>>("recommended_values")!;
+    public List<string> RecommendedValues => GetProperty<List<string>>("recommended_values") ?? [];
     public ActorAttributeType? Type => GetProperty<ActorAttributeType>("type");
 
     // Getter methods
@@ -28,6 +31,10 @@ public sealed class ActorAttribute(PyObject pythonObject) : PythonObject(pythonO
     public string? AsStr => Invoke<string>("as_str");
 
     // Comparison methods
-    public bool Equals(PythonObject other) => Invoke<bool>("__eq__", other);
-    public bool NotEquals(PythonObject other) => Invoke<bool>("__ne__", other);
+    public bool Equals(ActorAttribute other) => 
+        Invoke<bool>("__eq__", other);
+    public bool NotEquals(ActorAttribute other) => 
+        Invoke<bool>("__ne__", other);
+    public override string ToString() =>
+        Invoke<string>("__str__") ?? $"<ActorAttribute: {Id}>";
 }

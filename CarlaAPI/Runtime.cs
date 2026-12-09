@@ -6,7 +6,7 @@ public static class Runtime
 {
     public static bool IsInitialized => _initialized;
 
-    public static PyObject Module
+    public static PyObject Carla
     {
         get
         {
@@ -14,6 +14,17 @@ public static class Runtime
                 throw new InvalidOperationException("The Python module is not initialized.");
 
             return _carlaModule ?? throw new InvalidOperationException("The Carla module is not initialized.");
+        }
+    }
+
+    public static PyObject Builtins
+    {
+        get
+        {
+            if (!PythonEngine.IsInitialized)
+                throw new InvalidOperationException("The Python module is not initialized.");
+
+            return _builtinsModule ?? throw new InvalidOperationException("The Builtins module is not initialized.");
         }
     }
 
@@ -45,6 +56,10 @@ public static class Runtime
             {
                 dynamic sys = Py.Import("sys");
                 sys.path.append(eggPath);
+
+                //Py.Import("sys").GetAttr("path").GetAttr("append").Invoke(new PyString(eggPath));
+
+                _builtinsModule = Py.Import("builtins");
                 _carlaModule = Py.Import("carla");
             }
             _initialized = true;
@@ -79,6 +94,7 @@ public static class Runtime
     private static readonly Lock SyncRoot = new();
     private static bool _initialized;
     private static PyObject? _carlaModule;
+    private static PyObject? _builtinsModule;
 
     #endregion
 }

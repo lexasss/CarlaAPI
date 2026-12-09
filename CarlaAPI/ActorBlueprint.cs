@@ -2,11 +2,14 @@
 
 namespace CarlaAPI;
 
-public sealed class ActorBlueprint(PyObject pythonObject) : PythonObject(pythonObject)
+public sealed class ActorBlueprint : PythonObject
 {
+    public ActorBlueprint(PyObject pythonObject) : base(pythonObject) { }
+    public ActorBlueprint() : base(PythonUtils.Create("ActorBlueprint")) { }
+
     // Instance variables
-    public string Id => GetProperty<string>("id")!;
-    public List<string> Tags => GetProperty<List<string>>("tags")!;
+    public string Id => GetProperty<string>("id") ?? string.Empty;
+    public List<string> Tags => GetProperty<List<string>>("tags") ?? [];
 
     // Methods
     public bool HasAttribute(string id) =>
@@ -26,7 +29,9 @@ public sealed class ActorBlueprint(PyObject pythonObject) : PythonObject(pythonO
         Invoke("set_attribute", id, value);
 
     // Dunder methods
-    public int Length => Invoke<int>("__len__");
+    public int Length => 
+        Invoke<int>("__len__");
 
-    public override string ToString() => Invoke<string>("__str__") ?? $"<ActorBlueprint: {Id}>";
+    public override string ToString() => 
+        Invoke<string>("__str__") ?? $"<ActorBlueprint: {Id}>";
 }

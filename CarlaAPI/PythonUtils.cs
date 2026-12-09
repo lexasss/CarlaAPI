@@ -7,6 +7,28 @@ public static class PythonUtils
 {
     public static PyObject NoneValue => PythonEngine.Eval("None");
 
+    public static PyObject Create(string className, params PyObject[] args)
+    {
+        if (!Runtime.IsInitialized)
+            throw new InvalidOperationException("The Python runtime or Carla module is not initialized.");
+
+        using (Py.GIL())
+        {
+            var constructor = Runtime.Carla.GetAttr(className);
+            return constructor.Invoke(args);
+        }
+    }
+
+    public static T? CreateStatic<T>(string memberName) where T : PythonObject
+    {
+        using (Py.GIL())
+        {
+            using var cls = Runtime.Carla.GetAttr(nameof(T));
+            using var memeber = cls.GetAttr(memberName);
+            return Convert<T>(memeber);
+        }
+    }
+
     public static PyObject ToPython(object? value)
     {
         if (value is null)
@@ -92,6 +114,16 @@ public static class PythonUtils
         }
 
         return pythonArgs;
+    }
+
+    public static PyObject ToPyBool(bool value)
+    {
+        using (Py.GIL())
+        {
+            return Runtime.Builtins
+                .GetAttr("bool")
+                .Invoke([new PyInt(value ? 1 : 0)]);
+        }
     }
 
     public static object? ToManaged(PyObject? pythonObject)

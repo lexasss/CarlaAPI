@@ -3,8 +3,18 @@ using System.Collections;
 
 namespace CarlaAPI;
 
-public sealed class BlueprintLibrary(PyObject pythonObject) : PythonObject(pythonObject), IReadOnlyList<ActorBlueprint>
+public sealed class BlueprintLibrary : PythonObject, IReadOnlyList<ActorBlueprint>
 {
+    public BlueprintLibrary(PyObject pythonObject) : base(pythonObject) { }
+    public BlueprintLibrary() : base(PythonUtils.Create("BlueprintLibrary")) { }
+
+    public BlueprintLibrary? Filter(string wildcardPattern) =>
+        Invoke<BlueprintLibrary>("filter", wildcardPattern);
+    public ActorBlueprint? Find(string id) =>
+        Invoke<ActorBlueprint>("find", id);
+
+    #region IReadOnlyList
+
     public int Count
     {
         get
@@ -21,7 +31,7 @@ public sealed class BlueprintLibrary(PyObject pythonObject) : PythonObject(pytho
             var managed = PythonUtils.ToManaged(PythonObj);
             if (managed is not IEnumerable enumerable)
             {
-                throw new InvalidOperationException("The Carla actor blueprint list cannot be indexed.");
+                throw new InvalidOperationException("The list cannot be indexed.");
             }
 
             var list = enumerable.Cast<object?>().ToList();
@@ -44,10 +54,6 @@ public sealed class BlueprintLibrary(PyObject pythonObject) : PythonObject(pytho
             return new ActorBlueprint(PyObject.FromManagedObject(item));
         }
     }
-
-    public BlueprintLibrary Filter(string wildcardPattern) =>
-        Invoke<BlueprintLibrary>("filter", wildcardPattern)!;
-    public ActorBlueprint? Find(string id) => Invoke<ActorBlueprint>("find", id);
 
     public IEnumerator<ActorBlueprint> GetEnumerator()
     {
@@ -79,4 +85,6 @@ public sealed class BlueprintLibrary(PyObject pythonObject) : PythonObject(pytho
     }
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    #endregion
 }
