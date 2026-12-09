@@ -21,10 +21,9 @@ internal class Program
             using var client = new CarlaAPI.Client(CARLA_IP, CARLA_PORT);
 
             Console.WriteLine($"CARLA client created, connect on {CARLA_IP}:{CARLA_PORT}");
-            Console.WriteLine($"The map is {client.GetTownName().ToUpper()}");
 
-            var world = client.GetWorld();
-            Console.WriteLine($"World: {world.GetName()}");
+            using var world = client.World;
+            Console.WriteLine($"The map is '{world.Map.Name}'");
 
             var actors = world.GetActors();
 
