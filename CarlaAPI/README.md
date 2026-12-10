@@ -1,29 +1,22 @@
 # CARLA simulator Python API wrapper for C# .NET
 
-List of classes and enums:
+List of classes:
 
 - Actor
 - ActorAttribute
-- ActorAttributeType
 - ActorBlueprint
 - ActorList
 - ActorSnapshot
 - ActorState
-- AttachmentType
 - BlueprintLibrary
 - BoundingBox
-- CityObjectLabel
 - Client
-- ClientSideSensor
 - CollisionEvent
 - Color
-- ColorConverter
-- DReyeVREvent
 - DVSEvent
 - DVSEventArray
 - DebugHelper
 - EnvironmentObject
-- FakeImage
 - FloatColor
 - GearPhysicsControl
 - GeoLocation
@@ -33,25 +26,15 @@ List of classes and enums:
 - Junction
 - LabelledPoint
 - Landmark
-- LandmarkOrientation
-- LandmarkType
-- LaneChange
 - LaneInvasionEvent
-- LaneInvasionSensor
 - LaneMarking
-- LaneMarkingColor
-- LaneMarkingType
-- LaneType
 - LidarDetection
 - LidarMeasurement
 - Light
-- LightGroup
 - LightManager
 - LightState
 - Location
 - Map
-- MapLayer
-- MaterialParameter
 - ObstacleDetectionEvent
 - OpendriveGenerationParameters
 - OpticalFlowImage
@@ -65,12 +48,10 @@ List of classes and enums:
 - SemanticLidarMeasurement
 - Sensor
 - SensorData
-- ServerSideSensor
 - TextureColor
 - TextureFloatColor
 - Timestamp
 - TrafficLight
-- TrafficLightState
 - TrafficManager
 - TrafficSign
 - Transform
@@ -78,10 +59,7 @@ List of classes and enums:
 - Vector3D
 - Vehicle
 - VehicleControl
-- VehicleDoor
-- VehicleLightState
 - VehiclePhysicsControl
-- VehicleWheelLocation
 - Walker
 - WalkerAIController
 - WalkerBoneControlIn
@@ -93,3 +71,31 @@ List of classes and enums:
 - World
 - WorldSettings
 - WorldSnapshot
+
+List of enums:
+
+- ActorAttributeType
+- AttachmentType
+- CityObjectLabel
+- ColorConverter
+- LandmarkOrientation
+- LandmarkType
+- LaneChange
+- LaneMarkingColor
+- LaneMarkingType
+- LaneType
+- LightGroup
+- MapLayer
+- MaterialParameter
+- TrafficLightState
+- VehicleDoor
+- VehicleLightState
+- VehicleWheelLocation
+
+List of not implemented classes (classed esiting in Python library but not visible in API docs)
+
+- ClientSideSensor
+- DReyeVREvent
+- FakeImage
+- LaneInvasionSensor
+- ServerSideSensor

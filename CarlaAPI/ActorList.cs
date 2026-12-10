@@ -8,8 +8,8 @@ public sealed class ActorList : PythonObject, IReadOnlyList<Actor>
     public ActorList(PyObject pythonObject) : base(pythonObject) { }
     public ActorList() : base(Create("ActorList")) { }
 
-    public List<Actor> Filter(string wildcardPattern) =>
-        Invoke<List<Actor>>("filter", wildcardPattern) ?? [];
+    public IReadOnlyList<Actor> Filter(string wildcardPattern) =>
+        Invoke<IReadOnlyList<Actor>>("filter", wildcardPattern) ?? [];
 
     public Actor? Find(string id) =>
         Invoke<Actor>("find", id);

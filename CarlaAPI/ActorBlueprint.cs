@@ -9,7 +9,7 @@ public sealed class ActorBlueprint : PythonObject
 
     // Instance variables
     public string Id => GetProperty<string>("id") ?? string.Empty;
-    public List<string> Tags => GetProperty<List<string>>("tags") ?? [];
+    public IReadOnlyList<string> Tags => GetProperty<IReadOnlyList<string>>("tags") ?? [];
 
     // Methods
     public bool HasAttribute(string id) =>

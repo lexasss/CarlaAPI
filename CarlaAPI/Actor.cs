@@ -2,18 +2,29 @@
 
 namespace CarlaAPI;
 
+public enum ActorState
+{
+    Invalid,
+    Active,
+    Dormant
+}
+
 public class Actor : PythonObject
 {
     public Actor(PyObject pythonObject) : base(pythonObject) { }
     public Actor() : base(Create("Actor")) { }
 
     // Instance variables
+    public ActorState ActorState => GetProperty<ActorState>("actor_state");
     public Dictionary<object, ActorAttribute> Attributes => 
         GetProperty<Dictionary<object, ActorAttribute>>("attributes")!;
+    public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
     public int Id => GetProperty<int>("id");
+    public bool IsActive => GetProperty<bool>("is_active");
     public bool IsAlive => GetProperty<bool>("is_alive");
+    public bool IsDormant => GetProperty<bool>("is_dormant");
     public Actor? Parent => GetProperty<Actor>("parent");
-    public string SemanticTags => GetProperty<string>("semantic_tags") ?? string.Empty;
+    public IReadOnlyList<string> SemanticTags => GetProperty<IReadOnlyList<string>>("semantic_tags") ?? [];
     public string TypeId => GetProperty<string>("type_id") ?? string.Empty;
 
     // Getter / setter pair

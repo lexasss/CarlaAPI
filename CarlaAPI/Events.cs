@@ -12,6 +12,17 @@ public sealed class CollisionEvent : SensorData
     public Vector3D? NormalImpulse => GetProperty<Vector3D>("normal_impulse");
 }
 
+public sealed class DvsEvent : SensorData
+{
+    public DvsEvent(PyObject pythonObject) : base(pythonObject) { }
+    public DvsEvent() : base(Create("DVSEvent")) { }
+
+    public int X => GetProperty<int>("x");
+    public int Y => GetProperty<int>("y");
+    public int T => GetProperty<int>("t");
+    public int Polarity => GetProperty<int>("pol");
+}
+
 public sealed class LaneInvasionEvent : SensorData
 {
     public LaneInvasionEvent(PyObject pythonObject) : base(pythonObject) { }

@@ -56,7 +56,7 @@ public sealed class WalkerAIController : Actor
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<WalkerAIController: {Id}>";
 }
-
+/*
 public sealed class BoneTransformDataIn(PyObject pythonObject) : PythonObject(pythonObject)
 {
     public string Name => GetProperty<string>("name") ?? string.Empty;
@@ -65,7 +65,7 @@ public sealed class BoneTransformDataIn(PyObject pythonObject) : PythonObject(py
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<BoneTransformDataIn: {Name}>";
 }
-
+*/
 public sealed class WalkerBoneControlIn : PythonObject
 {
     public WalkerBoneControlIn(PyObject pythonObject) : base(pythonObject) { }
