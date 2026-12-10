@@ -98,6 +98,23 @@ public sealed class LidarMeasurement : SensorData, IReadOnlyList<LidarDetection>
 
             return new LidarDetection(PyObject.FromManagedObject(item));
         }
+
+        set
+        {
+            var managed = PythonUtils.ToManaged(PythonObj);
+            if (managed is not IEnumerable enumerable)
+            {
+                throw new InvalidOperationException("The list cannot be indexed.");
+            }
+
+            var list = enumerable.Cast<object?>().ToList();
+            if (index < 0 || index >= list.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            list[index] = value;
+        }
     }
 
     public IEnumerator<LidarDetection> GetEnumerator()
@@ -199,6 +216,23 @@ public sealed class RadarMeasurement : SensorData, IReadOnlyList<RadarDetection>
             }
 
             return new RadarDetection(PyObject.FromManagedObject(item));
+        }
+
+        set
+        {
+            var managed = PythonUtils.ToManaged(PythonObj);
+            if (managed is not IEnumerable enumerable)
+            {
+                throw new InvalidOperationException("The list cannot be indexed.");
+            }
+
+            var list = enumerable.Cast<object?>().ToList();
+            if (index < 0 || index >= list.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            list[index] = value;
         }
     }
 
@@ -307,6 +341,23 @@ public sealed class SemanticLidarMeasurement : SensorData, IReadOnlyList<Semanti
             }
 
             return new SemanticLidarDetection(PyObject.FromManagedObject(item));
+        }
+
+        set
+        {
+            var managed = PythonUtils.ToManaged(PythonObj);
+            if (managed is not IEnumerable enumerable)
+            {
+                throw new InvalidOperationException("The list cannot be indexed.");
+            }
+
+            var list = enumerable.Cast<object?>().ToList();
+            if (index < 0 || index >= list.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            list[index] = value;
         }
     }
 

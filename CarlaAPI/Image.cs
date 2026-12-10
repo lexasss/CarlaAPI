@@ -68,6 +68,23 @@ public sealed class Image : SensorData, IReadOnlyList<Color>
 
             return new Color();
         }
+
+        set
+        {
+            var managed = PythonUtils.ToManaged(PythonObj);
+            if (managed is not IEnumerable enumerable)
+            {
+                throw new InvalidOperationException("The list cannot be indexed.");
+            }
+
+            var list = enumerable.Cast<object?>().ToList();
+            if (index < 0 || index >= list.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            list[index] = value;
+        }
     }
 
     public IEnumerator<Color> GetEnumerator()

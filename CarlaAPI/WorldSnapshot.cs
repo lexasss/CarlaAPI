@@ -40,7 +40,7 @@ public sealed class WorldSnapshot : PythonObject, IEnumerable<ActorSnapshot>
 
     #region IEnumerable
 
-    public int Count => Invoke<int>("__len__");
+    public int Length => Invoke<int>("__len__");
 
     public IEnumerator<ActorSnapshot> GetEnumerator()
     {

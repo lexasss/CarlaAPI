@@ -55,6 +55,23 @@ internal class DvsEventArray : PythonObject, IReadOnlyList<DvsEvent>
 
             return new DvsEvent();
         }
+
+        set
+        {
+            var managed = PythonUtils.ToManaged(PythonObj);
+            if (managed is not IEnumerable enumerable)
+            {
+                throw new InvalidOperationException("The list cannot be indexed.");
+            }
+
+            var list = enumerable.Cast<object?>().ToList();
+            if (index < 0 || index >= list.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
+            list[index] = value;
+        }
     }
 
     public IEnumerator<DvsEvent> GetEnumerator()
@@ -80,5 +97,4 @@ internal class DvsEventArray : PythonObject, IReadOnlyList<DvsEvent>
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
     #endregion
-
 }

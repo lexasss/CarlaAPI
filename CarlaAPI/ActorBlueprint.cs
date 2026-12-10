@@ -1,8 +1,9 @@
 ﻿using Python.Runtime;
+using System.Collections;
 
 namespace CarlaAPI;
 
-public sealed class ActorBlueprint : PythonObject
+public sealed class ActorBlueprint : PythonObject, IEnumerable<ActorAttribute>
 {
     public ActorBlueprint(PyObject pythonObject) : base(pythonObject) { }
     public ActorBlueprint() : base(Create("ActorBlueprint")) { }
@@ -29,9 +30,19 @@ public sealed class ActorBlueprint : PythonObject
         Invoke("set_attribute", id, value);
 
     // Dunder methods
-    public int Length => 
-        Invoke<int>("__len__");
-
     public override string ToString() => 
         Invoke<string>("__str__") ?? $"<ActorBlueprint: {Id}>";
+
+    #region IEnumerator
+
+    public int Length => Invoke<int>("__len__");
+
+    public IEnumerator<ActorAttribute> GetEnumerator()
+    {
+        throw new NotImplementedException();
+    }
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    #endregion
 }
