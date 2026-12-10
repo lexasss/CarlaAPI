@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public class Sensor : Actor
 {
     public Sensor(PyObject pythonObject) : base(pythonObject) { }
-    public Sensor() : base(PythonUtils.Create("Sensor")) { }
+    public Sensor() : base(Create("Sensor")) { }
 
     public bool IsListening => GetProperty<bool>("is_listening");
 

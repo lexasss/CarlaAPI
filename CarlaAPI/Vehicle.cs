@@ -26,7 +26,7 @@ public enum VehicleLightState : ushort
     Interior,
     Special1,
     Special2,
-    All
+    All = 0xFFFF
 }
 
 public enum VehicleWheelLocation : byte
@@ -43,21 +43,21 @@ public sealed class WheelPhysicsControl : PythonObject
 {
     public WheelPhysicsControl(PyObject pythonObject) : base(pythonObject) { }
     public WheelPhysicsControl(
-        float tireFriction = 2f,
-        float dampingRate = 0.25f,
-        float maxSteerAngle = 70f,
-        float radius = 30f,
-        float maxBrakeTorque = 1500f,
-        float maxHandbrakeTorque = 3000f,
-        Vector3D? position = null) :
-        base(PythonUtils.Create("WheelPhysicsControl",
-            new PyFloat(tireFriction),
-            new PyFloat(dampingRate),
-            new PyFloat(maxSteerAngle),
-            new PyFloat(radius),
-            new PyFloat(maxBrakeTorque),
-            new PyFloat(maxHandbrakeTorque),
-            (position ?? new Vector3D()).PythonObj))
+            float tireFriction = 2f,
+            float dampingRate = 0.25f,
+            float maxSteerAngle = 70f,
+            float radius = 30f,
+            float maxBrakeTorque = 1500f,
+            float maxHandbrakeTorque = 3000f,
+            Vector3D? position = null) :
+        base(Create("WheelPhysicsControl",
+            tireFriction,
+            dampingRate,
+            maxSteerAngle,
+            radius,
+            maxBrakeTorque,
+            maxHandbrakeTorque,
+            position))
     { }
 
     public float TireFriction => GetProperty<float>("tire_friction");
@@ -86,15 +86,22 @@ public sealed class WheelPhysicsControl : PythonObject
 public sealed class VehicleControl : PythonObject
 {
     public VehicleControl(PyObject pythonObject) : base(pythonObject) { }
-    public VehicleControl(float throttle = 0f, float steer = 0f, float brake = 0f, bool handBrake = false, bool reverse = false, bool manualGearShift = false, int gear = 0) : 
-        base(PythonUtils.Create("VehicleControl",
-            new PyFloat(throttle),
-            new PyFloat(steer),
-            new PyFloat(brake),
-            new PyInt(handBrake ? 1 : 0),
-            new PyInt(reverse ? 1 : 0),
-            new PyInt(manualGearShift ? 1 : 0),
-            new PyInt(gear)))
+    public VehicleControl(
+            float throttle = 0f, 
+            float steer = 0f, 
+            float brake = 0f, 
+            bool handBrake = false, 
+            bool reverse = false, 
+            bool manualGearShift = false, 
+            int gear = 0) : 
+        base(Create("VehicleControl",
+            throttle,
+            steer,
+            brake,
+            handBrake,
+            reverse,
+            manualGearShift,
+            gear))
     { }
 
     public float Throttle => GetProperty<float>("throttle");
@@ -119,41 +126,41 @@ public sealed class VehiclePhysicsControl : PythonObject
 {
     public VehiclePhysicsControl(PyObject pythonObject) : base(pythonObject) { }
     public VehiclePhysicsControl(
-        IReadOnlyList<Vector2D> torqueCurve,
-        float maxRpm = 5000f,
-        float moi = 1f,
-        float dampingRateFullThrottle = 0.15f,
-        float dampingRateZeroThrottleClutchEngaged = 2f,
-        float dampingRateZeroThrottleClutchDisengaged = 0.35f,
-        bool useGearAutobox = true,
-        float gearSwitchTime = 0.5f,
-        float clutchStrength = 10f,
-        float finalRatio = 4f,
-        IReadOnlyList<GearPhysicsControl>? forwardGears = null,
-        float dragCoefficient = 0.3f,
-        Vector3D? centerOfMass = null,
-        Vector2D? steeringCurve = null,
-        IReadOnlyList<WheelPhysicsControl>? wheels = null,
-        bool useSweepWheelCollision = false,
-        float mass = 1000f) :
-        base(PythonUtils.Create("VehiclePhysicsControl",
-            new PyList(PythonUtils.ToPython(torqueCurve)),
-            new PyFloat(maxRpm),
-            new PyFloat(moi),
-            new PyFloat(dampingRateFullThrottle),
-            new PyFloat(dampingRateZeroThrottleClutchEngaged),
-            new PyFloat(dampingRateZeroThrottleClutchDisengaged),
-            new PyInt(useGearAutobox ? 1 : 0),
-            new PyFloat(gearSwitchTime),
-            new PyFloat(clutchStrength),
-            new PyFloat(finalRatio),
-            new PyList(PythonUtils.ToPython(forwardGears ?? [])),
-            new PyFloat(dragCoefficient),
-            (centerOfMass ?? new Vector3D()).PythonObj,
-            (steeringCurve ?? new Vector2D()).PythonObj,
-            new PyList(PythonUtils.ToPython(wheels ?? [])),
-            new PyInt(useSweepWheelCollision ? 1 : 0),
-            new PyFloat(mass)))
+            IReadOnlyList<Vector2D> torqueCurve,
+            float maxRpm = 5000f,
+            float moi = 1f,
+            float dampingRateFullThrottle = 0.15f,
+            float dampingRateZeroThrottleClutchEngaged = 2f,
+            float dampingRateZeroThrottleClutchDisengaged = 0.35f,
+            bool useGearAutobox = true,
+            float gearSwitchTime = 0.5f,
+            float clutchStrength = 10f,
+            float finalRatio = 4f,
+            IReadOnlyList<GearPhysicsControl>? forwardGears = null,
+            float dragCoefficient = 0.3f,
+            Vector3D? centerOfMass = null,
+            Vector2D? steeringCurve = null,
+            IReadOnlyList<WheelPhysicsControl>? wheels = null,
+            bool useSweepWheelCollision = false,
+            float mass = 1000f) :
+        base(Create("VehiclePhysicsControl",
+            torqueCurve,
+            maxRpm,
+            moi,
+            dampingRateFullThrottle,
+            dampingRateZeroThrottleClutchEngaged,
+            dampingRateZeroThrottleClutchDisengaged,
+            useGearAutobox,
+            gearSwitchTime,
+            clutchStrength,
+            finalRatio,
+            forwardGears,
+            dragCoefficient,
+            centerOfMass,
+            steeringCurve,
+            wheels,
+            useSweepWheelCollision,
+            mass))
     { }
 
     public IReadOnlyList<Vector2D> TorqueCurve => GetProperty<IReadOnlyList<Vector2D>>("torque_curve") ?? [];
@@ -207,7 +214,7 @@ public sealed class VehiclePhysicsControl : PythonObject
 public sealed class Vehicle : Actor
 {
     public Vehicle(PyObject pythonObject) : base(pythonObject) { }
-    public Vehicle() : base(PythonUtils.Create("Vehicle")) { }
+    public Vehicle() : base(Create("Vehicle")) { }
 
     public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
 

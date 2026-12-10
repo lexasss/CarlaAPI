@@ -6,14 +6,10 @@ public sealed class PythonClass(PyObject pythonClass) : IDisposable
 {
     public PyObject PythonClassObject { get; } = pythonClass;
 
-    public T? GetStaticProperty<T>(string name)
-    {
-        using (Py.GIL())
-        {
-            using var value = PythonClassObject.GetAttr(name);
-            return PythonUtils.Convert<T>(value);
-        }
-    }
+    public object? GetStaticProperty(string name) => GetStaticProperty(PythonClassObject, name);
+    public T? GetStaticProperty<T>(string name) => GetStaticProperty<T>(PythonClassObject, name);
+    public T? InvokeStatic<T>(string methodName, params object?[] args) => InvokeStatic<T>(PythonClassObject, methodName, args);
+    public void InvokeStatic(string methodName, params object?[] args) => InvokeStatic(PythonClassObject, methodName, args);
 
     public void Dispose()
     {
@@ -35,17 +31,24 @@ public sealed class PythonClass(PyObject pythonClass) : IDisposable
         using (Py.GIL())
         {
             using var value = pythonClass.GetAttr(name);
-            return PythonUtils.Convert<T>(value);
+            return PythonUtils.ToManaged<T>(value);
         }
     }
 
-    public static T? InvokeStatic<T>(string methodName, params object?[] args)
+    public static T? InvokeStatic<T>(PyObject pythonClass, string methodName, params object?[] args)
     {
-        throw new NotImplementedException();
+        using (Py.GIL())
+        {
+            using var result = pythonClass.InvokeMethod(methodName, PythonUtils.ToPython(args));
+            return PythonUtils.ToManaged<T>(result);
+        }
     }
 
-    public static void InvokeStatic(string methodName, params object?[] args)
+    public static void InvokeStatic(PyObject pythonClass, string methodName, params object?[] args)
     {
-        throw new NotImplementedException();
+        using (Py.GIL())
+        {
+            using var result = pythonClass.InvokeMethod(methodName, PythonUtils.ToPython(args));
+        }
     }
 }

@@ -6,12 +6,7 @@ public sealed class Timestamp : PythonObject
 {
     public Timestamp(PyObject pythonObject) : base(pythonObject) { }
     public Timestamp(int frame, float elapsedSeconds, float deltaSeconds, float platformTimestamp) :
-        base(PythonUtils.Create("Timestamp",
-            new PyInt(frame),
-            new PyFloat(elapsedSeconds),
-            new PyFloat(deltaSeconds),
-            new PyFloat(platformTimestamp)))
-    { }
+        base(Create("Timestamp", frame, elapsedSeconds, deltaSeconds, platformTimestamp)) { }
 
     public int Frame => GetProperty<int>("frame");
     public float ElapsedSeconds => GetProperty<float>("elapsed_seconds");

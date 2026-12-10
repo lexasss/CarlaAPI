@@ -6,11 +6,7 @@ public sealed class GearPhysicsControl : PythonObject
 {
     public GearPhysicsControl(PyObject pythonObject) : base(pythonObject) { }
     public GearPhysicsControl(float ratio = 1f, float downRatio = 0.5f, float upRatio = 0.65f) :
-        base(PythonUtils.Create("GearPhysicsControl",
-            new PyFloat(ratio),
-            new PyFloat(downRatio),
-            new PyFloat(upRatio)))
-    { }
+            base(Create("GearPhysicsControl", ratio, downRatio, upRatio)) { }
 
     public float Ratio => GetProperty<float>("ratio");
     public float DownRatio => GetProperty<float>("downRatio");

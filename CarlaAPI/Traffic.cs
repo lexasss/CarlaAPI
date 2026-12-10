@@ -14,7 +14,7 @@ public enum TrafficLightState : byte
 public class TrafficSign : Actor
 {
     public TrafficSign(PyObject pythonObject) : base(pythonObject) { }
-    public TrafficSign() : base(PythonUtils.Create("TrafficSign")) { }
+    public TrafficSign() : base(Create("TrafficSign")) { }
 
     public BoundingBox? TriggerVolume => GetProperty<BoundingBox>("trigger_volume");
 }
@@ -22,7 +22,7 @@ public class TrafficSign : Actor
 public sealed class TrafficLight : TrafficSign
 {
     public TrafficLight(PyObject pythonObject) : base(pythonObject) { }
-    public TrafficLight() : base(PythonUtils.Create("TrafficLight")) { }
+    public TrafficLight() : base(Create("TrafficLight")) { }
     
     public TrafficLightState State
     {
@@ -70,7 +70,7 @@ public sealed class TrafficLight : TrafficSign
 public sealed class TrafficManager : PythonObject
 {
     public TrafficManager(PyObject pythonObject) : base(pythonObject) { }
-    public TrafficManager() : base(PythonUtils.Create("TrafficManager")) { }
+    public TrafficManager() : base(Create("TrafficManager")) { }
 
     // Methods
     public void AutoLaneChange(Actor actor, bool enable) =>

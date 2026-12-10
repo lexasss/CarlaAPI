@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class CollisionEvent : SensorData
 {
     public CollisionEvent(PyObject pythonObject) : base(pythonObject) { }
-    public CollisionEvent() : base(PythonUtils.Create("CollisionEvent")) { }
+    public CollisionEvent() : base(Create("CollisionEvent")) { }
 
     public Actor? Actor => GetProperty<Actor>("actor");
     public Actor? OtherActor => GetProperty<Actor>("other_actor");
@@ -15,7 +15,7 @@ public sealed class CollisionEvent : SensorData
 public sealed class LaneInvasionEvent : SensorData
 {
     public LaneInvasionEvent(PyObject pythonObject) : base(pythonObject) { }
-    public LaneInvasionEvent() : base(PythonUtils.Create("LaneInvasionEvent")) { }
+    public LaneInvasionEvent() : base(Create("LaneInvasionEvent")) { }
 
     public Actor? Actor => GetProperty<Actor>("actor");
     public List<LaneMarking> CrossedLaneMarkings => GetProperty<List<LaneMarking>>("crossed_lane_markings") ?? [];
@@ -24,7 +24,7 @@ public sealed class LaneInvasionEvent : SensorData
 public sealed class ObstacleDetectionEvent : SensorData
 {
     public ObstacleDetectionEvent(PyObject pythonObject) : base(pythonObject) { }
-    public ObstacleDetectionEvent() : base(PythonUtils.Create("ObstacleDetectionEvent")) { }
+    public ObstacleDetectionEvent() : base(Create("ObstacleDetectionEvent")) { }
 
     public Actor? Actor => GetProperty<Actor>("actor");
     public Actor? OtherActor => GetProperty<Actor>("other_actor");

@@ -6,11 +6,7 @@ public class Vector3D : PythonObject
 {
     public Vector3D(PyObject pythonObject) : base(pythonObject) { }
     public Vector3D(float x = 0f, float y = 0f, float z = 0f) :
-        base(PythonUtils.Create("Vector3D",
-            new PyFloat(x),
-            new PyFloat(y),
-            new PyFloat(z)))
-    { }
+        base(Create("Vector3D", x, y, z)) { }
 
     public double X => GetProperty<double>("x");
     public double Y => GetProperty<double>("y");

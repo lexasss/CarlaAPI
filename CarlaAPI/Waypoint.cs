@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class Waypoint : PythonObject
 {
     public Waypoint(PyObject pythonObject) : base(pythonObject) { }
-    public Waypoint() : base(PythonUtils.Create("Waypoint")) { }
+    public Waypoint() : base(Create("Waypoint")) { }
 
     // Instance variables
     public int Id => GetProperty<int>("id");

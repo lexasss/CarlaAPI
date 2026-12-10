@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class Walker : Actor
 {
     public Walker(PyObject pythonObject) : base(pythonObject) { }
-    public Walker() : base(PythonUtils.Create("Walker")) { }
+    public Walker() : base(Create("Walker")) { }
 
     public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
 
@@ -39,7 +39,7 @@ public sealed class Walker : Actor
 public sealed class WalkerAIController : Actor
 {
     public WalkerAIController(PyObject pythonObject) : base(pythonObject) { }
-    public WalkerAIController() : base(PythonUtils.Create("WalkerAIController")) { }
+    public WalkerAIController() : base(Create("WalkerAIController")) { }
 
     public void Start() =>
         Invoke("start");
@@ -70,9 +70,7 @@ public sealed class WalkerBoneControlIn : PythonObject
 {
     public WalkerBoneControlIn(PyObject pythonObject) : base(pythonObject) { }
     public WalkerBoneControlIn(IReadOnlyList<(string, Transform)> bones) :
-        base(PythonUtils.Create("WalkerBoneControlIn",
-            new PyList(PythonUtils.ToPython(bones))))
-    { }
+        base(Create("WalkerBoneControlIn", bones)) { }
 
     public IReadOnlyList<(string, Transform)> BoneTransforms =>
         GetProperty<IReadOnlyList<(string, Transform)>>("bone_transforms") ?? [];
@@ -90,7 +88,7 @@ relative: transform based on the bone parent.
 public sealed class WalkerBoneControlOut : PythonObject
 {
     public WalkerBoneControlOut(PyObject pythonObject) : base(pythonObject) { }
-    public WalkerBoneControlOut() : base(PythonUtils.Create("WalkerBoneControlOut")) { }
+    public WalkerBoneControlOut() : base(Create("WalkerBoneControlOut")) { }
 
     public IReadOnlyList<(string, Transform, Transform, Transform)> BoneTransforms =>
         GetProperty<IReadOnlyList<(string, Transform, Transform, Transform)>>("bone_transforms") ?? [];
@@ -103,11 +101,7 @@ public sealed class WalkerControl : PythonObject
 {
     public WalkerControl(PyObject pythonObject) : base(pythonObject) { }
     public WalkerControl(Vector3D? direction = null, float speed = 0f, bool jump = false) :
-        base(PythonUtils.Create("Vector2D",
-            (direction ?? new Vector3D()).PythonObj,
-            new PyFloat(speed),
-            new PyInt(jump ? 1 : 0)))
-    { }
+        base(Create("Vector2D", direction, speed, jump)) { }
 
     public Vector3D Direction => GetProperty<Vector3D>("direction")!;
     public float Speed => GetProperty<float>("speed");

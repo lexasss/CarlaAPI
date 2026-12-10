@@ -6,6 +6,26 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
 {
     public PyObject PythonObj { get; } = pythonObject ?? throw new ArgumentNullException(nameof(pythonObject));
 
+    public static PyObject Create(string className, params object?[] args)
+    {
+        using (Py.GIL())
+        {
+            var constructor = Runtime.Carla.GetAttr(className);
+            var pargs = PythonUtils.ToPythonArgs(args);
+            return constructor.Invoke(pargs);
+        }
+    }
+
+    public static T? CreateStatic<T>(string memberName) where T : PythonObject
+    {
+        using (Py.GIL())
+        {
+            using var cls = Runtime.Carla.GetAttr(nameof(T));
+            using var memeber = cls.GetAttr(memberName);
+            return PythonUtils.ToManaged<T>(memeber);
+        }
+    }
+
     public object? GetProperty(string name)
     {
         using (Py.GIL())
@@ -20,7 +40,7 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
         using (Py.GIL())
         {
             var value = PythonObj.GetAttr(name);
-            return PythonUtils.Convert<T>(value);
+            return PythonUtils.ToManaged<T>(value);
         }
     }
 
@@ -48,7 +68,7 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
         {
             var pyArgs = PythonUtils.ToPythonArgs(args);
             var result = PythonObj.InvokeMethod(methodName, pyArgs);
-            return PythonUtils.Convert<T>(result);
+            return PythonUtils.ToManaged<T>(result);
         }
     }
 

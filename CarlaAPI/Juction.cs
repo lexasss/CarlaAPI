@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class Junction : PythonObject
 {
     public Junction(PyObject pythonObject) : base(pythonObject) { }
-    public Junction() : base(PythonUtils.Create("Junction")) { }
+    public Junction() : base(Create("Junction")) { }
 
     // Instance variables
     public int Id => GetProperty<int>("id");

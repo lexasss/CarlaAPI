@@ -15,12 +15,7 @@ public sealed class LightState : PythonObject
 {
     public LightState(PyObject pythonObject) : base(pythonObject) { }
     public LightState(float intensity = 0f, Color? color = null, LightGroup group = LightGroup.None, bool active = false) :
-        base(PythonUtils.Create("LightState",
-            new PyFloat(intensity),
-            (color ?? new Color()).PythonObj,
-            new PyInt((int)group),
-            new PyInt(active ? 1 : 0)))
-    { }
+        base(Create("LightState", intensity, color, group, active)) { }
 
     public float Intensity => GetProperty<float>("intensity");
     public Color Color => GetProperty<Color>("color")!;
@@ -31,7 +26,7 @@ public sealed class LightState : PythonObject
 public sealed class Light : PythonObject
 {
     public Light(PyObject pythonObject) : base(pythonObject) { }
-    public Light() : base(PythonUtils.Create("Light")) { }
+    public Light() : base(Create("Light")) { }
 
     // Instance variables
     public int Id => GetProperty<int>("id");
@@ -74,7 +69,7 @@ public sealed class Light : PythonObject
 public sealed class LightManager : PythonObject
 {
     public LightManager(PyObject pythonObject) : base(pythonObject) { }
-    public LightManager() : base(PythonUtils.Create("LightManager")) { }
+    public LightManager() : base(Create("LightManager")) { }
 
     // Methods
     public List<bool> IsActive(IEnumerable<Light> lights) =>

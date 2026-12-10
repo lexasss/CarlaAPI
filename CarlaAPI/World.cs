@@ -2,13 +2,6 @@
 
 namespace CarlaAPI;
 
-public sealed class LabelledPoint(PyObject pythonObject) : PythonObject(pythonObject)
-{
-    // Instance variables
-    public Vector3D Location => GetProperty<Vector3D>("location")!;
-    public string Label => GetProperty<string>("label") ?? string.Empty;
-}
-
 public enum MaterialParameter
 {
     Normal,
@@ -23,12 +16,38 @@ public enum AttachmentType
     SpringArm,
 }
 
+[Flags]
+public enum MapLayer : ushort
+{
+    None = 0,
+    Buildings = 0x1,
+    Decals = 0x1 << 1,
+    Foliage = 0x1 << 2,
+    Ground = 0x1 << 3,
+    ParkedVehicles = 0x1 << 4,
+    Particles = 0x1 << 5,
+    Props = 0x1 << 6,
+    StreetLights = 0x1 << 7,
+    Walls = 0x1 << 8,
+    All = 0xFFFF
+}
+
+public sealed class LabelledPoint : PythonObject
+{
+    public LabelledPoint(PyObject pythonObject) : base(pythonObject) { }
+
+    public LabelledPoint() : base(Create("LabelledPoint")) { }
+
+    // Instance variables
+    public Vector3D Location => GetProperty<Vector3D>("location")!;
+    public string Label => GetProperty<string>("label") ?? string.Empty;
+}
 
 public sealed class World : PythonObject
 {
     public World(PyObject pythonObject) : base(pythonObject) { }
 
-    public World() : base(PythonUtils.Create("World")) { }
+    public World() : base(Create("World")) { }
 
     // Instance variables
 

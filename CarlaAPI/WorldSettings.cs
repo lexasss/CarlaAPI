@@ -6,16 +6,8 @@ public sealed class WorldSettings : PythonObject
 {
     public WorldSettings(PyObject pythonObject) : base(pythonObject) { }
 
-    public WorldSettings(
-        bool synchronousMode = false,
-        bool noRenderingMode = false,
-        float fixedDeltaSeconds = 0.0f)
-        : base(PythonUtils.Create(
-            "WorldSettings",
-            PythonUtils.ToPyBool(synchronousMode),
-            PythonUtils.ToPyBool(noRenderingMode),
-            new PyFloat(fixedDeltaSeconds)))
-    { }
+    public WorldSettings(bool synchronousMode = false, bool noRenderingMode = false, float fixedDeltaSeconds = 0.0f)
+        : base(Create("WorldSettings", synchronousMode, noRenderingMode, fixedDeltaSeconds)) { }
 
     // Instance variables
 

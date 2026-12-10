@@ -6,10 +6,7 @@ public sealed class TextureColor : PythonObject
 {
     public TextureColor(PyObject pythonObject) : base(pythonObject) { }
     public TextureColor(int width, int height) :
-        base(PythonUtils.Create("TextureColor",
-            new PyInt(width),
-            new PyInt(height)))
-    { }
+        base(Create("TextureColor", width, height)) { }
 
     public int Width => GetProperty<int>("width");
     public int Height => GetProperty<int>("height");
@@ -28,10 +25,7 @@ public sealed class TextureFloatColor : PythonObject
 {
     public TextureFloatColor(PyObject pythonObject) : base(pythonObject) { }
     public TextureFloatColor(int width, int height) :
-        base(PythonUtils.Create("TextureFloatColor",
-            new PyInt(width),
-            new PyInt(height)))
-    { }
+        base(Create("TextureFloatColor", width, height)) { }
 
     public int Width => GetProperty<int>("width");
     public int Height => GetProperty<int>("height");

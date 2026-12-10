@@ -7,7 +7,7 @@ public sealed class WorldSnapshot : PythonObject, IEnumerable<ActorSnapshot>
 {
     public WorldSnapshot(PyObject pythonObject) : base(pythonObject) { }
 
-    public WorldSnapshot() : base(PythonUtils.Create("WorldSnapshot")) { }
+    public WorldSnapshot() : base(Create("WorldSnapshot")) { }
 
     // Instance variables
 

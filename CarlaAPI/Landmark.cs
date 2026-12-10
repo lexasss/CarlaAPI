@@ -48,10 +48,10 @@ public enum LandmarkType
     RecomendedSpeedEnd = 381,
 }
 
-public class Landmark : PythonObject
+public sealed class Landmark : PythonObject
 {
     public Landmark(PyObject pythonObject) : base(pythonObject) { }
-    public Landmark() : base(PythonUtils.Create("Landmark")) { }
+    public Landmark() : base(Create("Landmark")) { }
 
     // Instance variables
     public int RoadId => GetProperty<int>("road_id");

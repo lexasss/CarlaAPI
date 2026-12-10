@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class RssActorConstellationData : PythonObject
 {
     public RssActorConstellationData(PyObject pythonObject) : base(pythonObject) { }
-    public RssActorConstellationData() : base(PythonUtils.Create("RssActorConstellationData")) { }
+    public RssActorConstellationData() : base(Create("RssActorConstellationData")) { }
 
     // Instance variables
 
@@ -34,7 +34,7 @@ public sealed class RssActorConstellationData : PythonObject
 public sealed class RssActorConstellationResult : PythonObject
 {
     public RssActorConstellationResult(PyObject pythonObject) : base(pythonObject) { }
-    public RssActorConstellationResult() : base(PythonUtils.Create("RssActorConstellationResult")) { }
+    public RssActorConstellationResult() : base(Create("RssActorConstellationResult")) { }
 
     // Instance variables
 
@@ -63,7 +63,7 @@ public sealed class RssActorConstellationResult : PythonObject
 public sealed class RssEgoDynamicsOnRoute : PythonObject
 {
     public RssEgoDynamicsOnRoute(PyObject pythonObject) : base(pythonObject) { }
-    public RssEgoDynamicsOnRoute() : base(PythonUtils.Create("RssEgoDynamicsOnRoute")) { }
+    public RssEgoDynamicsOnRoute() : base(Create("RssEgoDynamicsOnRoute")) { }
 
     // Instance variables
 
@@ -133,7 +133,7 @@ public enum RssLogLevel : byte
 public sealed class RssResponse : SensorData
 {
     public RssResponse(PyObject pythonObject) : base(pythonObject) { }
-    public RssResponse() : base(PythonUtils.Create("RssResponse")) { }
+    public RssResponse() : base(Create("RssResponse")) { }
 
     // Instance variables
 
@@ -165,7 +165,7 @@ public sealed class RssResponse : SensorData
 public sealed class RssRestrictor : PythonObject
 {
     public RssRestrictor(PyObject pythonObject) : base(pythonObject) { }
-    public RssRestrictor() : this(PythonUtils.Create("RssRestrictor")) { }
+    public RssRestrictor() : this(Create("RssRestrictor")) { }
 
     // Methods
 
@@ -196,7 +196,7 @@ public enum RssRoadBoundariesMode
 public sealed class RssSensor : Sensor
 {
     public RssSensor(PyObject pythonObject) : base(pythonObject) { }
-    public RssSensor() : base(PythonUtils.Create("RssSensor")) { }
+    public RssSensor() : base(Create("RssSensor")) { }
 
     // Instance variables
 

@@ -1,32 +1,9 @@
-﻿using Python.Runtime;
-
-namespace CarlaAPI;
-
-[Flags]
-public enum MapLayer : ushort
-{
-    None = 0,
-    Buildings = 0x1,
-    Decals = 0x1 << 1,
-    Foliage = 0x1 << 2,
-    Ground = 0x1 << 3,
-    ParkedVehicles = 0x1 << 4,
-    Particles = 0x1 << 5,
-    Props = 0x1 << 6,
-    StreetLights = 0x1 << 7,
-    Walls = 0x1 << 8,
-    All = 0xFFFF
-}
+﻿namespace CarlaAPI;
 
 public sealed class Client : PythonObject
 {
     public Client(string host, int port, int workerThreads = 0) : 
-        base(PythonUtils.Create("Client",
-                new PyString(host),
-                new PyInt(port),
-                new PyInt(workerThreads)
-        ))
-    { }
+        base(Create("Client", host, port, workerThreads)) { }
 
     // Getter methods
     public List<string> Maps => 
@@ -53,6 +30,7 @@ public sealed class Client : PythonObject
         Invoke("set_timeout", seconds);
 
     // missed:
+    //
     // apply_batch
     // apply_batch_sync
     // generate_opendrive_world

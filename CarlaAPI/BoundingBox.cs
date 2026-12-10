@@ -6,9 +6,9 @@ public sealed class BoundingBox : PythonObject
 {
     public BoundingBox(PyObject pythonObject) : base(pythonObject) { }
     public BoundingBox(Location location, Vector3D extent) : 
-        base(PythonUtils.Create("BoundingBox", 
-            location.PythonObj, 
-            extent.PythonObj)) { }
+        base(Create("BoundingBox", 
+            location, 
+            extent)) { }
 
     // Instance variables
     public Vector3D Extent => GetProperty<Vector3D>("extent")!;

@@ -7,10 +7,7 @@ public sealed class OpticalFlowPixel : PythonObject
 {
     public OpticalFlowPixel(PyObject pythonObject) : base(pythonObject) { }
     public OpticalFlowPixel(float x = 0, float y = 0) :
-        base(PythonUtils.Create("OpticalFlowPixel",
-            new PyFloat(x),
-            new PyFloat(y)))
-    { }
+        base(Create("OpticalFlowPixel", x, y)) { }
 
     public double X => GetProperty<double>("x");
     public double Y => GetProperty<double>("y");
@@ -26,7 +23,7 @@ public sealed class OpticalFlowPixel : PythonObject
 public sealed class OpticalFlowImage : SensorData, IReadOnlyList<OpticalFlowPixel>
 {
     public OpticalFlowImage(PyObject pythonObject) : base(pythonObject) { }
-    public OpticalFlowImage() : base(PythonUtils.Create("OpticalFlowImage")) { }
+    public OpticalFlowImage() : base(Create("OpticalFlowImage")) { }
 
     // Instance variables
     public float Fov => GetProperty<float>("fov");

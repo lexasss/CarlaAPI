@@ -4,18 +4,18 @@ namespace CarlaAPI;
 
 public enum ActorAttributeType : byte
 {
-    Bool = 0,
-    Int = 1,
-    Float = 2,
-    String = 3,
-    RgbColor = 4,
-    Vector = 5,
+    Bool,
+    Int,
+    Float,
+    String,
+    RgbColor,
+    Vector,
 }
 
 public sealed class ActorAttribute : PythonObject
 {
     public ActorAttribute(PyObject pythonObject) : base(pythonObject) { }
-    public ActorAttribute() : base(PythonUtils.Create("ActorAttribute")) { }
+    public ActorAttribute() : base(Create("ActorAttribute")) { }
 
     // Instance variables
     public string Id => GetProperty<string>("id") ?? string.Empty;

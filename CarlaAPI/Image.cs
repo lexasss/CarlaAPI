@@ -14,7 +14,7 @@ public enum ColorConverter
 public sealed class Image : SensorData, IReadOnlyList<Color>
 {
     public Image(PyObject pythonObject) : base(pythonObject) { }
-    public Image() : base(PythonUtils.Create("Image")) { }
+    public Image() : base(Create("Image")) { }
     
     // Instance variables
     public float Fov => GetProperty<float>("fov");

@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class ActorSnapshot : PythonObject
 {
     public ActorSnapshot(PyObject pythonObject) : base(pythonObject) { }
-    public ActorSnapshot() : base(PythonUtils.Create("ActorSnapshot")) { }
+    public ActorSnapshot() : base(Create("ActorSnapshot")) { }
 
     public int Id => GetProperty<int>("id");
 

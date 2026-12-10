@@ -6,11 +6,7 @@ public sealed class Color : PythonObject
 {
     public Color(PyObject pythonObject) : base(pythonObject) { }
     public Color(int r = 0, int g = 0, int b = 0, int a = 255) : 
-        base(PythonUtils.Create("Color",
-            new PyInt(r),
-            new PyInt(g),
-            new PyInt(b),
-            new PyInt(a))) { }
+        base(Create("Color", r, g, b, a)) { }
 
     public int R => GetProperty<int>("r");
     public int G => GetProperty<int>("g");
@@ -27,12 +23,7 @@ public sealed class FloatColor : PythonObject
 {
     public FloatColor(PyObject pythonObject) : base(pythonObject) { }
     public FloatColor(float r = 0, float g = 0, float b = 0, float a = 1f) :
-        base(PythonUtils.Create("FloatColor",
-            new PyFloat(r),
-            new PyFloat(g),
-            new PyFloat(b),
-            new PyFloat(a)))
-    { }
+        base(Create("FloatColor", r, g, b, a)) { }
 
     public float R => GetProperty<float>("r");
     public float G => GetProperty<float>("g");

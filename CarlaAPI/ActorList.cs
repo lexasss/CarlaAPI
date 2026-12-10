@@ -6,7 +6,7 @@ namespace CarlaAPI;
 public sealed class ActorList : PythonObject, IReadOnlyList<Actor>
 {
     public ActorList(PyObject pythonObject) : base(pythonObject) { }
-    public ActorList() : base(PythonUtils.Create("ActorList")) { }
+    public ActorList() : base(Create("ActorList")) { }
 
     public List<Actor> Filter(string wildcardPattern) =>
         Invoke<List<Actor>>("filter", wildcardPattern) ?? [];

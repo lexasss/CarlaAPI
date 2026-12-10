@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class DebugHelper : PythonObject
 {
     public DebugHelper(PyObject pythonObject) : base(pythonObject) { }
-    public DebugHelper() : base(PythonUtils.Create("DebugHelper")) { }
+    public DebugHelper() : base(Create("DebugHelper")) { }
 
     public void DrawArrow(
         Location begin,

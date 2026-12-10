@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class ActorBlueprint : PythonObject
 {
     public ActorBlueprint(PyObject pythonObject) : base(pythonObject) { }
-    public ActorBlueprint() : base(PythonUtils.Create("ActorBlueprint")) { }
+    public ActorBlueprint() : base(Create("ActorBlueprint")) { }
 
     // Instance variables
     public string Id => GetProperty<string>("id") ?? string.Empty;

@@ -11,7 +11,7 @@ internal class Program
     static void Main(string[] args)
     {
         Console.WriteLine("CARLA wrapper test");
-
+        
         try
         {
             CarlaAPI.Runtime.Initialize(CARLA_PYTHON_DLL, CARLA_EGG);

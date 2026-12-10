@@ -65,7 +65,7 @@ public enum LaneMarkingType
 public sealed class LaneMarking : PythonObject
 {
     public LaneMarking(PyObject pythonObject) : base(pythonObject) { }
-    public LaneMarking() : base(PythonUtils.Create("LaneMarking")) { }
+    public LaneMarking() : base(Create("LaneMarking")) { }
 
     // Instance variables
     public LaneMarkingColor Color => GetProperty<LaneMarkingColor>("color");

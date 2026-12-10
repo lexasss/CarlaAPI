@@ -5,7 +5,8 @@ namespace CarlaAPI;
 public sealed class Location : Vector3D
 {
     public Location(PyObject pythonObject) : base(pythonObject) { }
-    public Location(float x = 0f, float y = 0f, float z = 0f) : base(x, y, z) { }
+    public Location(float x = 0f, float y = 0f, float z = 0f) : 
+        base(Create("Location", x, y, z)) { }
 
     public float Distance(Location location) =>
         Invoke<float>("distance", location);
@@ -25,11 +26,7 @@ public sealed class Rotation : PythonObject
 {
     public Rotation(PyObject pythonObject) : base(pythonObject) { }
     public Rotation(float pitch = 0f, float yaw = 0f, float roll = 0f) :
-        base(PythonUtils.Create("Rotation",
-            new PyFloat(pitch),
-            new PyFloat(yaw),
-            new PyFloat(roll)))
-    { }
+        base(Create("Rotation", pitch, yaw, roll)) { }
 
     public float Pitch => GetProperty<float>("pitch");
     public float Yaw => GetProperty<float>("yaw");
@@ -52,10 +49,7 @@ public sealed class Transform : PythonObject
 {
     public Transform(PyObject pythonObject) : base(pythonObject) { }
     public Transform(Location location, Rotation rotation) : 
-        base(PythonUtils.Create("Transform",
-            location.PythonObj,
-            rotation.PythonObj))
-    { }
+        base(Create("Transform", location, rotation)) { }
 
     public Location Location => GetProperty<Location>("location")!;
     public Rotation Rotation => GetProperty<Rotation>("rotation")!;

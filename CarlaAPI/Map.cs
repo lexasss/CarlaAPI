@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public sealed class Map : PythonObject
 {
     public Map(PyObject pythonObject) : base(pythonObject) { }
-    public Map() : base(PythonUtils.Create("Map")) { }
+    public Map() : base(Create("Map")) { }
 
     // Instance variables
     public string Name => GetProperty<string>("name") ?? string.Empty;

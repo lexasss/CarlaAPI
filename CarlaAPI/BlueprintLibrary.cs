@@ -6,7 +6,7 @@ namespace CarlaAPI;
 public sealed class BlueprintLibrary : PythonObject, IReadOnlyList<ActorBlueprint>
 {
     public BlueprintLibrary(PyObject pythonObject) : base(pythonObject) { }
-    public BlueprintLibrary() : base(PythonUtils.Create("BlueprintLibrary")) { }
+    public BlueprintLibrary() : base(Create("BlueprintLibrary")) { }
 
     public BlueprintLibrary? Filter(string wildcardPattern) =>
         Invoke<BlueprintLibrary>("filter", wildcardPattern);

@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public class Actor : PythonObject
 {
     public Actor(PyObject pythonObject) : base(pythonObject) { }
-    public Actor() : base(PythonUtils.Create("Actor")) { }
+    public Actor() : base(Create("Actor")) { }
 
     // Instance variables
     public Dictionary<object, ActorAttribute> Attributes => 

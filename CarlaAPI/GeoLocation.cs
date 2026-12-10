@@ -6,11 +6,7 @@ public sealed class GeoLocation : PythonObject
 {
     public GeoLocation(PyObject pythonObject) : base(pythonObject) { }
     public GeoLocation(float latitude = 0f, float longitude = 0f, float altitude = 0f) :
-        base(PythonUtils.Create("GeoLocation",
-            new PyFloat(latitude),
-            new PyFloat(longitude),
-            new PyFloat(altitude)))
-    { }
+        base(Create("GeoLocation", latitude, longitude, altitude)) { }
 
     public float Latitude => GetProperty<float>("latitude");
     public float Longitude => GetProperty<float>("longitude");

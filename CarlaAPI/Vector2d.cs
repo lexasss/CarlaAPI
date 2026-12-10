@@ -6,10 +6,7 @@ public sealed class Vector2D : PythonObject
 {
     public Vector2D(PyObject pythonObject) : base(pythonObject) { }
     public Vector2D(float x = 0f, float y = 0f) :
-        base(PythonUtils.Create("Vector2D",
-            new PyFloat(x),
-            new PyFloat(y)))
-    { }
+        base(Create("Vector2D", x, y)) { }
 
     public float X => GetProperty<float>("x");
     public float Y => GetProperty<float>("y");
