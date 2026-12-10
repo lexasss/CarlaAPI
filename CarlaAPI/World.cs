@@ -184,7 +184,7 @@ public sealed class World : PythonObject
         => Invoke<Actor?>("get_actor", actorId);
 
     public ActorList GetActors(IEnumerable<int>? actorIds = null)
-        => Invoke<ActorList>("get_actors", actorIds) ?? [];
+        => Invoke<ActorList>("get_actors", actorIds ?? []) ?? [];
 
     public BlueprintLibrary BlueprintLibrary
         => Invoke<BlueprintLibrary>("get_blueprint_library")!;

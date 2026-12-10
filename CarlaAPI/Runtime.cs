@@ -37,10 +37,15 @@ public static class Runtime
             dynamic sys = Py.Import("sys");
             sys.path.append(eggPath);
 
-            //Py.Import("sys").GetAttr("path").GetAttr("append").Invoke(new PyString(eggPath));
-
             _builtinsModule = Py.Import("builtins");
             _carlaModule = Py.Import("carla");
+            /*
+            var items = _carlaModule.Dir();
+            for (int i = 0; i < items.Length(); i++)
+            {
+                var item = items[i];
+                Console.WriteLine(item.ToString());
+            }*/
         }
 
         _initialized = true;
@@ -51,15 +56,6 @@ public static class Runtime
         using (Py.GIL())
         {
             return Py.Import(moduleName);
-        }
-    }
-
-    public static string? GetVersion()
-    {
-        using (Py.GIL())
-        {
-            var version = _carlaModule!.GetAttr("__version__");
-            return version.ToString();
         }
     }
 

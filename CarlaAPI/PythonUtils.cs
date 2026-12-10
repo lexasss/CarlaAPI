@@ -239,7 +239,7 @@ public static class PythonUtils
 
         if (WrapperFactories.TryGetValue(typeName, out var factory))
         {
-            return factory(value.NewReference());
+            return factory(value);
         }
 
         // Unknown Python objects
