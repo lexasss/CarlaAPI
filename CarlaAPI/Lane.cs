@@ -71,5 +71,5 @@ public sealed class LaneMarking : PythonObject
     public LaneMarkingColor Color => GetProperty<LaneMarkingColor>("color");
     public LaneChange LaneChange => GetProperty<LaneChange>("lane_change ");
     public LaneMarkingType Type => GetProperty<LaneMarkingType>("type ");
-    public float Width => GetProperty<float>("width");
+    public double Width => GetProperty<double>("width");
 }

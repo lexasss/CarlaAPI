@@ -26,7 +26,7 @@ public sealed class Client : PythonObject
         Invoke("reload_world", resetSettings);
     public TrafficManager GetTrafficManager(int clientConnection = 8000) => 
         Invoke<TrafficManager>("get_trafficmanager", clientConnection)!;
-    public void SetTimeout(float seconds) => 
+    public void SetTimeout(double seconds) => 
         Invoke("set_timeout", seconds);
 
     // missed:

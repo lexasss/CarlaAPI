@@ -5,13 +5,13 @@ namespace CarlaAPI;
 public sealed class Timestamp : PythonObject
 {
     public Timestamp(PyObject pythonObject) : base(pythonObject) { }
-    public Timestamp(int frame, float elapsedSeconds, float deltaSeconds, float platformTimestamp) :
+    public Timestamp(int frame, double elapsedSeconds, double deltaSeconds, double platformTimestamp) :
         base(Create("Timestamp", frame, elapsedSeconds, deltaSeconds, platformTimestamp)) { }
 
     public int Frame => GetProperty<int>("frame");
-    public float ElapsedSeconds => GetProperty<float>("elapsed_seconds");
-    public float DeltaSeconds => GetProperty<float>("delta_seconds");
-    public float PlatformTimestamp => GetProperty<float>("platform_timestamp");
+    public double ElapsedSeconds => GetProperty<double>("elapsed_seconds");
+    public double DeltaSeconds => GetProperty<double>("delta_seconds");
+    public double PlatformTimestamp => GetProperty<double>("platform_timestamp");
 
     public bool Equals(Timestamp other) =>
         Invoke<bool>("__eq__", other);

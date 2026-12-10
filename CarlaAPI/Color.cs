@@ -22,13 +22,13 @@ public sealed class Color : PythonObject
 public sealed class FloatColor : PythonObject
 {
     public FloatColor(PyObject pythonObject) : base(pythonObject) { }
-    public FloatColor(float r = 0, float g = 0, float b = 0, float a = 1f) :
+    public FloatColor(double r = 0, double g = 0, double b = 0, double a = 1f) :
         base(Create("FloatColor", r, g, b, a)) { }
 
-    public float R => GetProperty<float>("r");
-    public float G => GetProperty<float>("g");
-    public float B => GetProperty<float>("b");
-    public float A => GetProperty<float>("a");
+    public double R => GetProperty<double>("r");
+    public double G => GetProperty<double>("g");
+    public double B => GetProperty<double>("b");
+    public double A => GetProperty<double>("a");
 
     public bool Equals(FloatColor other) => Invoke<bool>("__eq__", other);
     public bool NotEquals(FloatColor other) => Invoke<bool>("__ne__", other);

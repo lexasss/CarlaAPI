@@ -8,7 +8,7 @@ internal class DvsEventArray : PythonObject, IReadOnlyList<DvsEvent>
     public DvsEventArray(PyObject pythonObject) : base(pythonObject) { }
     public DvsEventArray() : base(Create("DVSEventArray")) { }
 
-    public float Fov => GetProperty<float>("fov");
+    public double Fov => GetProperty<double>("fov");
     public int Height => GetProperty<int>("height");
     public int Width => GetProperty<int>("width");
     public byte[] RawData => GetProperty<byte[]>("raw_data") ?? [];

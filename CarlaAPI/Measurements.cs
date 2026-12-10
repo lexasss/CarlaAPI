@@ -8,9 +8,9 @@ public sealed class GnssMeasurement : SensorData
     public GnssMeasurement(PyObject pythonObject) : base(pythonObject) { }
     public GnssMeasurement() : base(Create("GnssMeasurement")) { }
 
-    public float Altitude => GetProperty<float>("altitude");
-    public float Latitude => GetProperty<float>("latitude");
-    public float Longitude => GetProperty<float>("longitude");
+    public double Altitude => GetProperty<double>("altitude");
+    public double Latitude => GetProperty<double>("latitude");
+    public double Longitude => GetProperty<double>("longitude");
 
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<GnssMeasurement: {Latitude}, {Longitude}, {Altitude}>";
@@ -22,7 +22,7 @@ public sealed class ImuMeasurement : SensorData
     public ImuMeasurement() : base(Create("ImuMeasurement")) { }
 
     public Vector3D Accelerometer => GetProperty<Vector3D>("accelerometer")!;
-    public float Compass => GetProperty<float>("compass");
+    public double Compass => GetProperty<double>("compass");
     public Vector3D Gyroscope => GetProperty<Vector3D>("gyroscope")!;
 
     public override string ToString() =>
@@ -35,7 +35,7 @@ public sealed class LidarDetection : PythonObject
     public LidarDetection() : base(Create("LidarDetection")) { }
 
     public Location Point => GetProperty<Location>("point")!;
-    public float Intensity => GetProperty<float>("intensity");
+    public double Intensity => GetProperty<double>("intensity");
 
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<LidarDetection: {Intensity}>";
@@ -47,7 +47,7 @@ public sealed class LidarMeasurement : SensorData, IReadOnlyList<LidarDetection>
     public LidarMeasurement() : base(Create("LidarMeasurement")) { }
 
     public int Channels => GetProperty<int>("channels")!;
-    public float HorizontalAngle => GetProperty<float>("horizontal_angle");
+    public double HorizontalAngle => GetProperty<double>("horizontal_angle");
     public byte[] RawData => GetProperty<byte[]>("raw_data") ?? [];
 
     public void SaveToDisk(string path) =>
@@ -156,10 +156,10 @@ public sealed class RadarDetection : PythonObject
     public RadarDetection(PyObject pythonObject) : base(pythonObject) { }
     public RadarDetection() : base(Create("RadarDetection")) { }
 
-    public float Altitude => GetProperty<float>("altitude");
-    public float Azimuth => GetProperty<float>("azimuth");
-    public float Depth => GetProperty<float>("depth");
-    public float Velocity => GetProperty<float>("velocity");
+    public double Altitude => GetProperty<double>("altitude");
+    public double Azimuth => GetProperty<double>("azimuth");
+    public double Depth => GetProperty<double>("depth");
+    public double Velocity => GetProperty<double>("velocity");
 
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<RadarDetection: {Depth}>";
@@ -276,7 +276,7 @@ public sealed class SemanticLidarDetection : PythonObject
     public SemanticLidarDetection() : base(Create("SemanticLidarDetection")) { }
 
     public Location Point => GetProperty<Location>("point")!;
-    public float CosIncAngle => GetProperty<float>("cos_inc_angle");
+    public double CosIncAngle => GetProperty<double>("cos_inc_angle");
     public uint ObjectIdx => GetProperty<uint>("object_idx");
     public uint ObjectTag => GetProperty<uint>("object_tag");
 
@@ -290,7 +290,7 @@ public sealed class SemanticLidarMeasurement : SensorData, IReadOnlyList<Semanti
     public SemanticLidarMeasurement() : base(Create("SemanticLidarMeasurement")) { }
 
     public int Channels => GetProperty<int>("channels");
-    public float HorizontalAngle => GetProperty<float>("horizontal_angle");
+    public double HorizontalAngle => GetProperty<double>("horizontal_angle");
     public byte[] RawData => GetProperty<byte[]>("raw_data") ?? [];
 
     public void SaveToDisk(string path) =>

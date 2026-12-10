@@ -115,7 +115,7 @@ public sealed class World : PythonObject
 
     public LabelledPoint? GroundProjection(
         Location location,
-        float searchDistance)
+        double searchDistance)
         => Invoke<LabelledPoint?>("ground_projection", location, searchDistance);
 
     public void LoadMapLayer(MapLayer mapLayers)
@@ -127,7 +127,7 @@ public sealed class World : PythonObject
     public LabelledPoint? ProjectPoint(
         Location location,
         Vector3D direction,
-        float searchDistance)
+        double searchDistance)
         => Invoke<LabelledPoint?>("project_point",
             location, direction, searchDistance);
 
@@ -145,7 +145,7 @@ public sealed class World : PythonObject
         => Invoke<Actor>("spawn_actor",
             blueprint, transform, attachTo, attachment)!;
 
-    public int Tick(float seconds = 10.0f)
+    public int Tick(double seconds = 10.0f)
         => Invoke<int>("tick", seconds);
 
     public Actor? TrySpawnActor(
@@ -158,7 +158,7 @@ public sealed class World : PythonObject
     public void UnloadMapLayer(MapLayer mapLayers)
         => Invoke("unload_map_layer", mapLayers);
 
-    public WorldSnapshot WaitForTick(float seconds = 10.0f)
+    public WorldSnapshot WaitForTick(double seconds = 10.0f)
         => Invoke<WorldSnapshot>("wait_for_tick", seconds)!;
 
 
@@ -213,7 +213,7 @@ public sealed class World : PythonObject
 
     public IReadOnlyList<TrafficLight> GetTrafficLightsFromWaypoint(
         Waypoint waypoint,
-        float distance)
+        double distance)
         => Invoke<IReadOnlyList<TrafficLight>>(
             "get_traffic_lights_from_waypoint", waypoint, distance) ?? [];
 
@@ -235,7 +235,7 @@ public sealed class World : PythonObject
         set => Invoke("set_weather", value);
     }
 
-    public void SetPedestriansCrossFactor(float percentage = 0f)
+    public void SetPedestriansCrossFactor(double percentage = 0f)
         => Invoke("set_pedestrians_cross_factor", percentage);
     public void SetPedestriansCrossFactor(int seed)
         => Invoke("set_pedestrians_seed", seed);

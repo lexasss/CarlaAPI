@@ -55,9 +55,9 @@ public sealed class Landmark : PythonObject
 
     // Instance variables
     public int RoadId => GetProperty<int>("road_id");
-    public float Distance => GetProperty<float>("distance");
-    public float S => GetProperty<float>("s");
-    public float T => GetProperty<float>("t");
+    public double Distance => GetProperty<double>("distance");
+    public double S => GetProperty<double>("s");
+    public double T => GetProperty<double>("t");
 
     public string Id => GetProperty<string>("id") ?? string.Empty;
     public string Name => GetProperty<string>("name") ?? string.Empty;
@@ -65,22 +65,22 @@ public sealed class Landmark : PythonObject
     public bool IsDynamic => GetProperty<bool>("is_dynamic");
     public LandmarkOrientation Orientation => GetProperty<LandmarkOrientation>("orientation");
 
-    public float ZOffset => GetProperty<float>("z_offset");
+    public double ZOffset => GetProperty<double>("z_offset");
 
     public string Country => GetProperty<string>("country") ?? string.Empty;
     public string Type => GetProperty<string>("type") ?? string.Empty;
     public string SubType => GetProperty<string>("sub_type") ?? string.Empty;
 
-    public float Value => GetProperty<float>("value");
+    public double Value => GetProperty<double>("value");
     public string Unit => GetProperty<string>("unit") ?? string.Empty;
 
-    public float Height => GetProperty<float>("height");
-    public float Width => GetProperty<float>("width");
+    public double Height => GetProperty<double>("height");
+    public double Width => GetProperty<double>("width");
     public string Text => GetProperty<string>("text") ?? string.Empty;
 
-    public float HOffset => GetProperty<float>("h_offset");
-    public float Pitch => GetProperty<float>("pitch");
-    public float Roll => GetProperty<float>("roll");
+    public double HOffset => GetProperty<double>("h_offset");
+    public double Pitch => GetProperty<double>("pitch");
+    public double Roll => GetProperty<double>("roll");
 
     public Waypoint? Waypoint => GetProperty<Waypoint?>("waypoint");
     public Transform? Transform => GetProperty<Transform>("transform");

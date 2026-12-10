@@ -27,7 +27,7 @@ public sealed class Map : PythonObject
     public string Name => GetProperty<string>("name") ?? string.Empty;
 
     // Methods
-    public List<Waypoint> GenerateWaypoints(float distance) =>
+    public List<Waypoint> GenerateWaypoints(double distance) =>
         Invoke<List<Waypoint>>("generate_waypoints", distance) ?? [];
 
     public void SaveToDisk(string path) =>
@@ -67,6 +67,6 @@ public sealed class Map : PythonObject
         LaneType laneType = LaneType.Driving) =>
         Invoke<Waypoint?>("get_waypoint", location, projectToRoad, laneType);
 
-    public Waypoint? GetWaypointXodr(int roadId, int laneId, float s) =>
+    public Waypoint? GetWaypointXodr(int roadId, int laneId, double s) =>
         Invoke<Waypoint?>("get_waypoint_xodr", roadId, laneId, s);
 }

@@ -5,7 +5,7 @@ namespace CarlaAPI;
 public class Vector3D : PythonObject
 {
     public Vector3D(PyObject pythonObject) : base(pythonObject) { }
-    public Vector3D(float x = 0f, float y = 0f, float z = 0f) :
+    public Vector3D(double x = 0f, double y = 0f, double z = 0f) :
         base(Create("Vector3D", x, y, z)) { }
 
     public double X => GetProperty<double>("x");
@@ -16,32 +16,32 @@ public class Vector3D : PythonObject
     public Vector3D Cross(Vector3D vector) =>
         Invoke<Vector3D>("cross", vector)!;
 
-    public float Distance(Vector3D vector) =>
-        Invoke<float>("distance", vector);
+    public double Distance(Vector3D vector) =>
+        Invoke<double>("distance", vector);
 
-    public float Distance2D(Vector3D vector) =>
-        Invoke<float>("distance_2d", vector);
+    public double Distance2D(Vector3D vector) =>
+        Invoke<double>("distance_2d", vector);
 
-    public float DistanceSquared(Vector3D vector) =>
-        Invoke<float>("distance_squared", vector);
+    public double DistanceSquared(Vector3D vector) =>
+        Invoke<double>("distance_squared", vector);
 
-    public float DistanceSquared2D(Vector3D vector) =>
-        Invoke<float>("distance_squared_2d", vector);
+    public double DistanceSquared2D(Vector3D vector) =>
+        Invoke<double>("distance_squared_2d", vector);
 
-    public float Dot(Vector3D vector) =>
-        Invoke<float>("dot", vector);
+    public double Dot(Vector3D vector) =>
+        Invoke<double>("dot", vector);
 
-    public float Dot2D(Vector3D vector) =>
-        Invoke<float>("dot_2d", vector);
+    public double Dot2D(Vector3D vector) =>
+        Invoke<double>("dot_2d", vector);
 
-    public float Length =>
-        Invoke<float>("length");
+    public double Length =>
+        Invoke<double>("length");
 
     public Vector3D MakeUnitVector =>
         Invoke<Vector3D>("make_unit_vector")!;
 
-    public float SquaredLength =>
-        Invoke<float>("squared_length");
+    public double SquaredLength =>
+        Invoke<double>("squared_length");
 
     // Dunder methods
     public Vector3D Abs =>

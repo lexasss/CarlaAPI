@@ -39,6 +39,6 @@ public sealed class ObstacleDetectionEvent : SensorData
 
     public Actor? Actor => GetProperty<Actor>("actor");
     public Actor? OtherActor => GetProperty<Actor>("other_actor");
-    public float Distance => GetProperty<float>("distance");
+    public double Distance => GetProperty<double>("distance");
 }
 

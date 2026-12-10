@@ -6,7 +6,7 @@ namespace CarlaAPI;
 public sealed class OpticalFlowPixel : PythonObject
 {
     public OpticalFlowPixel(PyObject pythonObject) : base(pythonObject) { }
-    public OpticalFlowPixel(float x = 0, float y = 0) :
+    public OpticalFlowPixel(double x = 0, double y = 0) :
         base(Create("OpticalFlowPixel", x, y)) { }
 
     public double X => GetProperty<double>("x");
@@ -26,7 +26,7 @@ public sealed class OpticalFlowImage : SensorData, IReadOnlyList<OpticalFlowPixe
     public OpticalFlowImage() : base(Create("OpticalFlowImage")) { }
 
     // Instance variables
-    public float Fov => GetProperty<float>("fov");
+    public double Fov => GetProperty<double>("fov");
     public int Height => GetProperty<int>("height");
     public int Width => GetProperty<int>("width");
     public byte[] RawData => GetProperty<byte[]>("raw_data") ?? [];

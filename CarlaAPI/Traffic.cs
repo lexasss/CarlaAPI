@@ -30,25 +30,25 @@ public sealed class TrafficLight : TrafficSign
         set => Invoke("set_state", value);
     }
 
-    public float GreenTime
+    public double GreenTime
     {
-        get => Invoke<float>("get_green_time");
+        get => Invoke<double>("get_green_time");
         set => Invoke("set_green_time", value);
     }
 
-    public float YellowTime
+    public double YellowTime
     {
-        get => Invoke<float>("get_yellow_time");
+        get => Invoke<double>("get_yellow_time");
         set => Invoke("set_yellow_time", value);
     }
 
-    public float RedTime
+    public double RedTime
     {
-        get => Invoke<float>("get_red_time");
+        get => Invoke<double>("get_red_time");
         set => Invoke("set_red_time", value);
     }
 
-    public float ElapsedTime => Invoke<float>("get_elapsed_time");
+    public double ElapsedTime => Invoke<double>("get_elapsed_time");
 
     public int PoleIndex => Invoke<int>("get_pole_index");
 
@@ -82,35 +82,35 @@ public sealed class TrafficManager : PythonObject
     public void CollisionDetection(Actor referenceActor, Actor otherActor, bool detectCollision) =>
         Invoke("collision_detection", referenceActor, otherActor, detectCollision);
 
-    public void DistanceToLeadingVehicle(Actor actor, float distance) =>
+    public void DistanceToLeadingVehicle(Actor actor, double distance) =>
         Invoke("distance_to_leading_vehicle", actor, distance);
 
     public void ForceLaneChange(Actor actor, bool direction) =>
         Invoke("force_lane_change", actor, direction);
 
-    public void GlobalPercentageSpeedDifference(float percentage) =>
+    public void GlobalPercentageSpeedDifference(double percentage) =>
         Invoke("global_percentage_speed_difference", percentage);
 
-    public void IgnoreLightsPercentage(Actor actor, float percentage) =>
+    public void IgnoreLightsPercentage(Actor actor, double percentage) =>
         Invoke("ignore_lights_percentage", actor, percentage);
 
-    public void IgnoreSignsPercentage(Actor actor, float percentage) =>
+    public void IgnoreSignsPercentage(Actor actor, double percentage) =>
         Invoke("ignore_signs_percentage", actor, percentage);
 
-    public void IgnoreVehiclesPercentage(Actor actor, float percentage) =>
+    public void IgnoreVehiclesPercentage(Actor actor, double percentage) =>
         Invoke("ignore_vehicles_percentage", actor, percentage);
 
-    public void IgnoreWalkersPercentage(Actor actor, float percentage) =>
+    public void IgnoreWalkersPercentage(Actor actor, double percentage) =>
         Invoke("ignore_walkers_percentage", actor, percentage);
 
-    public void VehiclePercentageSpeedDifference(Actor actor, float percentage) =>
+    public void VehiclePercentageSpeedDifference(Actor actor, double percentage) =>
         Invoke("vehicle_percentage_speed_difference", actor, percentage);
 
     // Getter
     public ushort Port => Invoke<ushort>("get_port");
 
     // Configuration methods
-    public void SetBoundariesRespawnDormantVehicles(float lowerBound, float upperBound)
+    public void SetBoundariesRespawnDormantVehicles(double lowerBound, double upperBound)
     {
         if (lowerBound > upperBound)
             throw new ArgumentException("Lower bound cannot be greater than upper bound.");
@@ -120,19 +120,19 @@ public sealed class TrafficManager : PythonObject
         Invoke("set_boundaries_respawn_dormant_vehicles", lowerBound, upperBound);
     }
 
-    public void SetGlobalDistanceToLeadingVehicle(float distance) =>
+    public void SetGlobalDistanceToLeadingVehicle(double distance) =>
         Invoke("set_global_distance_to_leading_vehicle", distance);
 
     public void SetHybridPhysicsMode(bool enabled = false) =>
         Invoke("set_hybrid_physics_mode", enabled);
 
-    public void SetHybridPhysicsRadius(float radius = 50.0f) =>
+    public void SetHybridPhysicsRadius(double radius = 50.0f) =>
         Invoke("set_hybrid_physics_radius", radius);
 
     public void SetOsmMode(bool modeSwitch = true) =>
         Invoke("set_osm_mode", modeSwitch);
 
-    public void KeepRightRulePercentage(Actor actor, float percentage) =>
+    public void KeepRightRulePercentage(Actor actor, double percentage) =>
         Invoke("keep_right_rule_percentage", actor, percentage);
 
     public void SetRandomDeviceSeed(int value) =>

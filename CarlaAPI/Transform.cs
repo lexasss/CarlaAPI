@@ -5,11 +5,11 @@ namespace CarlaAPI;
 public sealed class Location : Vector3D
 {
     public Location(PyObject pythonObject) : base(pythonObject) { }
-    public Location(float x = 0f, float y = 0f, float z = 0f) : 
+    public Location(double x = 0f, double y = 0f, double z = 0f) : 
         base(Create("Location", x, y, z)) { }
 
-    public float Distance(Location location) =>
-        Invoke<float>("distance", location);
+    public double Distance(Location location) =>
+        Invoke<double>("distance", location);
 
     public new Location Abs =>
         Invoke<Location>("__abs__")!;
@@ -25,12 +25,12 @@ public sealed class Location : Vector3D
 public sealed class Rotation : PythonObject
 {
     public Rotation(PyObject pythonObject) : base(pythonObject) { }
-    public Rotation(float pitch = 0f, float yaw = 0f, float roll = 0f) :
+    public Rotation(double pitch = 0f, double yaw = 0f, double roll = 0f) :
         base(Create("Rotation", pitch, yaw, roll)) { }
 
-    public float Pitch => GetProperty<float>("pitch");
-    public float Yaw => GetProperty<float>("yaw");
-    public float Roll => GetProperty<float>("roll");
+    public double Pitch => GetProperty<double>("pitch");
+    public double Yaw => GetProperty<double>("yaw");
+    public double Roll => GetProperty<double>("roll");
 
     public Vector3D ForwardVector => Invoke<Vector3D>("get_forward_vector")!;
     public Vector3D RightVector => Invoke<Vector3D>("get_right_vector")!;
@@ -66,11 +66,11 @@ public sealed class Transform : PythonObject
     public Vector3D UpVector =>
         Invoke<Vector3D>("get_up_vector")!;
 
-    public float[][] Matrix =>
-        Invoke<float[][]>("get_matrix")!;
+    public double[][] Matrix =>
+        Invoke<double[][]>("get_matrix")!;
 
-    public float[][] InverseMatrix =>
-        Invoke<float[][]>("get_inverse_matrix")!;
+    public double[][] InverseMatrix =>
+        Invoke<double[][]>("get_inverse_matrix")!;
 
     public bool Equals(Transform other) =>
         Invoke<bool>("__eq__", other);

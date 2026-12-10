@@ -6,19 +6,19 @@ public sealed class WeatherParameters : PythonObject
 {
     public WeatherParameters(PyObject pythonObject) : base(pythonObject) { }
     public WeatherParameters(
-            float cloudiness = 0f,
-            float precipitation = 0f,
-            float precipitationDeposits = 0f,
-            float windIntensity = 0f,
-            float sunAzimuthAngle = 0f,
-            float sunAltitudeAngle = 0f,
-            float fogDensity = 0f,
-            float fogDistance = 0f,
-            float wetness = 0f,
-            float fogFalloff = 0f,
-            float scatteringIntensity = 0f,
-            float mieScatteringScale = 0f,
-            float rayleighScatteringScale = 0.0331f) : 
+            double cloudiness = 0f,
+            double precipitation = 0f,
+            double precipitationDeposits = 0f,
+            double windIntensity = 0f,
+            double sunAzimuthAngle = 0f,
+            double sunAltitudeAngle = 0f,
+            double fogDensity = 0f,
+            double fogDistance = 0f,
+            double wetness = 0f,
+            double fogFalloff = 0f,
+            double scatteringIntensity = 0f,
+            double mieScatteringScale = 0f,
+            double rayleighScatteringScale = 0.0331f) : 
         base(Create("WeatherParameters",
             cloudiness,
             precipitation,
@@ -50,24 +50,24 @@ public sealed class WeatherParameters : PythonObject
     public static WeatherParameters MidRainSunset { get; } = CreateStatic<WeatherParameters>("MidRainSunset")!;
     public static WeatherParameters HardRainSunset { get; } = CreateStatic<WeatherParameters>("HardRainSunset")!;
 
-    public float Cloudiness => GetProperty<float>("cloudiness");
-    public float Precipitation => GetProperty<float>("precipitation");
-    public float PrecipitationDeposits => GetProperty<float>("precipitation_deposits");
-    public float WindIntensity => GetProperty<float>("wind_intensity");
+    public double Cloudiness => GetProperty<double>("cloudiness");
+    public double Precipitation => GetProperty<double>("precipitation");
+    public double PrecipitationDeposits => GetProperty<double>("precipitation_deposits");
+    public double WindIntensity => GetProperty<double>("wind_intensity");
 
-    public float SunAzimuthAngle => GetProperty<float>("sun_azimuth_angle");
-    public float SunAltitudeAngle => GetProperty<float>("sun_altitude_angle");
+    public double SunAzimuthAngle => GetProperty<double>("sun_azimuth_angle");
+    public double SunAltitudeAngle => GetProperty<double>("sun_altitude_angle");
 
-    public float FogDensity => GetProperty<float>("fog_density");
-    public float FogDistance => GetProperty<float>("fog_distance");
-    public float FogFalloff => GetProperty<float>("fog_falloff");
+    public double FogDensity => GetProperty<double>("fog_density");
+    public double FogDistance => GetProperty<double>("fog_distance");
+    public double FogFalloff => GetProperty<double>("fog_falloff");
 
-    public float Wetness => GetProperty<float>("wetness");
-    public float ScatteringIntensity => GetProperty<float>("scattering_intensity");
-    public float MieScatteringScale => GetProperty<float>("mie_scattering_scale");
-    public float RayleighScatteringScale => GetProperty<float>("rayleigh_scattering_scale");
+    public double Wetness => GetProperty<double>("wetness");
+    public double ScatteringIntensity => GetProperty<double>("scattering_intensity");
+    public double MieScatteringScale => GetProperty<double>("mie_scattering_scale");
+    public double RayleighScatteringScale => GetProperty<double>("rayleigh_scattering_scale");
 
-    public float DustStorm => GetProperty<float>("dust_storm");
+    public double DustStorm => GetProperty<double>("dust_storm");
 
     public bool Equals(WeatherParameters other) =>
         Invoke<bool>("__eq__", other);

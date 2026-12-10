@@ -17,7 +17,7 @@ public sealed class Image : SensorData, IReadOnlyList<Color>
     public Image() : base(Create("Image")) { }
     
     // Instance variables
-    public float Fov => GetProperty<float>("fov");
+    public double Fov => GetProperty<double>("fov");
     public int Height => GetProperty<int>("height");
     public int Width => GetProperty<int>("width");
     public byte[] RawData => GetProperty<byte[]>("raw_data") ?? [];

@@ -14,10 +14,10 @@ public enum LightGroup
 public sealed class LightState : PythonObject
 {
     public LightState(PyObject pythonObject) : base(pythonObject) { }
-    public LightState(float intensity = 0f, Color? color = null, LightGroup group = LightGroup.None, bool active = false) :
+    public LightState(double intensity = 0f, Color? color = null, LightGroup group = LightGroup.None, bool active = false) :
         base(Create("LightState", intensity, color, group, active)) { }
 
-    public float Intensity => GetProperty<float>("intensity");
+    public double Intensity => GetProperty<double>("intensity");
     public Color Color => GetProperty<Color>("color")!;
     public LightGroup Group => GetProperty<LightGroup>("group");
     public bool Active => GetProperty<bool>("active");
@@ -40,9 +40,9 @@ public sealed class Light : PythonObject
         set => Invoke("set_color", value);
     }
 
-    public float Intensity
+    public double Intensity
     {
-        get => GetProperty<float>("intensity");
+        get => GetProperty<double>("intensity");
         set => Invoke("set_intensity", value);
     }
 
@@ -88,8 +88,8 @@ public sealed class LightManager : PythonObject
     public List<Color> GetColor(IEnumerable<Light> lights) =>
         Invoke<List<Color>>("get_color", lights) ?? [];
 
-    public List<float> GetIntensity(IEnumerable<Light> lights) =>
-        Invoke<List<float>>("get_intensity", lights) ?? [];
+    public List<double> GetIntensity(IEnumerable<Light> lights) =>
+        Invoke<List<double>>("get_intensity", lights) ?? [];
 
     public List<LightGroup> GetLightGroup(IEnumerable<Light> lights) =>
         Invoke<List<LightGroup>>("get_light_group", lights) ?? [];
@@ -121,12 +121,12 @@ public sealed class LightManager : PythonObject
 
     public void SetIntensity(
         IEnumerable<Light> lights,
-        float intensity) =>
+        double intensity) =>
         Invoke("set_intensity", lights, intensity);
 
     public void SetIntensities(
         IEnumerable<Light> lights,
-        IEnumerable<float> intensities) =>
+        IEnumerable<double> intensities) =>
         Invoke("set_intensities", lights, intensities);
 
     public void SetLightGroup(

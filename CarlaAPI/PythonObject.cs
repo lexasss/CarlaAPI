@@ -74,9 +74,58 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
 
     public void Dispose()
     {
-        PythonObj.Dispose();
-        GC.SuppressFinalize(this);
+        if (PythonObj.Refcount == 0)
+        {
+            PythonObj.Dispose();
+            GC.SuppressFinalize(this);
+        }
     }
 
     public override string? ToString() => PythonObj.ToString();
+
+    #region Internal
+
+    protected int PythonLength()
+    {
+        using (Py.GIL())
+        {
+            return checked((int)PythonObj.Length());
+        }
+    }
+
+    protected PyObject PythonGetItem(int index)
+    {
+        using (Py.GIL())
+        {
+            return PythonObj.GetItem(index);
+        }
+    }
+
+    protected void PythonSetItem(int index, object value)
+    {
+        using (Py.GIL())
+        {
+            var v = PythonUtils.ToPython(value);
+            PythonObj.SetItem(index, v);
+        }
+    }
+
+    protected List<T> PythonToList<T>(Func<PyObject, T> converter)
+    {
+        var result = new List<T>();
+
+        using (Py.GIL())
+        {
+            using var iterator = PythonObj.GetIterator();
+
+            while (iterator.MoveNext())
+            {
+                result.Add(converter(iterator.Current));
+            }
+        }
+
+        return result;
+    }
+
+    #endregion
 }

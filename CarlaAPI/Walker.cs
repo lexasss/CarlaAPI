@@ -20,7 +20,7 @@ public sealed class Walker : Actor
     public void SetBones(WalkerBoneControlIn bones) =>
         Invoke("set_bones", bones);
 
-    public void BlendPose(float blendValue) =>
+    public void BlendPose(double blendValue) =>
         Invoke("blend_pose", blendValue);
 
     public void HidePose() =>
@@ -50,7 +50,7 @@ public sealed class WalkerAIController : Actor
     public void GoToLocation(Location destination) =>
         Invoke("go_to_location", destination);
 
-    public void SetMaxSpeed(float speed = 1.4f) =>
+    public void SetMaxSpeed(double speed = 1.4f) =>
         Invoke("set_max_speed", speed);
 
     public override string ToString() =>
@@ -100,11 +100,11 @@ public sealed class WalkerBoneControlOut : PythonObject
 public sealed class WalkerControl : PythonObject
 {
     public WalkerControl(PyObject pythonObject) : base(pythonObject) { }
-    public WalkerControl(Vector3D? direction = null, float speed = 0f, bool jump = false) :
+    public WalkerControl(Vector3D? direction = null, double speed = 0f, bool jump = false) :
         base(Create("Vector2D", direction, speed, jump)) { }
 
     public Vector3D Direction => GetProperty<Vector3D>("direction")!;
-    public float Speed => GetProperty<float>("speed");
+    public double Speed => GetProperty<double>("speed");
     public bool Jump => GetProperty<bool>("jump");
 
     public bool Equals(WalkerControl other) =>

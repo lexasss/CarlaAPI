@@ -76,7 +76,7 @@ public static class PythonUtils
         if (value is long longValue)
             return new PyInt(longValue);
 
-        if (value is float single)
+        if (value is double single)
             return new PyFloat(single);
 
         if (value is double dbl)
@@ -189,6 +189,9 @@ public static class PythonUtils
         }
 
         if (typeName == "float")
+            return value.As<double>();
+
+        if (typeName == "double")
             return value.As<double>();
 
         if (typeName == "str")

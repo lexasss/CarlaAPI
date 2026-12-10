@@ -5,12 +5,12 @@ namespace CarlaAPI;
 public sealed class GeoLocation : PythonObject
 {
     public GeoLocation(PyObject pythonObject) : base(pythonObject) { }
-    public GeoLocation(float latitude = 0f, float longitude = 0f, float altitude = 0f) :
+    public GeoLocation(double latitude = 0f, double longitude = 0f, double altitude = 0f) :
         base(Create("GeoLocation", latitude, longitude, altitude)) { }
 
-    public float Latitude => GetProperty<float>("latitude");
-    public float Longitude => GetProperty<float>("longitude");
-    public float Altitude => GetProperty<float>("altitude");
+    public double Latitude => GetProperty<double>("latitude");
+    public double Longitude => GetProperty<double>("longitude");
+    public double Altitude => GetProperty<double>("altitude");
 
     public bool Equals(GeoLocation other) => Invoke<bool>("__eq__", other);
     public bool NotEquals(GeoLocation other) => Invoke<bool>("__ne__", other);

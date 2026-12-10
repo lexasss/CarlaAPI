@@ -5,15 +5,15 @@ namespace CarlaAPI;
 public sealed class Vector2D : PythonObject
 {
     public Vector2D(PyObject pythonObject) : base(pythonObject) { }
-    public Vector2D(float x = 0f, float y = 0f) :
+    public Vector2D(double x = 0f, double y = 0f) :
         base(Create("Vector2D", x, y)) { }
 
-    public float X => GetProperty<float>("x");
-    public float Y => GetProperty<float>("y");
+    public double X => GetProperty<double>("x");
+    public double Y => GetProperty<double>("y");
 
-    public float Length => Invoke<float>("length");
+    public double Length => Invoke<double>("length");
 
-    public float SquaredLength => Invoke<float>("squared_length");
+    public double SquaredLength => Invoke<double>("squared_length");
 
     public Vector3D MakeUnitVector =>
         Invoke<Vector3D>("make_unit_vector")!;

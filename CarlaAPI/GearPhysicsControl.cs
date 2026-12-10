@@ -5,12 +5,12 @@ namespace CarlaAPI;
 public sealed class GearPhysicsControl : PythonObject
 {
     public GearPhysicsControl(PyObject pythonObject) : base(pythonObject) { }
-    public GearPhysicsControl(float ratio = 1f, float downRatio = 0.5f, float upRatio = 0.65f) :
+    public GearPhysicsControl(double ratio = 1f, double downRatio = 0.5f, double upRatio = 0.65f) :
             base(Create("GearPhysicsControl", ratio, downRatio, upRatio)) { }
 
-    public float Ratio => GetProperty<float>("ratio");
-    public float DownRatio => GetProperty<float>("downRatio");
-    public float UpRatio => GetProperty<float>("upRatio");
+    public double Ratio => GetProperty<double>("ratio");
+    public double DownRatio => GetProperty<double>("downRatio");
+    public double UpRatio => GetProperty<double>("upRatio");
 
     public bool Equals(GearPhysicsControl other) => Invoke<bool>("__eq__", other);
     public bool NotEquals(GearPhysicsControl other) => Invoke<bool>("__ne__", other);

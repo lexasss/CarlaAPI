@@ -43,12 +43,12 @@ public sealed class WheelPhysicsControl : PythonObject
 {
     public WheelPhysicsControl(PyObject pythonObject) : base(pythonObject) { }
     public WheelPhysicsControl(
-            float tireFriction = 2f,
-            float dampingRate = 0.25f,
-            float maxSteerAngle = 70f,
-            float radius = 30f,
-            float maxBrakeTorque = 1500f,
-            float maxHandbrakeTorque = 3000f,
+            double tireFriction = 2f,
+            double dampingRate = 0.25f,
+            double maxSteerAngle = 70f,
+            double radius = 30f,
+            double maxBrakeTorque = 1500f,
+            double maxHandbrakeTorque = 3000f,
             Vector3D? position = null) :
         base(Create("WheelPhysicsControl",
             tireFriction,
@@ -60,18 +60,18 @@ public sealed class WheelPhysicsControl : PythonObject
             position))
     { }
 
-    public float TireFriction => GetProperty<float>("tire_friction");
-    public float DampingRate => GetProperty<float>("damping_rate");
-    public float MaxSteerAngle => GetProperty<float>("max_steer_angle");
-    public float Radius => GetProperty<float>("radius");
-    public float MaxBrakeTorque => GetProperty<float>("max_brake_torque");
-    public float MaxHandbrakeTorque => GetProperty<float>("max_handbrake_torque");
+    public double TireFriction => GetProperty<double>("tire_friction");
+    public double DampingRate => GetProperty<double>("damping_rate");
+    public double MaxSteerAngle => GetProperty<double>("max_steer_angle");
+    public double Radius => GetProperty<double>("radius");
+    public double MaxBrakeTorque => GetProperty<double>("max_brake_torque");
+    public double MaxHandbrakeTorque => GetProperty<double>("max_handbrake_torque");
 
     public Vector3D Position => GetProperty<Vector3D>("position")!;
 
-    public float LongStiffValue => GetProperty<float>("long_stiff_value");
-    public float LatStiffMaxLoad => GetProperty<float>("lat_stiff_max_load");
-    public float LatStiffValue => GetProperty<float>("lat_stiff_value");
+    public double LongStiffValue => GetProperty<double>("long_stiff_value");
+    public double LatStiffMaxLoad => GetProperty<double>("lat_stiff_max_load");
+    public double LatStiffValue => GetProperty<double>("lat_stiff_value");
 
     public bool Equals(WheelPhysicsControl other) =>
         Invoke<bool>("__eq__", other);
@@ -87,9 +87,9 @@ public sealed class VehicleControl : PythonObject
 {
     public VehicleControl(PyObject pythonObject) : base(pythonObject) { }
     public VehicleControl(
-            float throttle = 0f, 
-            float steer = 0f, 
-            float brake = 0f, 
+            double throttle = 0f, 
+            double steer = 0f, 
+            double brake = 0f, 
             bool handBrake = false, 
             bool reverse = false, 
             bool manualGearShift = false, 
@@ -104,9 +104,9 @@ public sealed class VehicleControl : PythonObject
             gear))
     { }
 
-    public float Throttle => GetProperty<float>("throttle");
-    public float Steer => GetProperty<float>("steer");
-    public float Brake => GetProperty<float>("brake");
+    public double Throttle => GetProperty<double>("throttle");
+    public double Steer => GetProperty<double>("steer");
+    public double Brake => GetProperty<double>("brake");
     public bool HandBrake => GetProperty<bool>("hand_brake");
     public bool Reverse => GetProperty<bool>("reverse");
     public bool ManualGearShift => GetProperty<bool>("manual_gear_shift");
@@ -127,22 +127,22 @@ public sealed class VehiclePhysicsControl : PythonObject
     public VehiclePhysicsControl(PyObject pythonObject) : base(pythonObject) { }
     public VehiclePhysicsControl(
             IReadOnlyList<Vector2D> torqueCurve,
-            float maxRpm = 5000f,
-            float moi = 1f,
-            float dampingRateFullThrottle = 0.15f,
-            float dampingRateZeroThrottleClutchEngaged = 2f,
-            float dampingRateZeroThrottleClutchDisengaged = 0.35f,
+            double maxRpm = 5000f,
+            double moi = 1f,
+            double dampingRateFullThrottle = 0.15f,
+            double dampingRateZeroThrottleClutchEngaged = 2f,
+            double dampingRateZeroThrottleClutchDisengaged = 0.35f,
             bool useGearAutobox = true,
-            float gearSwitchTime = 0.5f,
-            float clutchStrength = 10f,
-            float finalRatio = 4f,
+            double gearSwitchTime = 0.5f,
+            double clutchStrength = 10f,
+            double finalRatio = 4f,
             IReadOnlyList<GearPhysicsControl>? forwardGears = null,
-            float dragCoefficient = 0.3f,
+            double dragCoefficient = 0.3f,
             Vector3D? centerOfMass = null,
             Vector2D? steeringCurve = null,
             IReadOnlyList<WheelPhysicsControl>? wheels = null,
             bool useSweepWheelCollision = false,
-            float mass = 1000f) :
+            double mass = 1000f) :
         base(Create("VehiclePhysicsControl",
             torqueCurve,
             maxRpm,
@@ -165,28 +165,28 @@ public sealed class VehiclePhysicsControl : PythonObject
 
     public IReadOnlyList<Vector2D> TorqueCurve => GetProperty<IReadOnlyList<Vector2D>>("torque_curve") ?? [];
 
-    public float MaxRpm => GetProperty<float>("max_rpm");
-    public float Moi => GetProperty<float>("moi");
+    public double MaxRpm => GetProperty<double>("max_rpm");
+    public double Moi => GetProperty<double>("moi");
 
-    public float DampingRateFullThrottle =>
-        GetProperty<float>("damping_rate_full_throttle");
+    public double DampingRateFullThrottle =>
+        GetProperty<double>("damping_rate_full_throttle");
 
-    public float DampingRateZeroThrottleClutchEngaged =>
-        GetProperty<float>("damping_rate_zero_throttle_clutch_engaged");
+    public double DampingRateZeroThrottleClutchEngaged =>
+        GetProperty<double>("damping_rate_zero_throttle_clutch_engaged");
 
-    public float DampingRateZeroThrottleClutchDisengaged =>
-        GetProperty<float>("damping_rate_zero_throttle_clutch_disengaged");
+    public double DampingRateZeroThrottleClutchDisengaged =>
+        GetProperty<double>("damping_rate_zero_throttle_clutch_disengaged");
 
     public bool UseGearAutobox => GetProperty<bool>("use_gear_autobox");
-    public float GearSwitchTime => GetProperty<float>("gear_switch_time");
-    public float ClutchStrength => GetProperty<float>("clutch_strength");
-    public float FinalRatio => GetProperty<float>("final_ratio");
+    public double GearSwitchTime => GetProperty<double>("gear_switch_time");
+    public double ClutchStrength => GetProperty<double>("clutch_strength");
+    public double FinalRatio => GetProperty<double>("final_ratio");
 
     public IReadOnlyList<GearPhysicsControl> ForwardGears =>
         GetProperty<IReadOnlyList<GearPhysicsControl>>("forward_gears") ?? [];
 
-    public float Mass => GetProperty<float>("mass");
-    public float DragCoefficient => GetProperty<float>("drag_coefficient");
+    public double Mass => GetProperty<double>("mass");
+    public double DragCoefficient => GetProperty<double>("drag_coefficient");
 
     public Vector3D CenterOfMass =>
         GetProperty<Vector3D>("center_of_mass")!;
@@ -233,8 +233,8 @@ public sealed class Vehicle : Actor
     public void SetAutopilot(bool enabled = true) =>
         Invoke("set_autopilot", enabled);
 
-    public float SpeedLimit =>
-        Invoke<float>("get_speed_limit");
+    public double SpeedLimit =>
+        Invoke<double>("get_speed_limit");
 
     public TrafficLightState TrafficLightState =>
         Invoke<TrafficLightState>("get_traffic_light_state");

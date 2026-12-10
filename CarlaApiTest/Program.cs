@@ -24,10 +24,15 @@ internal class Program
             Console.WriteLine($"CARLA client is connected to {CARLA_IP}:{CARLA_PORT}");
             Console.WriteLine($"The map is '{world.Map.Name}'");
 
-            var ego = world.GetActor(1);
-            Console.WriteLine(ego == null 
+            var spectator = world.GetActor(1);
+            Console.WriteLine(spectator == null 
+                ? "Found no spectator"
+                : $"Spectator ID is {spectator.Id}");
+
+            var ego = world.GetActor(2);
+            Console.WriteLine(ego == null
                 ? "Found no EGO car"
-                : $"EGO car id is {ego.Id}");
+                : $"EGO car ID is {ego.Id}");
 
             var actors = world.GetActors();
 
@@ -35,10 +40,15 @@ internal class Program
             {
                 Console.WriteLine($"{actor.Id}: {actor.TypeId}");
             }
+
+            Console.WriteLine($"The cloudness is '{world.Weather.Cloudiness}'");
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error: {ex.Message}");
+        }
+        finally
+        {
         }
     }
 }

@@ -7,8 +7,8 @@ public static class Runtime
     public static bool IsInitialized => _initialized;
 
     public static PyObject Carla => _carlaModule ?? throw new InvalidOperationException("The Carla module is not initialized.");
-
     public static PyObject Builtins => _builtinsModule ?? throw new InvalidOperationException("The Builtins module is not initialized.");
+    public static PyObject Copy => _copy ?? throw new InvalidOperationException("The Copy module is not initialized.");
 
     public static void Initialize(string? pythonDll = null, string? eggPath = null)
     {
@@ -37,8 +37,9 @@ public static class Runtime
             dynamic sys = Py.Import("sys");
             sys.path.append(eggPath);
 
-            _builtinsModule = Py.Import("builtins");
             _carlaModule = Py.Import("carla");
+            _builtinsModule = Py.Import("builtins");
+            _copy = Py.Import("copy");
             /*
             var items = _carlaModule.Dir();
             for (int i = 0; i < items.Length(); i++)
@@ -65,6 +66,7 @@ public static class Runtime
 
     private static PyObject? _carlaModule;
     private static PyObject? _builtinsModule;
+    private static PyObject? _copy;
 
     #endregion
 }

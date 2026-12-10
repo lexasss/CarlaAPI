@@ -26,7 +26,7 @@ public sealed class ActorAttribute : PythonObject
     // Getter methods
     public bool? AsBool => Invoke<bool>("as_bool");
     public Color? AsColor => Invoke<Color>("as_color");
-    public float? AsFloat => Invoke<float>("as_float");
+    public double? AsFloat => Invoke<double>("as_float");
     public int? AsInt => Invoke<int>("as_int");
     public string? AsStr => Invoke<string>("as_str");
 

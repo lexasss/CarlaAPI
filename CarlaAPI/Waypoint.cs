@@ -13,25 +13,25 @@ public sealed class Waypoint : PythonObject
     public int RoadId => GetProperty<int>("road_id");
     public int SectionId => GetProperty<int>("section_id");
     public int LaneId => GetProperty<int>("lane_id");
-    public float S => GetProperty<float>("s");
+    public double S => GetProperty<double>("s");
     public bool IsJunction => GetProperty<bool>("is_junction");
-    public float LaneWidth => GetProperty<float>("lane_width");
+    public double LaneWidth => GetProperty<double>("lane_width");
     public LaneChange LaneChange => GetProperty<LaneChange>("lane_change");
     public LaneType LaneType => GetProperty<LaneType>("lane_type");
     public LaneMarking? RightLaneMarking => GetProperty<LaneMarking>("right_lane_marking");
     public LaneMarking? LeftLaneMarking => GetProperty<LaneMarking>("left_lane_marking");
 
     // Methods
-    public List<Waypoint> Next(float distance) =>
+    public List<Waypoint> Next(double distance) =>
         Invoke<List<Waypoint>>("next", distance) ?? [];
 
-    public List<Waypoint> NextUntilLaneEnd(float distance) =>
+    public List<Waypoint> NextUntilLaneEnd(double distance) =>
         Invoke<List<Waypoint>>("next_until_lane_end", distance) ?? [];
 
-    public List<Waypoint> Previous(float distance) =>
+    public List<Waypoint> Previous(double distance) =>
         Invoke<List<Waypoint>>("previous", distance) ?? [];
 
-    public List<Waypoint> PreviousUntilLaneStart(float distance) =>
+    public List<Waypoint> PreviousUntilLaneStart(double distance) =>
         Invoke<List<Waypoint>>("previous_until_lane_start", distance) ?? [];
 
     // Getter methods (no arguments)
@@ -43,12 +43,12 @@ public sealed class Waypoint : PythonObject
 
     // Getter methods (with arguments)
     public List<Landmark> GetLandmarks(
-        float distance,
+        double distance,
         bool stopAtJunction = false) =>
         Invoke<List<Landmark>>("get_landmarks", distance, stopAtJunction) ?? [];
 
     public List<Landmark> GetLandmarksOfType(
-        float distance,
+        double distance,
         string type,
         bool stopAtJunction = false) =>
         Invoke<List<Landmark>>("get_landmarks_of_type", distance, type, stopAtJunction) ?? [];
