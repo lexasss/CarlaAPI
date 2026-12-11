@@ -66,7 +66,7 @@ public static class PythonUtils
             return new PyString(str);
 
         if (value is bool flag)
-            return Runtime.Builtins
+            return Runtime.GetModule("builtins")
                 .GetAttr("bool")
                 .Invoke(new PyInt(flag ? 1 : 0));
 

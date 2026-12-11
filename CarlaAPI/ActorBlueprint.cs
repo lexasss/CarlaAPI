@@ -37,10 +37,8 @@ public sealed class ActorBlueprint : PythonObject, IEnumerable<ActorAttribute>
 
     public int Length => Invoke<int>("__len__");
 
-    public IEnumerator<ActorAttribute> GetEnumerator()
-    {
-        throw new NotImplementedException();
-    }
+    public IEnumerator<ActorAttribute> GetEnumerator() =>
+        PythonToList(py => new ActorAttribute(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 

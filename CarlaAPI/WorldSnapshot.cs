@@ -42,34 +42,8 @@ public sealed class WorldSnapshot : PythonObject, IEnumerable<ActorSnapshot>
 
     public int Length => Invoke<int>("__len__");
 
-    public IEnumerator<ActorSnapshot> GetEnumerator()
-    {
-        var managed = PythonUtils.ToManaged(PythonObj);
-        if (managed is not IEnumerable enumerable)
-        {
-            yield break;
-        }
-
-        foreach (var item in enumerable)
-        {
-            if (item is ActorSnapshot actorSnapshot)
-            {
-                yield return actorSnapshot;
-                continue;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                yield return new ActorSnapshot(pyObject);
-                continue;
-            }
-
-            if (item is not null)
-            {
-                yield return new ActorSnapshot(PyObject.FromManagedObject(item));
-            }
-        }
-    }
+    public IEnumerator<ActorSnapshot> GetEnumerator() =>
+        PythonToList(py => new ActorSnapshot(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 

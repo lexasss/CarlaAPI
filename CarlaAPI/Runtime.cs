@@ -7,23 +7,24 @@ public static class Runtime
     public static bool IsInitialized => _initialized;
 
     public static PyObject Carla => _carlaModule ?? throw new InvalidOperationException("The Carla module is not initialized.");
-    public static PyObject Builtins => _builtinsModule ?? throw new InvalidOperationException("The Builtins module is not initialized.");
-    public static PyObject Copy => _copy ?? throw new InvalidOperationException("The Copy module is not initialized.");
 
     public static void Initialize(string? pythonDll = null, string? eggPath = null)
     {
         if (_initialized)
             return;
 
-        pythonDll ??= Environment.GetEnvironmentVariable("CARLA_PYTHON_DLL");
+        if (!Path.Exists(pythonDll))
+            pythonDll = Environment.GetEnvironmentVariable("CARLA_PYTHON_DLL", EnvironmentVariableTarget.User);
+        if (!Path.Exists(eggPath))
+            eggPath = Environment.GetEnvironmentVariable("CARLA_EGG", EnvironmentVariableTarget.User);
+
         if (pythonDll is null)
             throw new InvalidOperationException(
-                "No python DLL specified. Set the CARLA_PYTHON_DLL environment variable or pass it as a parameter.");
+                "No python DLL specified. Set CARLA_PYTHON_DLL user environment variable or pass it as a parameter.");
 
-        eggPath ??= Environment.GetEnvironmentVariable("CARLA_EGG");
         if (eggPath is null)
             throw new InvalidOperationException(
-                "No egg path specified. Set the CARLA_EGG environment variable or pass it as a parameter.");
+                "No egg path specified. Set CARLA_EGG user environment variable or pass it as a parameter.");
 
         if (!PythonEngine.IsInitialized)
         {
@@ -38,8 +39,7 @@ public static class Runtime
             sys.path.append(eggPath);
 
             _carlaModule = Py.Import("carla");
-            _builtinsModule = Py.Import("builtins");
-            _copy = Py.Import("copy");
+
             /*
             var items = _carlaModule.Dir();
             for (int i = 0; i < items.Length(); i++)
@@ -52,12 +52,22 @@ public static class Runtime
         _initialized = true;
     }
 
-    public static PyObject Import(string moduleName)
+    public static PyObject GetModule(string moduleName)
     {
+        if (_modules.TryGetValue(moduleName, out var module))
+            return module;
+
         using (Py.GIL())
         {
-            return Py.Import(moduleName);
+            var importedModule = Py.Import(moduleName);
+            if (importedModule != null)
+            {
+                _modules.Add(moduleName, importedModule);
+                return importedModule;
+            }
         }
+
+        throw new Exception($"Cannot find module '{moduleName}'");
     }
 
     #region Internal
@@ -65,8 +75,8 @@ public static class Runtime
     private static bool _initialized;
 
     private static PyObject? _carlaModule;
-    private static PyObject? _builtinsModule;
-    private static PyObject? _copy;
+
+    public static Dictionary<string, PyObject> _modules = [];
 
     #endregion
 }

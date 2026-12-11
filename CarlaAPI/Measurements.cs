@@ -60,91 +60,21 @@ public sealed class LidarMeasurement : SensorData, IReadOnlyList<LidarDetection>
 
     #region IReadOnlyList
 
-    public int Count
-    {
-        get
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            return managed is IEnumerable enumerable ? enumerable.Cast<object?>().Count() : 0;
-        }
-    }
+    public int Count => PythonLength();
 
     public LidarDetection this[int index]
     {
         get
         {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
+            if (index < 0 || index >= Count)
                 throw new ArgumentOutOfRangeException(nameof(index));
-            }
 
-            var item = list[index] ?? throw new ArgumentOutOfRangeException(nameof(index));
-            if (item is LidarDetection ld)
-            {
-                return ld;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                return new LidarDetection(pyObject);
-            }
-
-            return new LidarDetection(PyObject.FromManagedObject(item));
-        }
-
-        set
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
-
-            list[index] = value;
+            return new LidarDetection(PythonGetItem(index));
         }
     }
 
-    public IEnumerator<LidarDetection> GetEnumerator()
-    {
-        var managed = PythonUtils.ToManaged(PythonObj);
-        if (managed is not IEnumerable enumerable)
-        {
-            yield break;
-        }
-
-        foreach (var item in enumerable)
-        {
-            if (item is LidarDetection ld)
-            {
-                yield return ld;
-                continue;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                yield return new LidarDetection(pyObject);
-                continue;
-            }
-
-            if (item is not null)
-            {
-                yield return new LidarDetection(PyObject.FromManagedObject(item));
-            }
-        }
-    }
+    public IEnumerator<LidarDetection> GetEnumerator() =>
+        PythonToList(py => new LidarDetection(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
@@ -179,91 +109,21 @@ public sealed class RadarMeasurement : SensorData, IReadOnlyList<RadarDetection>
 
     #region IReadOnlyList
 
-    public int Count
-    {
-        get
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            return managed is IEnumerable enumerable ? enumerable.Cast<object?>().Count() : 0;
-        }
-    }
+    public int Count => PythonLength();
 
     public RadarDetection this[int index]
     {
         get
         {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
+            if (index < 0 || index >= Count)
                 throw new ArgumentOutOfRangeException(nameof(index));
-            }
 
-            var item = list[index] ?? throw new ArgumentOutOfRangeException(nameof(index));
-            if (item is RadarDetection rd)
-            {
-                return rd;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                return new RadarDetection(pyObject);
-            }
-
-            return new RadarDetection(PyObject.FromManagedObject(item));
-        }
-
-        set
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
-
-            list[index] = value;
+            return new RadarDetection(PythonGetItem(index));
         }
     }
 
-    public IEnumerator<RadarDetection> GetEnumerator()
-    {
-        var managed = PythonUtils.ToManaged(PythonObj);
-        if (managed is not IEnumerable enumerable)
-        {
-            yield break;
-        }
-
-        foreach (var item in enumerable)
-        {
-            if (item is RadarDetection rd)
-            {
-                yield return rd;
-                continue;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                yield return new RadarDetection(pyObject);
-                continue;
-            }
-
-            if (item is not null)
-            {
-                yield return new RadarDetection(PyObject.FromManagedObject(item));
-            }
-        }
-    }
+    public IEnumerator<RadarDetection> GetEnumerator() =>
+        PythonToList(py => new RadarDetection(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
@@ -304,91 +164,21 @@ public sealed class SemanticLidarMeasurement : SensorData, IReadOnlyList<Semanti
 
     #region IReadOnlyList
 
-    public int Count
-    {
-        get
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            return managed is IEnumerable enumerable ? enumerable.Cast<object?>().Count() : 0;
-        }
-    }
+    public int Count => PythonLength();
 
     public SemanticLidarDetection this[int index]
     {
         get
         {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
+            if (index < 0 || index >= Count)
                 throw new ArgumentOutOfRangeException(nameof(index));
-            }
 
-            var item = list[index] ?? throw new ArgumentOutOfRangeException(nameof(index));
-            if (item is SemanticLidarDetection sld)
-            {
-                return sld;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                return new SemanticLidarDetection(pyObject);
-            }
-
-            return new SemanticLidarDetection(PyObject.FromManagedObject(item));
-        }
-
-        set
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
-
-            list[index] = value;
+            return new SemanticLidarDetection(PythonGetItem(index));
         }
     }
 
-    public IEnumerator<SemanticLidarDetection> GetEnumerator()
-    {
-        var managed = PythonUtils.ToManaged(PythonObj);
-        if (managed is not IEnumerable enumerable)
-        {
-            yield break;
-        }
-
-        foreach (var item in enumerable)
-        {
-            if (item is SemanticLidarDetection sld)
-            {
-                yield return sld;
-                continue;
-            }
-
-            if (item is PyObject pyObject)
-            {
-                yield return new SemanticLidarDetection(pyObject);
-                continue;
-            }
-
-            if (item is not null)
-            {
-                yield return new SemanticLidarDetection(PyObject.FromManagedObject(item));
-            }
-        }
-    }
+    public IEnumerator<SemanticLidarDetection> GetEnumerator() =>
+        PythonToList(py => new SemanticLidarDetection(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 

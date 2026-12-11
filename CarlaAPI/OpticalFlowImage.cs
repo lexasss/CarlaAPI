@@ -41,77 +41,21 @@ public sealed class OpticalFlowImage : SensorData, IReadOnlyList<OpticalFlowPixe
 
     #region IReadOnlyList
 
-    public int Count
-    {
-        get
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            return managed is IEnumerable enumerable ? enumerable.Cast<object?>().Count() : 0;
-        }
-    }
+    public int Count => PythonLength();
 
     public OpticalFlowPixel this[int index]
     {
         get
         {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
+            if (index < 0 || index >= Count)
                 throw new ArgumentOutOfRangeException(nameof(index));
-            }
 
-            var item = list[index] ?? throw new ArgumentOutOfRangeException(nameof(index));
-            if (item is OpticalFlowPixel pixel)
-            {
-                return pixel;
-            }
-
-            return new OpticalFlowPixel();
-        }
-
-        set
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
-
-            list[index] = value;
+            return new OpticalFlowPixel(PythonGetItem(index));
         }
     }
 
-    public IEnumerator<OpticalFlowPixel> GetEnumerator()
-    {
-        var managed = PythonUtils.ToManaged(PythonObj);
-        if (managed is not IEnumerable enumerable)
-        {
-            yield break;
-        }
-
-        foreach (var item in enumerable)
-        {
-            if (item is OpticalFlowPixel pilex)
-            {
-                yield return pilex;
-                continue;
-            }
-
-            yield return new OpticalFlowPixel();
-        }
-    }
+    public IEnumerator<OpticalFlowPixel> GetEnumerator() =>
+        PythonToList(py => new OpticalFlowPixel(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 

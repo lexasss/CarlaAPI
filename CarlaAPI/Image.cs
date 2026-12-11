@@ -35,77 +35,21 @@ public sealed class Image : SensorData, IReadOnlyList<Color>
 
     #region IReadOnlyList
 
-    public int Count
-    {
-        get
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            return managed is IEnumerable enumerable ? enumerable.Cast<object?>().Count() : 0;
-        }
-    }
+    public int Count => PythonLength();
 
     public Color this[int index]
     {
         get
         {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
+            if (index < 0 || index >= Count)
                 throw new ArgumentOutOfRangeException(nameof(index));
-            }
 
-            var item = list[index] ?? throw new ArgumentOutOfRangeException(nameof(index));
-            if (item is Color color)
-            {
-                return color;
-            }
-
-            return new Color();
-        }
-
-        set
-        {
-            var managed = PythonUtils.ToManaged(PythonObj);
-            if (managed is not IEnumerable enumerable)
-            {
-                throw new InvalidOperationException("The list cannot be indexed.");
-            }
-
-            var list = enumerable.Cast<object?>().ToList();
-            if (index < 0 || index >= list.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(index));
-            }
-
-            list[index] = value;
+            return new Color(PythonGetItem(index));
         }
     }
 
-    public IEnumerator<Color> GetEnumerator()
-    {
-        var managed = PythonUtils.ToManaged(PythonObj);
-        if (managed is not IEnumerable enumerable)
-        {
-            yield break;
-        }
-
-        foreach (var item in enumerable)
-        {
-            if (item is Color color)
-            {
-                yield return color;
-                continue;
-            }
-
-            yield return new Color();
-        }
-    }
+    public IEnumerator<Color> GetEnumerator() =>
+        PythonToList(py => new Color(py)).GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 

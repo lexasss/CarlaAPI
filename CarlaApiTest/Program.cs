@@ -27,12 +27,12 @@ internal class Program
             var spectator = world.GetActor(1);
             Console.WriteLine(spectator == null 
                 ? "Found no spectator"
-                : $"Spectator ID is {spectator.Id}");
+                : $"Spectator ID is {spectator.Id}: {spectator}");
 
             var ego = world.GetActor(2);
             Console.WriteLine(ego == null
                 ? "Found no EGO car"
-                : $"EGO car ID is {ego.Id}");
+                : $"EGO car ID is {ego.Id}: {ego}");
 
             var actors = world.GetActors();
 
