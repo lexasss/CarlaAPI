@@ -1,6 +1,6 @@
 ﻿using Python.Runtime;
 
-namespace CarlaAPI;
+namespace Carla;
 
 public abstract class PythonObject(PyObject pythonObject) : IDisposable
 {

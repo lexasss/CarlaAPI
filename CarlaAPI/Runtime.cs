@@ -1,6 +1,7 @@
 using Python.Runtime;
+using System.Reflection.Metadata;
 
-namespace CarlaAPI;
+namespace Carla;
 
 public static class Runtime
 {
@@ -39,20 +40,12 @@ public static class Runtime
             sys.path.append(eggPath);
 
             _carlaModule = Py.Import("carla");
-
-            /*
-            var items = _carlaModule.Dir();
-            for (int i = 0; i < items.Length(); i++)
-            {
-                var item = items[i];
-                Console.WriteLine(item.ToString());
-            }*/
         }
 
         _initialized = true;
     }
 
-    public static PyObject GetModule(string moduleName)
+    public static PyObject? GetModule(string moduleName)
     {
         if (_modules.TryGetValue(moduleName, out var module))
             return module;
@@ -61,13 +54,25 @@ public static class Runtime
         {
             var importedModule = Py.Import(moduleName);
             if (importedModule != null)
-            {
                 _modules.Add(moduleName, importedModule);
-                return importedModule;
-            }
-        }
 
-        throw new Exception($"Cannot find module '{moduleName}'");
+            return importedModule;
+        }
+    }
+
+    public static PyObject? GetCarlaType(string typeName)
+    {
+        if (_carlaTypes.TryGetValue(typeName, out var type))
+            return type;
+
+        using (Py.GIL())
+        {
+            var importedType = _carlaModule?.GetAttr(typeName);
+            if (importedType != null)
+                _carlaTypes.Add(typeName, importedType);
+
+            return importedType;
+        }
     }
 
     #region Internal
@@ -76,7 +81,8 @@ public static class Runtime
 
     private static PyObject? _carlaModule;
 
-    public static Dictionary<string, PyObject> _modules = [];
+    private static Dictionary<string, PyObject> _modules = [];
+    private static Dictionary<string, PyObject> _carlaTypes= [];
 
     #endregion
 }

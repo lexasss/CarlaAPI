@@ -1,14 +1,13 @@
-﻿using Python.Runtime;
+﻿using Carla.API;
+using Python.Runtime;
 using System.Collections;
 using System.Globalization;
 using System.Numerics;
 
-namespace CarlaAPI;
+namespace Carla;
 
 public static class PythonUtils
 {
-    public static PyObject NoneValue => PythonEngine.Eval("None");
-
     public static PyObject ToPython(object? value)
     {
         using (Py.GIL())
@@ -51,10 +50,24 @@ public static class PythonUtils
 
     #region Internal
 
+    sealed class Callback<T>(Action<T> callback)
+    {
+        public void Invoke(PyObject snapshot)
+        {
+            var managedSnapshot =
+                ToManaged<T>(snapshot);
+
+            if (managedSnapshot is not null)
+                callback(managedSnapshot);
+        }
+    }
+
+    private static readonly Dictionary<string, Func<PyObject, PythonObject>> WrapperFactories = CreateWrapperFactories();
+
     private static PyObject ToPythonCore(object? value)
     {
         if (value is null)
-            return NoneValue;
+            return PyObject.None;
 
         if (value is PyObject pyObject)
             return pyObject;
@@ -66,7 +79,7 @@ public static class PythonUtils
             return new PyString(str);
 
         if (value is bool flag)
-            return Runtime.GetModule("builtins")
+            return Runtime.GetModule("builtins")!
                 .GetAttr("bool")
                 .Invoke(new PyInt(flag ? 1 : 0));
 
@@ -86,7 +99,12 @@ public static class PythonUtils
             return new PyFloat((double)dec);
 
         if (value is Enum enumValue)
-            return new PyInt(Convert.ToInt64(enumValue));
+            return ToPythonEnum(enumValue);
+
+        if (value is Action<WorldSnapshot> cb1)
+            return ToPythonCallback(cb1);
+        if (value is Action<SensorData> cb2)
+            return ToPythonCallback(cb2);
 
         if (value is System.Runtime.CompilerServices.ITuple tupleValue)
         {
@@ -126,6 +144,16 @@ public static class PythonUtils
 
         // Fallback: wrap managed object.
         return PyObject.FromManagedObject(value);
+    }
+
+    private static PyObject ToPythonEnum(Enum enumValue)
+    {
+        var typeName = enumValue.GetType().ToString().Split('.').Last();
+        var type = Runtime.GetCarlaType(typeName);
+        if (type != null)
+            return type.GetAttr(enumValue.ToString());
+        else 
+            return new PyInt(Convert.ToInt64(enumValue));
     }
 
     private static PyList ToPythonList(IEnumerable values)
@@ -204,12 +232,15 @@ public static class PythonUtils
         {
             var result = new Dictionary<object, object?>();
 
-            var keys = ToManaged<IEnumerable>(value.InvokeMethod("keys"))!;
+            using var pyDict = new PyDict(value);
+            using var keys = pyDict.Keys();
 
             foreach (PyObject key in keys)
             {
                 var managedKey = ToManagedCore(key);
-                var managedValue = ToManagedCore(value.GetItem(key));
+
+                using var pyValue = pyDict.GetItem(key);
+                var managedValue = ToManagedCore(pyValue);
 
                 if (managedKey is not null)
                     result[managedKey] = managedValue;
@@ -221,10 +252,10 @@ public static class PythonUtils
         if (typeName is "list" or "tuple")
         {
             var result = new List<object?>();
-            var values = ToManaged<IEnumerable>(value)!;
+            var iter = value.GetIterator();
 
-            foreach (PyObject item in values)
-                result.Add(ToManagedCore(item));
+            while(iter.MoveNext())
+                result.Add(ToManagedCore(iter.Current));
 
             return result;
         }
@@ -232,10 +263,10 @@ public static class PythonUtils
         if (typeName is "set" or "frozenset")
         {
             var result = new HashSet<object?>();
-            var values = ToManaged<IEnumerable>(value)!;
+            var iter = value.GetIterator();
 
-            foreach (PyObject item in values)
-                result.Add(ToManagedCore(item));
+            while (iter.MoveNext())
+                result.Add(ToManagedCore(iter.Current));
 
             return result;
         }
@@ -249,12 +280,10 @@ public static class PythonUtils
         return value;
     }
 
-    private static readonly Dictionary<string, Func<PyObject, PythonObject>> WrapperFactories = CreateWrapperFactories();
-
     private static Dictionary<string, Func<PyObject, PythonObject>> CreateWrapperFactories()
     {
-        var wrapperNamespace = typeof(World).Namespace;
-        var assembly = typeof(World).Assembly;
+        var wrapperNamespace = typeof(API.World).Namespace;
+        var assembly = typeof(API.World).Assembly;
 
         return assembly.GetTypes()
             .Where(type =>
@@ -285,6 +314,24 @@ public static class PythonUtils
         }
 
         converted.Dispose();
+    }
+
+    private static PyObject ToPythonCallback<T>(Action<T> callback)
+    {
+        var bridge = new Callback<T>(callback);
+
+        using var callbackObject = PyObject.FromManagedObject(bridge);
+        using var globals = new PyDict();
+
+        globals.SetItem("callback", callbackObject);
+
+        var builtins = Runtime.GetModule("builtins")!;
+        using var eval = builtins.GetAttr("eval");
+
+        return eval.Invoke(
+            new PyString(
+                "(lambda cb: lambda snapshot: cb.Invoke(snapshot))(callback)"),
+            globals);
     }
 
     #endregion

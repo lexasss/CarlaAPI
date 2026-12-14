@@ -1,0 +1,94 @@
+﻿using Python.Runtime;
+
+namespace Carla.API;
+
+public enum ActorState
+{
+    Invalid,
+    Active,
+    Dormant
+}
+
+public class Actor : PythonObject
+{
+    public Actor(PyObject pythonObject) : base(pythonObject) { }
+    public Actor() : base(Create("Actor")) { }
+
+    // Instance variables
+    public ActorState ActorState => GetProperty<ActorState>("actor_state");
+    public IReadOnlyDictionary<string, string?> Attributes => 
+        GetProperty<IReadOnlyDictionary<object, object?>>("attributes")!.Select(kv
+             => new KeyValuePair<string, string?>((string)kv.Key, (string?)kv.Value))
+        .ToDictionary();
+    public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
+    public int Id => GetProperty<int>("id");
+    public bool IsActive => GetProperty<bool>("is_active");
+    public bool IsAlive => GetProperty<bool>("is_alive");
+    public bool IsDormant => GetProperty<bool>("is_dormant");
+    public Actor? Parent => GetProperty<Actor>("parent");
+    public IReadOnlyList<string> SemanticTags => GetProperty<IReadOnlyList<string>>("semantic_tags") ?? [];
+    public string TypeId => GetProperty<string>("type_id") ?? string.Empty;
+
+    // Getter / setter pair
+    public Vector3D Acceleration => 
+        Invoke<Vector3D>("get_acceleration")!;
+    public Vector3D AngularVelocity
+    {
+        get => Invoke<Vector3D>("get_angular_velocity")!;
+        set => Invoke("set_target_angular_velocity", value);
+    }
+    public Location Location
+    {
+        get => Invoke<Location>("get_location")!;
+        set => Invoke("set_location", value);
+    }
+    public Transform Transform
+    {
+        get => Invoke<Transform>("get_transform")!;
+        set => Invoke("set_transform", value);
+    }
+    public Vector3D Velocity
+    {
+        get => Invoke<Vector3D>("get_velocity")!;
+        set => Invoke("set_target_velocity", value);
+    }
+    public World World => Invoke<World>("get_world")!;
+
+    // Methods
+    public void SetEnableGravity(bool enableGravity) => 
+        Invoke("set_enable_gravity", enableGravity);
+    public void SetSimulatePhysics(bool simulatePhysics) => 
+        Invoke("set_simulate_physics", simulatePhysics);
+
+    public void AddAngularImpulse(Vector3D impulse) => 
+        Invoke("add_angular_impulse", impulse);
+    public void AddForce(Vector3D force) => 
+        Invoke("add_force", force);
+    public void AddImpulse(Vector3D impulse) => 
+        Invoke("add_impulse", impulse);
+    public void AddTorque(Vector3D torque) => 
+        Invoke("add_torque", torque);
+    public void OpenDoor(VehicleDoor door) => 
+        Invoke("open_door", door);    // only for Vehicle
+    public void CloseDoor(VehicleDoor door) => 
+        Invoke("close_door", door);  // only for Vehicle
+    public void DisableConstantVelocity() => 
+        Invoke("disable_constant_velocity");
+    public void EnableConstantVelocity(Vector3D velocity) => 
+        Invoke("enable_constant_velocity", velocity);
+    public void ShowDebugTelemetry(bool show) => 
+        Invoke("show_debug_telemetry", show);
+
+    public void Destroy() => 
+        Invoke("destroy");
+
+    public bool Equals(Actor other) => 
+        Invoke<bool>("__eq__", other);
+    public bool NotEquals(Actor other) => 
+        Invoke<bool>("__ne__", other);
+    public override string ToString() => 
+        Invoke<string>("__str__") ?? $"<Actor: {TypeId} ({Id})>";
+
+    // missed:
+    // enable_chrono_physics
+}
