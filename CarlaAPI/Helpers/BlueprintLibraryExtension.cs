@@ -16,7 +16,7 @@ public static class BlueprintLibraryExtension
         public IEnumerable<ActorBlueprint> Cars =>
             bpl.Filter("vehicle.*")
                 .Where(v => v.FirstOrDefault(attr => attr.Id == "number_of_wheels")?.AsInt == 4);
-        public IEnumerable<ActorBlueprint> NoCars =>
+        public IEnumerable<ActorBlueprint> NotCars =>
             bpl.Filter("vehicle.*")
                 .Where(v => v.FirstOrDefault(attr => attr.Id == "number_of_wheels")?.AsInt != 4);
     }

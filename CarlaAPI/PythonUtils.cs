@@ -1,5 +1,4 @@
-﻿using Carla.API;
-using Python.Runtime;
+﻿using Python.Runtime;
 using System.Collections;
 using System.Globalization;
 using System.Numerics;
@@ -16,22 +15,6 @@ public static class PythonUtils
         }
     }
 
-    public static object? ToManaged(PyObject value)
-    {
-        using (Py.GIL())
-        {
-            return ToManagedCore(value);
-        }
-    }
-
-    public static T? ToManaged<T>(PyObject value)
-    {
-        using (Py.GIL())
-        {
-            return (T?)ToManagedCore(value);
-        }
-    }
-
     public static PyObject[] ToPythonArgs(params object?[] args)
     {
         if (args.Length == 0)
@@ -39,30 +22,53 @@ public static class PythonUtils
             return [];
         }
 
-        var pythonArgs = new PyObject[args.Length];
-        for (var i = 0; i < args.Length; i++)
+        using (Py.GIL())
         {
-            pythonArgs[i] = ToPython(args[i]);
-        }
+            var pythonArgs = new PyObject[args.Length];
+            for (var i = 0; i < args.Length; i++)
+            {
+                pythonArgs[i] = ToPythonCore(args[i]);
+            }
 
-        return pythonArgs;
+            return pythonArgs;
+        }
+    }
+
+    public static T? ToManaged<T>(PyObject value)
+    {
+        using (Py.GIL())
+        {
+            return (T?)ToType(ToManagedCore(value), typeof(T));
+        }
     }
 
     #region Internal
 
-    sealed class Callback<T>(Action<T> callback)
+    private sealed class Callback(Delegate callback)
     {
-        public void Invoke(PyObject snapshot)
+        public object? Invoke(params PyObject[] args)
         {
-            var managedSnapshot =
-                ToManaged<T>(snapshot);
+            var parameters = callback.Method.GetParameters();
 
-            if (managedSnapshot is not null)
-                callback(managedSnapshot);
+            if (parameters.Length != args.Length)
+                throw new ArgumentException("Invalid callback argument count.");
+
+            var managedArgs = new object?[args.Length];
+
+            for (int i = 0; i < args.Length; i++)
+            {
+                managedArgs[i] = ToType(
+                    ToManagedCore(args[i]),
+                    parameters[i].ParameterType);
+            }
+
+            return callback.DynamicInvoke(managedArgs);
         }
     }
 
     private static readonly Dictionary<string, Func<PyObject, PythonObject>> WrapperFactories = CreateWrapperFactories();
+
+    #region To Python
 
     private static PyObject ToPythonCore(object? value)
     {
@@ -101,46 +107,17 @@ public static class PythonUtils
         if (value is Enum enumValue)
             return ToPythonEnum(enumValue);
 
-        if (value is Action<WorldSnapshot> cb1)
-            return ToPythonCallback(cb1);
-        if (value is Action<SensorData> cb2)
-            return ToPythonCallback(cb2);
+        if (value is Delegate cb)
+            return ToPythonCallback(cb);
 
         if (value is System.Runtime.CompilerServices.ITuple tupleValue)
-        {
-            var tuple = new PyObject[tupleValue.Length];
-            for (int i = 0; i < tuple.Length; i++)
-                tuple[i] = ToPythonCore(tupleValue[i]);
-            return new PyTuple(tuple);
-        }
+            return ToPythonTuple(tupleValue);
 
         if (value is IDictionary dictionary)
-        {
-            var pyDict = new PyDict();
-
-            foreach (DictionaryEntry entry in dictionary)
-            {
-                var pyKey = ToPythonCore(entry.Key);
-                var pyValue = ToPythonCore(entry.Value);
-
-                try
-                {
-                    pyDict.SetItem(pyKey, pyValue);
-                }
-                finally
-                {
-                    DisposeIfOwned(entry.Key, pyKey);
-                    DisposeIfOwned(entry.Value, pyValue);
-                }
-            }
-
-            return pyDict;
-        }
+            return ToPythonDictionary(dictionary);
 
         if (value is IEnumerable enumerable)
-        {
             return ToPythonList(enumerable);
-        }
 
         // Fallback: wrap managed object.
         return PyObject.FromManagedObject(value);
@@ -177,11 +154,64 @@ public static class PythonUtils
         return pyList;
     }
 
+    private static PyTuple ToPythonTuple(System.Runtime.CompilerServices.ITuple tupleValue)
+    {
+        var tuple = new PyObject[tupleValue.Length];
+        for (int i = 0; i < tuple.Length; i++)
+            tuple[i] = ToPythonCore(tupleValue[i]);
+        return new PyTuple(tuple);
+    }
+
     private static PyObject ToPythonTuple(IEnumerable values)
     {
         using var pyList = ToPythonList(values);
         return new PyTuple(pyList.ToArray());
     }
+
+    private static PyDict ToPythonDictionary(IDictionary dictionary)
+    {
+        var pyDict = new PyDict();
+
+        foreach (DictionaryEntry entry in dictionary)
+        {
+            var pyKey = ToPythonCore(entry.Key);
+            var pyValue = ToPythonCore(entry.Value);
+
+            try
+            {
+                pyDict.SetItem(pyKey, pyValue);
+            }
+            finally
+            {
+                DisposeIfOwned(entry.Key, pyKey);
+                DisposeIfOwned(entry.Value, pyValue);
+            }
+        }
+
+        return pyDict;
+    }
+
+    private static PyObject ToPythonCallback(Delegate callback)
+    {
+        var bridge = new Callback(callback);
+
+        using var callbackObject = PyObject.FromManagedObject(bridge);
+        using var globals = new PyDict();
+
+        globals.SetItem("callback", callbackObject);
+
+        using var builtins = Runtime.GetModule("builtins")!;
+        using var eval = builtins.GetAttr("eval");
+
+        return eval.Invoke(
+            new PyString(
+                "(lambda cb: lambda *args: cb.Invoke(*args))(callback)"),
+            globals);
+    }
+
+    #endregion
+
+    #region To managed
 
     private static object? ToManagedCore(PyObject? value)
     {
@@ -196,25 +226,7 @@ public static class PythonUtils
             return value.As<bool>();
 
         if (typeName == "int")
-        {
-            try
-            {
-                return value.As<int>();
-            }
-            catch (OverflowException)
-            {
-                try
-                {
-                    return value.As<long>();
-                }
-                catch (OverflowException)
-                {
-                    return BigInteger.Parse(
-                        value.ToString() ?? string.Empty,
-                        CultureInfo.InvariantCulture);
-                }
-            }
-        }
+            return ToManagedNumber(value);
 
         if (typeName == "float")
             return value.As<double>();
@@ -229,56 +241,159 @@ public static class PythonUtils
             return value.As<byte[]>();
 
         if (typeName == "dict")
-        {
-            var result = new Dictionary<object, object?>();
-
-            using var pyDict = new PyDict(value);
-            using var keys = pyDict.Keys();
-
-            foreach (PyObject key in keys)
-            {
-                var managedKey = ToManagedCore(key);
-
-                using var pyValue = pyDict.GetItem(key);
-                var managedValue = ToManagedCore(pyValue);
-
-                if (managedKey is not null)
-                    result[managedKey] = managedValue;
-            }
-
-            return result;
-        }
+            return ToManagedDictionary(value);
 
         if (typeName is "list" or "tuple")
-        {
-            var result = new List<object?>();
-            var iter = value.GetIterator();
-
-            while(iter.MoveNext())
-                result.Add(ToManagedCore(iter.Current));
-
-            return result;
-        }
+            return ToManagedList(value);
 
         if (typeName is "set" or "frozenset")
-        {
-            var result = new HashSet<object?>();
-            var iter = value.GetIterator();
-
-            while (iter.MoveNext())
-                result.Add(ToManagedCore(iter.Current));
-
-            return result;
-        }
+            return ToManagedSet(value);
 
         if (WrapperFactories.TryGetValue(typeName, out var factory))
-        {
             return factory(value);
-        }
 
         // Unknown Python objects
         return value;
     }
+
+    private static object ToManagedNumber(PyObject value)
+    {
+        try
+        {
+            return value.As<int>();
+        }
+        catch (OverflowException)
+        {
+            try
+            {
+                return value.As<long>();
+            }
+            catch (OverflowException)
+            {
+                return BigInteger.Parse(
+                    value.ToString() ?? string.Empty,
+                    CultureInfo.InvariantCulture);
+            }
+        }
+    }
+
+    private static Dictionary<object, object?> ToManagedDictionary(PyObject value)
+    {
+        var result = new Dictionary<object, object?>();
+
+        using var pyDict = new PyDict(value);
+        using var keys = pyDict.Keys();
+
+        foreach (PyObject key in keys)
+        {
+            var managedKey = ToManagedCore(key);
+
+            using var pyValue = pyDict.GetItem(key);
+            var managedValue = ToManagedCore(pyValue);
+
+            if (managedKey is not null)
+                result[managedKey] = managedValue;
+        }
+
+        return result;
+    }
+
+    private static List<object?> ToManagedList(PyObject value)
+    {
+        var result = new List<object?>();
+        var iter = value.GetIterator();
+
+        while (iter.MoveNext())
+            result.Add(ToManagedCore(iter.Current));
+
+        return result;
+    }
+
+    private static HashSet<object?> ToManagedSet(PyObject value)
+    {
+        var result = new HashSet<object?>();
+        var iter = value.GetIterator();
+
+        while (iter.MoveNext())
+            result.Add(ToManagedCore(iter.Current));
+
+        return result;
+    }
+
+    private static object? ToType(object? value, Type targetType)
+    {
+        if (value is null)
+            return null;
+
+        // Already the requested type.
+        if (targetType.IsInstanceOfType(value))
+            return value;
+
+        // Nullable<T>
+        var underlyingType = Nullable.GetUnderlyingType(targetType);
+        if (underlyingType is not null)
+            return ToType(value, underlyingType);
+
+        // Dictionary<TKey, TValue>
+        if (targetType.IsGenericType &&
+            targetType.GetGenericTypeDefinition() is var genericType &&
+            (genericType == typeof(Dictionary<,>) ||
+             genericType == typeof(IReadOnlyDictionary<,>) ||
+             genericType == typeof(IDictionary<,>)))
+        {
+            var args = targetType.GetGenericArguments();
+
+            var keyType = args[0];
+            var valueType = args[1];
+
+            var dictionaryType = typeof(Dictionary<,>)
+                .MakeGenericType(keyType, valueType);
+
+            var dictionary = (IDictionary)Activator.CreateInstance(dictionaryType)!;
+
+            foreach (DictionaryEntry entry in (IDictionary)value)
+            {
+                var key = ToType(entry.Key, keyType);
+                var item = ToType(entry.Value, valueType);
+
+                if (key is not null)
+                    dictionary.Add(key, item);
+            }
+
+            return dictionary;
+        }
+
+        // List<T> / IReadOnlyList<T> / IEnumerable<T>
+        if (targetType.IsGenericType &&
+            targetType.GetGenericTypeDefinition() is var collectionType &&
+            (collectionType == typeof(List<>) ||
+             collectionType == typeof(IReadOnlyList<>) ||
+             collectionType == typeof(IList<>) ||
+             collectionType == typeof(IEnumerable<>)))
+        {
+            var elementType = targetType.GetGenericArguments()[0];
+
+            var listType = typeof(List<>).MakeGenericType(elementType);
+            var list = (IList)Activator.CreateInstance(listType)!;
+
+            foreach (var item in (IEnumerable)value)
+                list.Add(ToType(item, elementType));
+
+            return list;
+        }
+
+        // Basic conversions.
+        if (targetType.IsEnum)
+            return Enum.ToObject(targetType, value);
+
+        if (value is IConvertible)
+            return Convert.ChangeType(value, targetType);
+
+        throw new InvalidCastException(
+            $"Cannot convert {value.GetType().FullName} to {targetType.FullName}.");
+    }
+
+    #endregion
 
     private static Dictionary<string, Func<PyObject, PythonObject>> CreateWrapperFactories()
     {
@@ -314,24 +429,6 @@ public static class PythonUtils
         }
 
         converted.Dispose();
-    }
-
-    private static PyObject ToPythonCallback<T>(Action<T> callback)
-    {
-        var bridge = new Callback<T>(callback);
-
-        using var callbackObject = PyObject.FromManagedObject(bridge);
-        using var globals = new PyDict();
-
-        globals.SetItem("callback", callbackObject);
-
-        var builtins = Runtime.GetModule("builtins")!;
-        using var eval = builtins.GetAttr("eval");
-
-        return eval.Invoke(
-            new PyString(
-                "(lambda cb: lambda snapshot: cb.Invoke(snapshot))(callback)"),
-            globals);
     }
 
     #endregion

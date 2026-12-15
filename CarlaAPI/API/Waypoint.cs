@@ -22,17 +22,17 @@ public sealed class Waypoint : PythonObject
     public LaneMarking? LeftLaneMarking => GetProperty<LaneMarking>("left_lane_marking");
 
     // Methods
-    public List<Waypoint> Next(double distance) =>
-        Invoke<List<Waypoint>>("next", distance) ?? [];
+    public IReadOnlyList<Waypoint> Next(double distance) =>
+        Invoke<IReadOnlyList<Waypoint>>("next", distance) ?? [];
 
-    public List<Waypoint> NextUntilLaneEnd(double distance) =>
-        Invoke<List<Waypoint>>("next_until_lane_end", distance) ?? [];
+    public IReadOnlyList<Waypoint> NextUntilLaneEnd(double distance) =>
+        Invoke<IReadOnlyList<Waypoint>>("next_until_lane_end", distance) ?? [];
 
-    public List<Waypoint> Previous(double distance) =>
-        Invoke<List<Waypoint>>("previous", distance) ?? [];
+    public IReadOnlyList<Waypoint> Previous(double distance) =>
+        Invoke<IReadOnlyList<Waypoint>>("previous", distance) ?? [];
 
-    public List<Waypoint> PreviousUntilLaneStart(double distance) =>
-        Invoke<List<Waypoint>>("previous_until_lane_start", distance) ?? [];
+    public IReadOnlyList<Waypoint> PreviousUntilLaneStart(double distance) =>
+        Invoke<IReadOnlyList<Waypoint>>("previous_until_lane_start", distance) ?? [];
 
     // Getter methods (no arguments)
     public Junction? Junction => Invoke<Junction>("get_junction");
@@ -42,16 +42,16 @@ public sealed class Waypoint : PythonObject
     public Waypoint? RightLane => Invoke<Waypoint>("get_right_lane");
 
     // Getter methods (with arguments)
-    public List<Landmark> GetLandmarks(
+    public IReadOnlyList<Landmark> GetLandmarks(
         double distance,
         bool stopAtJunction = false) =>
-        Invoke<List<Landmark>>("get_landmarks", distance, stopAtJunction) ?? [];
+        Invoke<IReadOnlyList<Landmark>>("get_landmarks", distance, stopAtJunction) ?? [];
 
-    public List<Landmark> GetLandmarksOfType(
+    public IReadOnlyList<Landmark> GetLandmarksOfType(
         double distance,
         string type,
         bool stopAtJunction = false) =>
-        Invoke<List<Landmark>>("get_landmarks_of_type", distance, type, stopAtJunction) ?? [];
+        Invoke<IReadOnlyList<Landmark>>("get_landmarks_of_type", distance, type, stopAtJunction) ?? [];
 
     // Dunder methods
     public string ToStringValue => 

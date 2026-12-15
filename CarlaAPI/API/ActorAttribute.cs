@@ -20,7 +20,7 @@ public sealed class ActorAttribute : PythonObject
     // Instance variables
     public string Id => GetProperty<string>("id") ?? string.Empty;
     public bool IsModifiable => GetProperty<bool>("is_modifiable");
-    public List<string> RecommendedValues => GetProperty<List<string>>("recommended_values") ?? [];
+    public IReadOnlyList<string> RecommendedValues => GetProperty<IReadOnlyList<string>>("recommended_values") ?? [];
     public ActorAttributeType? Type => GetProperty<ActorAttributeType>("type");
 
     // Getter methods

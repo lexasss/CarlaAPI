@@ -27,8 +27,8 @@ public sealed class Map : PythonObject
     public string Name => GetProperty<string>("name") ?? string.Empty;
 
     // Methods
-    public List<Waypoint> GenerateWaypoints(double distance) =>
-        Invoke<List<Waypoint>>("generate_waypoints", distance) ?? [];
+    public IReadOnlyList<Waypoint> GenerateWaypoints(double distance) =>
+        Invoke<IReadOnlyList<Waypoint>>("generate_waypoints", distance) ?? [];
 
     public void SaveToDisk(string path) =>
         Invoke("save_to_disk", path);
@@ -40,26 +40,26 @@ public sealed class Map : PythonObject
         Invoke<GeoLocation>("transform_to_geolocation", location);
 
     // Getter methods
-    public List<Landmark> AllLandmarks =>
-        Invoke<List<Landmark>>("get_all_landmarks") ?? [];
+    public IReadOnlyList<Landmark> AllLandmarks =>
+        Invoke<IReadOnlyList<Landmark>>("get_all_landmarks") ?? [];
 
-    public List<Landmark> GetAllLandmarksFromId(string openDriveId) =>
-        Invoke<List<Landmark>>("get_all_landmarks_from_id", openDriveId) ?? [];
+    public IReadOnlyList<Landmark> GetAllLandmarksFromId(string openDriveId) =>
+        Invoke<IReadOnlyList<Landmark>>("get_all_landmarks_from_id", openDriveId) ?? [];
 
-    public List<Landmark> GetAllLandmarksOfType(string type) =>
-        Invoke<List<Landmark>>("get_all_landmarks_of_type", type) ?? [];
+    public IReadOnlyList<Landmark> GetAllLandmarksOfType(string type) =>
+        Invoke<IReadOnlyList<Landmark>>("get_all_landmarks_of_type", type) ?? [];
 
-    public List<Location> Crosswalks =>
-        Invoke<List<Location>>("get_crosswalks") ?? [];
+    public IReadOnlyList<Location> Crosswalks =>
+        Invoke<IReadOnlyList<Location>>("get_crosswalks") ?? [];
 
-    public List<Landmark> GetLandmarkGroup(Landmark landmark) =>
-        Invoke<List<Landmark>>("get_landmark_group", landmark) ?? [];
+    public IReadOnlyList<Landmark> GetLandmarkGroup(Landmark landmark) =>
+        Invoke<IReadOnlyList<Landmark>>("get_landmark_group", landmark) ?? [];
 
-    public List<Transform> SpawnPoints =>
-        Invoke<List<Transform>>("get_spawn_points") ?? [];
+    public IReadOnlyList<Transform> SpawnPoints =>
+        Invoke<IReadOnlyList<Transform>>("get_spawn_points") ?? [];
 
-    public List<(Waypoint Start, Waypoint End)> Topology =>
-        Invoke<List<(Waypoint Start, Waypoint End)>>("get_topology") ?? [];
+    public IReadOnlyList<(Waypoint Start, Waypoint End)> Topology =>
+        Invoke<IReadOnlyList<(Waypoint Start, Waypoint End)>>("get_topology") ?? [];
 
     public Waypoint? GetWaypoint(
         Location location,

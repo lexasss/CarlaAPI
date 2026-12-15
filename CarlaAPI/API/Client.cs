@@ -2,12 +2,25 @@
 
 public sealed class Client : PythonObject
 {
+    public static Client? Instance => _ref;
+
     public Client(string host, int port, int workerThreads = 0) : 
-        base(Create("Client", host, port, workerThreads)) { }
+        base(Create("Client", host, port, workerThreads))
+    {
+        if (_ref != null)
+            throw new Exception("CARLA client already exists");
+        _ref = this;
+    }
+
+    public override void Dispose()
+    {
+        _ref = null;
+        base.Dispose();
+    }
 
     // Getter methods
-    public List<string> Maps => 
-        Invoke<List<string >>("get_available_maps") ?? [];
+    public IReadOnlyList<string> Maps => 
+        Invoke<IReadOnlyList<string >>("get_available_maps") ?? [];
     public string ClientVersion => 
         Invoke<string>("get_client_version") ?? string.Empty;
     public string ServerVersion => 
@@ -29,6 +42,11 @@ public sealed class Client : PythonObject
     public void SetTimeout(double seconds) => 
         Invoke("set_timeout", seconds);
 
+    public void ApplyBatch(IReadOnlyList<Command> commands) =>
+        Invoke("apply_batch", commands);
+    public IReadOnlyList<Command.Response> ApplyBatchSync(IReadOnlyList<Command> commands, bool dueTickCue = false) =>
+        Invoke("apply_batch_sync", commands, dueTickCue);
+
     // missed:
     //
     // apply_batch
@@ -45,4 +63,5 @@ public sealed class Client : PythonObject
     // set_files_base_folder
     // set_replayer_ignore_hero
     // set_replayer_time_factor
+    static Client? _ref;
 }

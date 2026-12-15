@@ -1,5 +1,4 @@
 ﻿using Python.Runtime;
-using System.Net.Mail;
 
 namespace Carla.API;
 
@@ -103,10 +102,7 @@ public sealed class World : PythonObject
     public IReadOnlyList<LabelledPoint> CastRay(
         Location initialLocation,
         Location finalLocation)
-        => (Invoke<IReadOnlyList<LabelledPoint>>(
-            "cast_ray", initialLocation, finalLocation) ?? [])
-        .Cast<LabelledPoint>()
-        .ToList();
+        => Invoke<IReadOnlyList<LabelledPoint>>("cast_ray", initialLocation, finalLocation) ?? [];
 
     public void EnableEnvironmentObjects(
         IEnumerable<int> envObjectsIds,
@@ -131,8 +127,7 @@ public sealed class World : PythonObject
         Location location,
         Vector3D direction,
         double searchDistance)
-        => Invoke<LabelledPoint?>("project_point",
-            location, direction, searchDistance);
+        => Invoke<LabelledPoint?>("project_point", location, direction, searchDistance);
 
     public void RemoveOnTick(int callbackId)
         => Invoke("remove_on_tick", callbackId);
@@ -145,8 +140,7 @@ public sealed class World : PythonObject
         Transform transform,
         Actor? attachTo = null,
         AttachmentType attachment = default)
-        => Invoke<Actor>("spawn_actor",
-            blueprint, transform, attachTo, attachment)!;
+        => Invoke<Actor>("spawn_actor", blueprint, transform, attachTo, attachment)!;
 
     public int Tick(double seconds = 10.0f)
         => Invoke<int>("tick", seconds);
@@ -180,19 +174,11 @@ public sealed class World : PythonObject
     public BlueprintLibrary BlueprintLibrary
         => Invoke<BlueprintLibrary>("get_blueprint_library")!;
 
-    public IReadOnlyList<EnvironmentObject> GetEnvironmentObjects(
-        CityObjectLabel objectType = default)
-        => (Invoke<List<object>>(
-            "get_environment_objects", objectType) ?? [])
-        .Cast<EnvironmentObject>()
-        .ToList();
+    public IReadOnlyList<EnvironmentObject> GetEnvironmentObjects(CityObjectLabel objectType = CityObjectLabel.Any)
+        => Invoke<IReadOnlyList<EnvironmentObject>>("get_environment_objects", objectType) ?? [];
 
-    public IReadOnlyList<BoundingBox> GetLevelBbs(
-        CityObjectLabel actorType = default)
-        => (Invoke<IReadOnlyList<BoundingBox>>(
-            "get_level_bbs", actorType) ?? [])
-        .Cast<BoundingBox>()
-        .ToList();
+    public IReadOnlyList<BoundingBox> GetLevelBbs(CityObjectLabel actorType = CityObjectLabel.Any)
+        => Invoke<IReadOnlyList<BoundingBox>>("get_level_bbs", actorType) ?? [];
 
     public LightManager LightManager
         => Invoke<LightManager>("get_lightmanager")!;
@@ -201,9 +187,7 @@ public sealed class World : PythonObject
         => Invoke<Map>("get_map")!;
 
     public IReadOnlyList<string> NamesOfAllObjects
-        => (Invoke<IReadOnlyList<string>>("get_names_of_all_objects") ?? [])
-        .Cast<string>()
-        .ToList();
+        => Invoke<IReadOnlyList<string>>("get_names_of_all_objects") ?? [];
 
     public Location? RandomLocationFromNavigation
         => Invoke<Location?>("get_random_location_from_navigation");
@@ -221,22 +205,13 @@ public sealed class World : PythonObject
         => Invoke<TrafficLight?>("get_traffic_light", landmark);
 
     public TrafficLight? GetTrafficLightFromOpenDriveId(string trafficLightId)
-        => Invoke<TrafficLight?>(
-            "get_traffic_light_from_opendrive_id", trafficLightId);
+        => Invoke<TrafficLight?>("get_traffic_light_from_opendrive_id", trafficLightId);
 
-    public IReadOnlyList<TrafficLight> GetTrafficLightsFromWaypoint(
-        Waypoint waypoint,
-        double distance)
-        => (Invoke<IReadOnlyList<TrafficLight>>(
-            "get_traffic_lights_from_waypoint", waypoint, distance) ?? [])
-        .Cast<TrafficLight>()
-        .ToList();
+    public IReadOnlyList<TrafficLight> GetTrafficLightsFromWaypoint(Waypoint waypoint, double distance)
+        => Invoke<IReadOnlyList<TrafficLight>>("get_traffic_lights_from_waypoint", waypoint, distance) ?? [];
 
     public IReadOnlyList<TrafficLight> GetTrafficLightsInJunction(int junctionId)
-        => (Invoke<IReadOnlyList<TrafficLight>>(
-            "get_traffic_lights_in_junction", junctionId) ?? [])
-        .Cast<TrafficLight>()
-        .ToList();
+        => Invoke<IReadOnlyList<TrafficLight>>("get_traffic_lights_in_junction", junctionId) ?? [];
 
     public TrafficSign? GetTrafficSign(Landmark landmark)
         => Invoke<TrafficSign?>("get_traffic_sign", landmark);

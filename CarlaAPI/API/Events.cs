@@ -29,7 +29,8 @@ public sealed class LaneInvasionEvent : SensorData
     public LaneInvasionEvent() : base(Create("LaneInvasionEvent")) { }
 
     public Actor? Actor => GetProperty<Actor>("actor");
-    public List<LaneMarking> CrossedLaneMarkings => GetProperty<List<LaneMarking>>("crossed_lane_markings") ?? [];
+    public IReadOnlyList<LaneMarking> CrossedLaneMarkings => 
+        GetProperty<IReadOnlyList<LaneMarking>>("crossed_lane_markings") ?? [];
 }
 
 public sealed class ObstacleDetectionEvent : SensorData

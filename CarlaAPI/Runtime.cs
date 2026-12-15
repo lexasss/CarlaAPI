@@ -1,5 +1,4 @@
 using Python.Runtime;
-using System.Reflection.Metadata;
 
 namespace Carla;
 
@@ -40,6 +39,19 @@ public static class Runtime
             sys.path.append(eggPath);
 
             _carlaModule = Py.Import("carla");
+            /*
+            Task.Run(async () => {
+                await Task.Delay(2000);
+                var carla = API.Client.Instance;
+                foreach (var d in _carlaModule.Dir())
+                {
+                    if (d.ToString()![0] > 'Z')
+                    {
+                        Console.WriteLine(d);
+
+                    }
+                }
+            });*/
         }
 
         _initialized = true;

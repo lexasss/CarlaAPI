@@ -163,10 +163,13 @@ public sealed class VehiclePhysicsControl : PythonObject
             mass))
     { }
 
-    public IReadOnlyList<Vector2D> TorqueCurve => GetProperty<IReadOnlyList<Vector2D>>("torque_curve") ?? [];
+    public IReadOnlyList<Vector2D> TorqueCurve => 
+        GetProperty<IReadOnlyList<Vector2D>>("torque_curve") ?? [];
 
-    public double MaxRpm => GetProperty<double>("max_rpm");
-    public double Moi => GetProperty<double>("moi");
+    public double MaxRpm => 
+        GetProperty<double>("max_rpm");
+    public double Moi => 
+        GetProperty<double>("moi");
 
     public double DampingRateFullThrottle =>
         GetProperty<double>("damping_rate_full_throttle");

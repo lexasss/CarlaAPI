@@ -55,9 +55,7 @@ public sealed class TrafficLight : TrafficSign
     public bool IsFrozen => Invoke<bool>("is_frozen");
 
     public IReadOnlyList<TrafficLight> GroupTrafficLights =>
-        (Invoke<IReadOnlyList<TrafficLight>>("get_group_traffic_lights") ?? [])
-        .Cast<TrafficLight>()
-        .ToList();
+        Invoke<IReadOnlyList<TrafficLight>>("get_group_traffic_lights") ?? [];
 
     public void Freeze(bool freeze) =>
         Invoke("freeze", freeze);

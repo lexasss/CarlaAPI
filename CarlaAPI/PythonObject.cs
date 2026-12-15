@@ -26,15 +26,6 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
         }
     }
 
-    public object? GetProperty(string name)
-    {
-        using (Py.GIL())
-        {
-            var value = PythonObj.GetAttr(name);
-            return PythonUtils.ToManaged(value);
-        }
-    }
-
     public T? GetProperty<T>(string name)
     {
         using (Py.GIL())
@@ -52,13 +43,12 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
         }
     }
 
-    public object? Invoke(string methodName, params object?[] args)
+    public void Invoke(string methodName, params object?[] args)
     {
         using (Py.GIL())
         {
             var pyArgs = PythonUtils.ToPythonArgs(args);
-            var result = PythonObj.InvokeMethod(methodName, pyArgs);
-            return PythonUtils.ToManaged(result);
+            PythonObj.InvokeMethod(methodName, pyArgs);
         }
     }
 
@@ -72,7 +62,7 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
         }
     }
 
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (PythonObj.Refcount == 0)
         {

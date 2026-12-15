@@ -86,6 +86,6 @@ public sealed class Landmark : PythonObject
     public Transform? Transform => GetProperty<Transform>("transform");
 
     // Getter methods
-    public List<(int FromLane, int ToLane)> LaneValidities =>
-        Invoke<List<(int FromLane, int ToLane)>>("get_lane_validities") ?? [];
+    public IReadOnlyList<(int FromLane, int ToLane)> LaneValidities =>
+        Invoke<IReadOnlyList<(int FromLane, int ToLane)>>("get_lane_validities") ?? [];
 }

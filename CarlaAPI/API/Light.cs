@@ -72,8 +72,8 @@ public sealed class LightManager : PythonObject
     public LightManager() : base(Create("LightManager")) { }
 
     // Methods
-    public List<bool> IsActive(IEnumerable<Light> lights) =>
-        Invoke<List<bool>>("is_active", lights) ?? [];
+    public IReadOnlyList<bool> IsActive(IEnumerable<Light> lights) =>
+        Invoke<IReadOnlyList<bool>>("is_active", lights) ?? [];
 
     public void TurnOff(IEnumerable<Light> lights) =>
         Invoke("turn_off", lights);
@@ -82,26 +82,26 @@ public sealed class LightManager : PythonObject
         Invoke("turn_on", lights);
 
     // Getter methods
-    public List<Light> GetAllLights(LightGroup lightGroup = LightGroup.None) =>
-        Invoke<List<Light>>("get_all_lights", lightGroup) ?? [];
+    public IReadOnlyList<Light> GetAllLights(LightGroup lightGroup = LightGroup.None) =>
+        Invoke<IReadOnlyList<Light>>("get_all_lights", lightGroup) ?? [];
 
-    public List<Color> GetColor(IEnumerable<Light> lights) =>
-        Invoke<List<Color>>("get_color", lights) ?? [];
+    public IReadOnlyList<Color> GetColor(IEnumerable<Light> lights) =>
+        Invoke<IReadOnlyList<Color>>("get_color", lights) ?? [];
 
-    public List<double> GetIntensity(IEnumerable<Light> lights) =>
-        Invoke<List<double>>("get_intensity", lights) ?? [];
+    public IReadOnlyList<double> GetIntensity(IEnumerable<Light> lights) =>
+        Invoke<IReadOnlyList<double>>("get_intensity", lights) ?? [];
 
-    public List<LightGroup> GetLightGroup(IEnumerable<Light> lights) =>
-        Invoke<List<LightGroup>>("get_light_group", lights) ?? [];
+    public IReadOnlyList<LightGroup> GetLightGroup(IEnumerable<Light> lights) =>
+        Invoke<IReadOnlyList<LightGroup>>("get_light_group", lights) ?? [];
 
-    public List<LightState> GetLightState(IEnumerable<Light> lights) =>
-        Invoke<List<LightState>>("get_light_state", lights) ?? [];
+    public IReadOnlyList<LightState> GetLightState(IEnumerable<Light> lights) =>
+        Invoke<IReadOnlyList<LightState>>("get_light_state", lights) ?? [];
 
-    public List<Light> GetTurnedOffLights(LightGroup lightGroup) =>
-        Invoke<List<Light>>("get_turned_off_lights", lightGroup) ?? [];
+    public IReadOnlyList<Light> GetTurnedOffLights(LightGroup lightGroup) =>
+        Invoke<IReadOnlyList<Light>>("get_turned_off_lights", lightGroup) ?? [];
 
-    public List<Light> GetTurnedOnLights(LightGroup lightGroup) =>
-        Invoke<List<Light>>("get_turned_on_lights", lightGroup) ?? [];
+    public IReadOnlyList<Light> GetTurnedOnLights(LightGroup lightGroup) =>
+        Invoke<IReadOnlyList<Light>>("get_turned_on_lights", lightGroup) ?? [];
 
     // Setter methods
     public void SetActive(

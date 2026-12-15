@@ -12,6 +12,6 @@ public sealed class Junction : PythonObject
     public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
 
     // Getter methods
-    public List<(Waypoint Start, Waypoint End)> GetWaypoints(LaneType laneType) =>
-        Invoke<List<(Waypoint Start, Waypoint End)>>("get_waypoints", laneType) ?? [];
+    public IReadOnlyList<(Waypoint Start, Waypoint End)> GetWaypoints(LaneType laneType) =>
+        Invoke<IReadOnlyList<(Waypoint Start, Waypoint End)>>("get_waypoints", laneType) ?? [];
 }

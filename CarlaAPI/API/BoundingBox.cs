@@ -20,11 +20,11 @@ public sealed class BoundingBox : PythonObject
         Invoke<bool>("contains", worldPoint, transform);
 
     // Getter methods
-    public List<Location> LocalVertices =>
-        Invoke<List<Location>>("get_local_vertices") ?? [];
+    public IReadOnlyList<Location> LocalVertices =>
+        Invoke<IReadOnlyList<Location>>("get_local_vertices") ?? [];
 
-    public List<Location> GetWorldVertices(Transform transform) =>
-        Invoke<List<Location>>("get_world_vertices", transform) ?? [];
+    public IReadOnlyList<Location> GetWorldVertices(Transform transform) =>
+        Invoke<IReadOnlyList<Location>>("get_world_vertices", transform) ?? [];
 
     // Dunder methods
     public bool Equals(BoundingBox other) =>
