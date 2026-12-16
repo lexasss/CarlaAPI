@@ -42,10 +42,10 @@ public sealed class Client : PythonObject
     public void SetTimeout(double seconds) => 
         Invoke("set_timeout", seconds);
 
-    public void ApplyBatch(IReadOnlyList<Command> commands) =>
+    public void ApplyBatch(IReadOnlyList<Commands.CommandBase> commands) =>
         Invoke("apply_batch", commands);
-    public IReadOnlyList<Command.Response> ApplyBatchSync(IReadOnlyList<Command> commands, bool dueTickCue = false) =>
-        Invoke("apply_batch_sync", commands, dueTickCue);
+    public IReadOnlyList<Commands.Response> ApplyBatchSync(IReadOnlyList<Commands.CommandBase> commands, bool dueTickCue = false) =>
+        Invoke<IReadOnlyList<Commands.Response>>("apply_batch_sync", commands, dueTickCue) ?? [];
 
     // missed:
     //

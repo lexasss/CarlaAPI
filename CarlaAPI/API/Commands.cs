@@ -1,13 +1,18 @@
-﻿namespace Carla.API;
+﻿using Python.Runtime;
 
-public class Command : PythonObject
+namespace Carla.API.Commands;
+
+public abstract class CommandBase : PythonObject
 {
-    public Command(string name, params object[] args) : base(Create($"command.{name}", args)) { }
+    public CommandBase(PyObject pythonObject) : base(pythonObject) { }
+    public CommandBase(string name, params object[] args) : base(Create($"command.{name}", args)) { }
     public int ActorId => GetProperty<int>("actor_id");
 }
 
-public sealed class ApplyAngularImpulse : Command
+public sealed class ApplyAngularImpulse : CommandBase
 {
+    public ApplyAngularImpulse(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyAngularImpulse(Actor actor, Vector3D impulse) :
         base("ApplyAngularImpulse", actor, impulse)
     { }
@@ -17,8 +22,10 @@ public sealed class ApplyAngularImpulse : Command
     public Vector3D Impulse => GetProperty<Vector3D>("impulse")!;
 }
 
-public sealed class ApplyForce : Command
+public sealed class ApplyForce : CommandBase
 {
+    public ApplyForce(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyForce(Actor actor, Vector3D force) :
         base("ApplyForce", actor, force)
     { }
@@ -28,8 +35,10 @@ public sealed class ApplyForce : Command
     public Vector3D Force => GetProperty<Vector3D>("force")!;
 }
 
-public sealed class ApplyImpulse : Command
+public sealed class ApplyImpulse : CommandBase
 {
+    public ApplyImpulse(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyImpulse(Actor actor, Vector3D impulse) :
         base("ApplyImpulse", actor, impulse)
     { }
@@ -39,8 +48,10 @@ public sealed class ApplyImpulse : Command
     public Vector3D Impulse => GetProperty<Vector3D>("impulse")!;
 }
 
-public sealed class ApplyTargetAngularVelocity : Command
+public sealed class ApplyTargetAngularVelocity : CommandBase
 {
+    public ApplyTargetAngularVelocity(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyTargetAngularVelocity(Actor actor, Vector3D angularVelocity) :
         base("ApplyTargetAngularVelocity", actor, angularVelocity)
     { }
@@ -50,8 +61,10 @@ public sealed class ApplyTargetAngularVelocity : Command
     public Vector3D AngularVelocity => GetProperty<Vector3D>("angular_velocity")!;
 }
 
-public sealed class ApplyTargetVelocity : Command
+public sealed class ApplyTargetVelocity : CommandBase
 {
+    public ApplyTargetVelocity(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyTargetVelocity(Actor actor, Vector3D velocity) :
         base("ApplyTargetVelocity", actor, velocity)
     { }
@@ -61,8 +74,10 @@ public sealed class ApplyTargetVelocity : Command
     public Vector3D Velocity => GetProperty<Vector3D>("velocity")!;
 }
 
-public sealed class ApplyTorque : Command
+public sealed class ApplyTorque : CommandBase
 {
+    public ApplyTorque(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyTorque(Actor actor, Vector3D torque) :
         base("ApplyTorque", actor, torque)
     { }
@@ -72,8 +87,10 @@ public sealed class ApplyTorque : Command
     public Vector3D Torque => GetProperty<Vector3D>("torque")!;
 }
 
-public sealed class ApplyTransform : Command
+public sealed class ApplyTransform : CommandBase
 {
+    public ApplyTransform(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyTransform(Actor actor, Transform transform) :
         base("ApplyTransform", actor, transform)
     { }
@@ -83,8 +100,10 @@ public sealed class ApplyTransform : Command
     public Transform Transform => GetProperty<Transform>("transform")!;
 }
 
-public sealed class ApplyVehicleControl : Command
+public sealed class ApplyVehicleControl : CommandBase
 {
+    public ApplyVehicleControl(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyVehicleControl(Actor actor, VehicleControl control) :
         base("ApplyVehicleControl", actor, control)
     { }
@@ -94,8 +113,10 @@ public sealed class ApplyVehicleControl : Command
     public Transform Control => GetProperty<Transform>("control")!;
 }
 
-public sealed class ApplyVehiclePhysicsControl : Command
+public sealed class ApplyVehiclePhysicsControl : CommandBase
 {
+    public ApplyVehiclePhysicsControl(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyVehiclePhysicsControl(Actor actor, VehiclePhysicsControl control) :
         base("ApplyVehiclePhysicsControl", actor, control)
     { }
@@ -105,8 +126,10 @@ public sealed class ApplyVehiclePhysicsControl : Command
     public VehiclePhysicsControl Control => GetProperty<VehiclePhysicsControl>("control")!;
 }
 
-public sealed class ApplyWalkerControl : Command
+public sealed class ApplyWalkerControl : CommandBase
 {
+    public ApplyWalkerControl(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyWalkerControl(Actor actor, WalkerControl control) :
         base("ApplyWalkerControl", actor, control)
     { }
@@ -116,8 +139,10 @@ public sealed class ApplyWalkerControl : Command
     public WalkerControl Control => GetProperty<WalkerControl>("control")!;
 }
 
-public sealed class ApplyWalkerState : Command
+public sealed class ApplyWalkerState : CommandBase
 {
+    public ApplyWalkerState(PyObject pythonObject) : base(pythonObject)
+    { }
     public ApplyWalkerState(Actor actor, Transform transform, double speed) :
         base("ApplyWalkerState", actor, transform, speed)
     { }
@@ -128,8 +153,10 @@ public sealed class ApplyWalkerState : Command
     public double Speed => GetProperty<double>("speed");
 }
 
-public sealed class DestroyActor : Command
+public sealed class DestroyActor : CommandBase
 {
+    public DestroyActor(PyObject pythonObject) : base(pythonObject)
+    { }
     public DestroyActor(Actor actor) :
         base("DestroyActor", actor)
     { }
@@ -138,15 +165,19 @@ public sealed class DestroyActor : Command
     { }
 }
 
-public sealed class Reponse : Command
+public sealed class Response : CommandBase
 {
-    public Reponse() : base("Reponse")
+    public Response(PyObject pythonObject) : base(pythonObject)
+    { }
+    public Response() : base("Response")
     { }
     public string? Error => GetProperty<string>("error");
 }
 
-public sealed class SetAutopilot : Command
+public sealed class SetAutopilot : CommandBase
 {
+    public SetAutopilot(PyObject pythonObject) : base(pythonObject)
+    { }
     public SetAutopilot(Actor actor, bool enabled, ushort port = 8000) :
         base("SetAutopilot", actor, enabled, port)
     { }
@@ -157,8 +188,10 @@ public sealed class SetAutopilot : Command
     public ushort Port => GetProperty<ushort>("port");
 }
 
-public sealed class SetEnableGravity : Command
+public sealed class SetEnableGravity : CommandBase
 {
+    public SetEnableGravity(PyObject pythonObject) : base(pythonObject)
+    { }
     public SetEnableGravity(Actor actor, bool enabled) :
         base("SetEnableGravity", actor, enabled)
     { }
@@ -168,8 +201,10 @@ public sealed class SetEnableGravity : Command
     public bool Enabled => GetProperty<bool>("enabled")!;
 }
 
-public sealed class SetSimulatePhysics : Command
+public sealed class SetSimulatePhysics : CommandBase
 {
+    public SetSimulatePhysics(PyObject pythonObject) : base(pythonObject)
+    { }
     public SetSimulatePhysics(Actor actor, bool enabled) :
         base("SetSimulatePhysics", actor, enabled)
     { }
@@ -179,8 +214,10 @@ public sealed class SetSimulatePhysics : Command
     public bool Enabled => GetProperty<bool>("enabled")!;
 }
 
-public sealed class SetVehicleLightState : Command
+public sealed class SetVehicleLightState : CommandBase
 {
+    public SetVehicleLightState(PyObject pythonObject) : base(pythonObject)
+    { }
     public SetVehicleLightState(Actor actor, VehicleLightState lightState) :
         base("SetVehicleLightState", actor, lightState)
     { }
@@ -190,8 +227,10 @@ public sealed class SetVehicleLightState : Command
     public VehicleLightState LightState => GetProperty<VehicleLightState>("light_state")!;
 }
 
-public sealed class ShowDebugTelemetry : Command
+public sealed class ShowDebugTelemetry : CommandBase
 {
+    public ShowDebugTelemetry(PyObject pythonObject) : base(pythonObject)
+    { }
     public ShowDebugTelemetry(Actor actor, bool enabled) :
         base("ShowDebugTelemetry", actor, enabled)
     { }
@@ -201,9 +240,9 @@ public sealed class ShowDebugTelemetry : Command
     public bool Enabled => GetProperty<bool>("enabled")!;
 }
 
-public sealed class SpawnActor : Command
+public sealed class SpawnActor : CommandBase
 {
-    public SpawnActor() : base("SpawnActor")
+    public SpawnActor(PyObject pythonObject) : base(pythonObject)
     { }
     public SpawnActor(ActorBlueprint blueprint, Transform transform) :
         base("SpawnActor", blueprint, transform)
@@ -215,6 +254,6 @@ public sealed class SpawnActor : Command
         base("SpawnActor", blueprint, transform, parentId)
     { }
     public int ParentId => GetProperty<int>("parent_id")!;
-    public void Then(Command command) =>
+    public void Then(CommandBase command) =>
         Invoke("then", command);
 }

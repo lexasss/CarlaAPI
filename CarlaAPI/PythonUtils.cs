@@ -397,15 +397,26 @@ public static class PythonUtils
 
     private static Dictionary<string, Func<PyObject, PythonObject>> CreateWrapperFactories()
     {
-        var wrapperNamespace = typeof(API.World).Namespace;
+        var coreNamespace = typeof(API.World).Namespace;
+        var commandNamespace = typeof(API.Commands.CommandBase).Namespace;
         var assembly = typeof(API.World).Assembly;
 
-        return assembly.GetTypes()
+        var coreTypes = assembly.GetTypes()
             .Where(type =>
                 type.IsClass &&
                 !type.IsAbstract &&
                 typeof(PythonObject).IsAssignableFrom(type) &&
-                type.Namespace == wrapperNamespace)
+                type.Namespace == coreNamespace);
+
+        var commandTypes = assembly.GetTypes()
+            .Where(type =>
+                type.IsClass &&
+                !type.IsAbstract &&
+                typeof(PythonObject).IsAssignableFrom(type) &&
+                type.Namespace == commandNamespace);
+
+        IEnumerable<Type> types = [.. coreTypes, .. commandTypes];
+        return types
             .Select(type => new
             {
                 Type = type,

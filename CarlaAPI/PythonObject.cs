@@ -10,9 +10,13 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
     {
         using (Py.GIL())
         {
-            var constructor = Runtime.Carla.GetAttr(className);
+            var classNames = className.Split('.');
+            PyObject result = Runtime.Carla;
+            foreach (var clsName in classNames)
+                result = result.GetAttr(clsName);
+
             var pargs = PythonUtils.ToPythonArgs(args);
-            return constructor.Invoke(pargs);
+            return result.Invoke(pargs);
         }
     }
 
