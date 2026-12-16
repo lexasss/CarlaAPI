@@ -1,5 +1,4 @@
 ﻿using Carla.Helpers;
-using System.Security.AccessControl;
 
 namespace CarlaApiTest;
 
@@ -11,6 +10,7 @@ internal class Program
     static Carla.API.Client? _client;
     static Carla.API.World? _world;
     static Carla.API.BlueprintLibrary? _library;
+    static int _egoCarId = 0;
 
     static async Task Main(string[] args)
     {
@@ -19,19 +19,19 @@ internal class Program
         if (!TryToInitilize(out _client) || _client == null)
             return;
 
-        Console.WriteLine($"CARLA client is connecting to {CARLA_IP}:{CARLA_PORT}");
-
-        _world = _client.World;
-        Console.WriteLine($"\nThe map is '{_world.Map.Name}'");
-        Console.WriteLine($"The cloudness is '{_world.Weather.Cloudiness}'");
-
-        _library = _world.BlueprintLibrary;
-
         int cbId = 0;
+        List<Carla.API.Actor> spawnedObjects = [];
+        List<int> spawnedObjectIds = [];
+
         try
         {
-            List<Carla.API.Actor> spawnedObjects = [];
-            List<int> spawnedObjectIds = [];
+            _world = _client.World;
+
+            Console.WriteLine($"CARLA client connected to {CARLA_IP}:{CARLA_PORT}");
+            Console.WriteLine($"\nThe map is '{_world.Map.Name}'");
+            Console.WriteLine($"The cloudness is '{_world.Weather.Cloudiness}'");
+
+            _library = _world.BlueprintLibrary;
 
             ListLibraryCars();
             //ListLibraryWalkers();
@@ -43,23 +43,16 @@ internal class Program
             using var ego = _world.EgoCar;
             if (ego != null)
             {
+                _egoCarId = ego.Id;
                 //ListEgoCarAttributes(ego);
                 //SpawnObjectsAroundEgoCar(ego, "barrel", 16, spawnedObjects);
                 SpawnObjectsInFrontOfEgoCar(ego, "barrel", spawnedObjectIds);
             }
 
-            //Console.WriteLine("\nReceiving snapshots...");
-            //cbId = _world.OnTick(OnWorldTick);
+            Console.WriteLine("\nReceiving snapshots...");
+            cbId = _world.OnTick(OnWorldTick);
 
             await Task.Delay(3000); // keep it if you spawned some objects
-
-            foreach (var spawnedObject in spawnedObjects)
-            {
-                spawnedObject?.Destroy();
-                spawnedObject?.Dispose();
-            }
-
-            DestroyObjects(spawnedObjectIds);
         }
         catch (Exception ex)
         {
@@ -68,11 +61,19 @@ internal class Program
         finally
         {
             if (cbId > 0)
-                _world.RemoveOnTick(cbId);
+                _world?.RemoveOnTick(cbId);
 
-            _library.Dispose();
-            _world.Dispose();
-            _client.Dispose();
+            foreach (var spawnedObject in spawnedObjects)
+            {
+                spawnedObject?.Destroy();
+                spawnedObject?.Dispose();
+            }
+
+            DestroyObjects(spawnedObjectIds);
+
+            _library?.Dispose();
+            _world?.Dispose();
+            _client?.Dispose();
         }
     }
 
@@ -82,9 +83,14 @@ internal class Program
         {
             Carla.Runtime.Initialize(); // uses environment variable to initialize Python runtime and Carla's package
 
+            if (!Carla.Runtime.PythonVersion.StartsWith(Carla.Runtime.CarlaPythonVersion))  // does Python version match?
+                throw new Exception(
+                    $"Carla requires Python version '{Carla.Runtime.CarlaPythonVersion}', " +
+                    "but the runtime was initilized with Python version '{Carla.Runtime.PythonVersion}'");
+
             client = new Carla.API.Client(CARLA_IP, CARLA_PORT);
 
-            Console.WriteLine($"Using CARLA API from `{client.ClientVersion}` build");  // a connection to Carla is established upon the first API call
+            Console.WriteLine($"Using CARLA API `{Carla.Runtime.CarlaVersion}` (build {client.ClientVersion})");  // a connection to Carla is established upon the first API call
         }
         catch (Exception ex)
         {
@@ -98,7 +104,15 @@ internal class Program
 
     static void OnWorldTick(Carla.API.WorldSnapshot snapshot)
     {
-        Console.WriteLine(snapshot.Frame);
+        string egoCarInfo = string.Empty;
+        var egoCar = snapshot.Find(_egoCarId);
+        if (egoCar != null)
+        {
+            var loc = egoCar.Transform.Location;
+            var rot = egoCar.Transform.Rotation;
+            egoCarInfo = $"ego car at [{loc.X:F2}, {loc.Y:F2}] rotated by [{rot.Pitch:F1}, {rot.Yaw:F1}, {rot.Roll:F1}]";
+        }
+        Console.WriteLine($"{snapshot.Frame} {egoCarInfo}");
     }
 
     static void ListEnvironmentObjects(int maxCount)
@@ -165,7 +179,7 @@ internal class Program
         using var egoTransform = ego.Transform;
         using var blueprint = _library.StaticObjects.First(abp => abp.Id.EndsWith($".{objectName}"));
 
-        var angle = Math.PI * (egoTransform.Rotation.Yaw + 90)/ 180;
+        var angle = Math.PI * (egoTransform.Rotation.Yaw + 90) / 180;
         var objTransform = new Carla.API.Transform(
             new Carla.API.Location(
                 egoTransform.Location.X + 10 * Math.Sin(angle),

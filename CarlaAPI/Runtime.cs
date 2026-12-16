@@ -7,6 +7,9 @@ public static class Runtime
     public static bool IsInitialized => _initialized;
 
     public static PyObject Carla => _carlaModule ?? throw new InvalidOperationException("The Carla module is not initialized.");
+    public static string PythonVersion { get; private set; } = string.Empty;
+    public static string CarlaVersion { get; private set; } = string.Empty;
+    public static string CarlaPythonVersion { get; private set; } = string.Empty;
 
     public static void Initialize(string? pythonDll = null, string? eggPath = null)
     {
@@ -26,6 +29,14 @@ public static class Runtime
             throw new InvalidOperationException(
                 "No egg path specified. Set CARLA_EGG user environment variable or pass it as a parameter.");
 
+        var eggName = Path.GetFileNameWithoutExtension(eggPath);
+        var p = eggName.Split('-');
+        if (p.Length >= 3)
+        {
+            CarlaVersion = p[1];
+            CarlaPythonVersion = p[2][2..];
+        }
+
         if (!PythonEngine.IsInitialized)
         {
             Python.Runtime.Runtime.PythonDLL = pythonDll;
@@ -37,6 +48,11 @@ public static class Runtime
         {
             dynamic sys = Py.Import("sys");
             sys.path.append(eggPath);
+
+            PythonVersion = ((PyObject)sys)
+                .GetAttr("version")
+                .As<string>()
+                .Split(' ')[0];
 
             _carlaModule = Py.Import("carla");
         }

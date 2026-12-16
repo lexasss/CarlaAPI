@@ -125,3 +125,5 @@ There are few classes existing in the Python library but not visible in API docs
 - FakeImage
 - LaneInvasionSensor
 - ServerSideSensor
+
+Also note that Carla's Python API is not available if no network is available on the machine running the code.

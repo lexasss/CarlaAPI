@@ -9,69 +9,6 @@ public static class PythonUtils
 {
     public static PyObject ToPython(object? value)
     {
-        using (Py.GIL())
-        {
-            return ToPythonCore(value);
-        }
-    }
-
-    public static PyObject[] ToPythonArgs(params object?[] args)
-    {
-        if (args.Length == 0)
-        {
-            return [];
-        }
-
-        using (Py.GIL())
-        {
-            var pythonArgs = new PyObject[args.Length];
-            for (var i = 0; i < args.Length; i++)
-            {
-                pythonArgs[i] = ToPythonCore(args[i]);
-            }
-
-            return pythonArgs;
-        }
-    }
-
-    public static T? ToManaged<T>(PyObject value)
-    {
-        using (Py.GIL())
-        {
-            return (T?)ToType(ToManagedCore(value), typeof(T));
-        }
-    }
-
-    #region Internal
-
-    private sealed class Callback(Delegate callback)
-    {
-        public object? Invoke(params PyObject[] args)
-        {
-            var parameters = callback.Method.GetParameters();
-
-            if (parameters.Length != args.Length)
-                throw new ArgumentException("Invalid callback argument count.");
-
-            var managedArgs = new object?[args.Length];
-
-            for (int i = 0; i < args.Length; i++)
-            {
-                managedArgs[i] = ToType(
-                    ToManagedCore(args[i]),
-                    parameters[i].ParameterType);
-            }
-
-            return callback.DynamicInvoke(managedArgs);
-        }
-    }
-
-    private static readonly Dictionary<string, Func<PyObject, PythonObject>> WrapperFactories = CreateWrapperFactories();
-
-    #region To Python
-
-    private static PyObject ToPythonCore(object? value)
-    {
         if (value is null)
             return PyObject.None;
 
@@ -123,6 +60,55 @@ public static class PythonUtils
         return PyObject.FromManagedObject(value);
     }
 
+    public static PyObject[] ToPythonArgs(params object?[] args)
+    {
+        if (args.Length == 0)
+        {
+            return [];
+        }
+
+        var pythonArgs = new PyObject[args.Length];
+        for (var i = 0; i < args.Length; i++)
+        {
+            pythonArgs[i] = ToPython(args[i]);
+        }
+
+        return pythonArgs;
+    }
+
+    public static T? ToManaged<T>(PyObject value)
+    {
+        return (T?)ToType(ToManagedCore(value), typeof(T));
+    }
+
+    #region Internal
+
+    private sealed class Callback(Delegate callback)
+    {
+        public object? Invoke(params PyObject[] args)
+        {
+            var parameters = callback.Method.GetParameters();
+
+            if (parameters.Length != args.Length)
+                throw new ArgumentException("Invalid callback argument count.");
+
+            var managedArgs = new object?[args.Length];
+
+            for (int i = 0; i < args.Length; i++)
+            {
+                managedArgs[i] = ToType(
+                    ToManagedCore(args[i]),
+                    parameters[i].ParameterType);
+            }
+
+            return callback.DynamicInvoke(managedArgs);
+        }
+    }
+
+    private static readonly Dictionary<string, Func<PyObject, PythonObject>> WrapperFactories = CreateWrapperFactories();
+
+    #region To Python
+
     private static PyObject ToPythonEnum(Enum enumValue)
     {
         var typeName = enumValue.GetType().ToString().Split('.').Last();
@@ -139,7 +125,7 @@ public static class PythonUtils
 
         foreach (var item in values)
         {
-            var pyItem = ToPythonCore(item);
+            var pyItem = ToPython(item);
 
             try
             {
@@ -158,7 +144,7 @@ public static class PythonUtils
     {
         var tuple = new PyObject[tupleValue.Length];
         for (int i = 0; i < tuple.Length; i++)
-            tuple[i] = ToPythonCore(tupleValue[i]);
+            tuple[i] = ToPython(tupleValue[i]);
         return new PyTuple(tuple);
     }
 
@@ -174,8 +160,8 @@ public static class PythonUtils
 
         foreach (DictionaryEntry entry in dictionary)
         {
-            var pyKey = ToPythonCore(entry.Key);
-            var pyValue = ToPythonCore(entry.Value);
+            var pyKey = ToPython(entry.Key);
+            var pyValue = ToPython(entry.Value);
 
             try
             {
@@ -200,8 +186,7 @@ public static class PythonUtils
 
         globals.SetItem("callback", callbackObject);
 
-        using var builtins = Runtime.GetModule("builtins")!;
-        using var eval = builtins.GetAttr("eval");
+        using var eval = Runtime.GetModule("builtins")!.GetAttr("eval");
 
         return eval.Invoke(
             new PyString(
