@@ -1,6 +1,8 @@
 # CARLA simulator Python API wrapper for C# .NET
 
-List of classes:
+The library wraps the classes listed belows, but only little fraction of them and their methods were tested proved functioning corectly
+
+## Core classes
 
 - Actor
 - ActorAttribute
@@ -72,7 +74,29 @@ List of classes:
 - WorldSettings
 - WorldSnapshot
 
-List of enums:
+## Command classes
+
+- ApplyAngularImpulse
+- ApplyForce
+- ApplyImpulse
+- ApplyTargetAngularVelocity
+- ApplyTargetVelocity
+- ApplyTorque
+- ApplyTransform
+- ApplyVehicleControl
+- ApplyVehiclePhysicsControl
+- ApplyWalkerControl
+- ApplyWalkerState
+- DestroyActor
+- Response
+- SetAutopilot
+- SetEnableGravity
+- SetSimulatePhysics
+- SetVehicleLightState
+- ShowDebugTelemetry
+- SpawnActor
+
+## Enums
 
 - ActorAttributeType
 - AttachmentType
@@ -92,7 +116,9 @@ List of enums:
 - VehicleLightState
 - VehicleWheelLocation
 
-List of not implemented classes (classed esiting in Python library but not visible in API docs)
+## Other notes
+
+There are few classes existing in the Python library but not visible in API docs. These were not wrapped in this library either.
 
 - ClientSideSensor
 - DReyeVREvent
