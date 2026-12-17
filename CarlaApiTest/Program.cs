@@ -40,19 +40,32 @@ internal class Program
             //ListEnvironmentObjects(10);
             //ListBlueprintAttributes(_library.Vehicles[0]);
 
+            using var spectator = _world.Spectator;
+            Console.WriteLine($"\nSpectator: ID = {spectator.Id}");
+
             using var ego = _world.EgoCar;
             if (ego != null)
             {
                 _egoCarId = ego.Id;
+                Console.WriteLine($"EGO car: ID = {_egoCarId}");
+
+                using var dummy = _world.GetActor(502);
+                if (dummy != null)
+                    Console.WriteLine($"{dummy.TypeId}: ID = {dummy.Id}");
+
                 //ListEgoCarAttributes(ego);
-                //SpawnObjectsAroundEgoCar(ego, "barrel", 16, spawnedObjects);
-                SpawnObjectsInFrontOfEgoCar(ego, "barrel", spawnedObjectIds);
+                //SpawnStaticObjectsAroundEgoCar(ego, "barrel", 16, spawnedObjects);
+                //SpawnStaticObjectInFrontOfEgoCar(ego, "barrel", spawnedObjectIds);
+                SpawnInFrontOfEgoCar(ego, 
+                    _library.Cars.First(bp => bp.Id.Contains("tesla")), 
+                    spawnedObjectIds);
+                EnableAutopilot(spawnedObjectIds);
             }
 
             Console.WriteLine("\nReceiving snapshots...");
             cbId = _world.OnTick(OnWorldTick);
 
-            await Task.Delay(3000); // keep it if you spawned some objects
+            await Task.Delay(10000); // keep it if you spawned some objects
         }
         catch (Exception ex)
         {
@@ -69,7 +82,8 @@ internal class Program
                 spawnedObject?.Dispose();
             }
 
-            DestroyObjects(spawnedObjectIds);
+            if (_world != null)
+                DestroyObjects(spawnedObjectIds);
 
             _library?.Dispose();
             _world?.Dispose();
@@ -104,6 +118,9 @@ internal class Program
 
     static void OnWorldTick(Carla.API.WorldSnapshot snapshot)
     {
+        //if (!_autopilotSet)
+        //    SetAutopilotToAllSpawndVehicles(snapshot);
+
         string egoCarInfo = string.Empty;
         var egoCar = snapshot.Find(_egoCarId);
         if (egoCar != null)
@@ -139,7 +156,7 @@ internal class Program
             Console.WriteLine($"  {attr.Key} = '{attr.Value}'");
     }
 
-    static void SpawnObjectsAroundEgoCar(
+    static void SpawnStaticObjectsAroundEgoCar(
         Carla.API.Actor ego,
         string objectName, 
         int count,
@@ -168,30 +185,48 @@ internal class Program
         Console.WriteLine($"\nSpawned {count} {objectName}s around the EGO car");
     }
 
-    static void SpawnObjectsInFrontOfEgoCar(
+    static void SpawnStaticObjectInFrontOfEgoCar(
         Carla.API.Actor ego,
         string objectName,
         List<int> spawnedObjectIds)
     {
-        ArgumentNullException.ThrowIfNull(_client);
         ArgumentNullException.ThrowIfNull(_library);
 
-        using var egoTransform = ego.Transform;
         using var blueprint = _library.StaticObjects.First(abp => abp.Id.EndsWith($".{objectName}"));
+        SpawnInFrontOfEgoCar(ego, blueprint, spawnedObjectIds);
+    }
+
+    static void SpawnInFrontOfEgoCar(
+        Carla.API.Actor ego,
+        Carla.API.ActorBlueprint blueprint,
+        List<int> spawnedObjectIds)
+    {
+        ArgumentNullException.ThrowIfNull(_client);
+
+        using var egoTransform = ego.Transform;
 
         var angle = Math.PI * (egoTransform.Rotation.Yaw + 90) / 180;
         var objTransform = new Carla.API.Transform(
             new Carla.API.Location(
                 egoTransform.Location.X + 10 * Math.Sin(angle),
                 egoTransform.Location.Y + 10 * Math.Cos(angle),
-                0),
+                egoTransform.Location.Z + 0.5),
             new Carla.API.Rotation(egoTransform.Rotation.Pitch, egoTransform.Rotation.Yaw, egoTransform.Rotation.Roll)
         );
 
-        var cmd = new Carla.API.Commands.SpawnActor(blueprint, objTransform);
-        var responses = _client.ApplyBatchSync([cmd]);
+        var cmdSpawn = new Carla.API.Commands.SpawnActor(blueprint, objTransform);
+        if (blueprint.Id.StartsWith("vehicle"))
+        {
+            //cmdSpawn.Then(new Carla.API.Commands.SetAutopilot(506, true));
+            Task.Run(async() =>
+            {
+                await Task.Delay(500);
+            });
+        }
 
-        Console.WriteLine($"\nSpawning '{objectName}' object in front of the EGO car ...");
+        var responses = _client.ApplyBatchSync([cmdSpawn]);
+
+        Console.WriteLine($"\nSpawning '{blueprint.Id}' in front of the EGO car ...");
         foreach (var response in responses)
         {
             if (string.IsNullOrEmpty(response.Error))
@@ -205,7 +240,6 @@ internal class Program
             }
         }
     }
-
 
     static void DestroyObjects(IEnumerable<int> spawnedObjectIds)
     {
@@ -281,6 +315,28 @@ internal class Program
         objects.Sort((a, b) => a.Name.CompareTo(b.Name));
         foreach (var so in objects)
             Console.WriteLine(so.Name.PadRight(30) + $"[{so.Id}]");
+    }
+
+    static void EnableAutopilot(IEnumerable<int> spawnedObjectIds)
+    {
+        ArgumentNullException.ThrowIfNull(_world);
+        ArgumentNullException.ThrowIfNull(_client);
+
+        List<Carla.API.Commands.CommandBase> cmds = [];
+        foreach (int id in spawnedObjectIds)
+        {
+            var actor = _world.GetActor(id)!;
+            if (actor.IsVehicle)
+                cmds.Add(new Carla.API.Commands.SetAutopilot(actor, true));
+        }
+        var responses = _client.ApplyBatchSync(cmds);
+
+        Console.WriteLine("\nEnabling autopilot");
+        foreach (var response in responses)
+        {
+            if (!string.IsNullOrEmpty(response.Error))
+                Console.WriteLine($"  failed: {response.Error}");
+        }
     }
 }
 

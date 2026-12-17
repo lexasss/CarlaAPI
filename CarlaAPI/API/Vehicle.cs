@@ -233,8 +233,8 @@ public sealed class Vehicle : Actor
     public VehiclePhysicsControl? PhysicsControl =>
         Invoke<VehiclePhysicsControl>("get_physics_control");
 
-    public void SetAutopilot(bool enabled = true) =>
-        Invoke("set_autopilot", enabled);
+    public void SetAutopilot(bool enabled = true, int port = 8000) =>
+        Invoke("set_autopilot", enabled, port);
 
     public double SpeedLimit =>
         Invoke<double>("get_speed_limit");

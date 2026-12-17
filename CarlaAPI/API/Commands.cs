@@ -178,14 +178,14 @@ public sealed class SetAutopilot : CommandBase
 {
     public SetAutopilot(PyObject pythonObject) : base(pythonObject)
     { }
-    public SetAutopilot(Actor actor, bool enabled, ushort port = 8000) :
+    public SetAutopilot(Actor actor, bool enabled, int port = 8000) :
         base("SetAutopilot", actor, enabled, port)
     { }
-    public SetAutopilot(int actorId, bool enabled, ushort port = 8000) :
+    public SetAutopilot(int actorId, bool enabled, int port = 8000) :
         base("SetAutopilot", actorId, enabled, port)
     { }
     public bool Enabled => GetProperty<bool>("enabled")!;
-    public ushort Port => GetProperty<ushort>("port");
+    public int Port => GetProperty<int>("port");
 }
 
 public sealed class SetEnableGravity : CommandBase

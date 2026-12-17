@@ -17,6 +17,9 @@ public class TrafficSign : Actor
     public TrafficSign() : base(Create("TrafficSign")) { }
 
     public BoundingBox? TriggerVolume => GetProperty<BoundingBox>("trigger_volume");
+
+    // New
+    public TrafficLight? AsTrafficLight => this is TrafficLight ? (TrafficLight)this : null;
 }
 
 public sealed class TrafficLight : TrafficSign
@@ -107,7 +110,7 @@ public sealed class TrafficManager : PythonObject
         Invoke("vehicle_percentage_speed_difference", actor, percentage);
 
     // Getter
-    public ushort Port => Invoke<ushort>("get_port");
+    public int Port => Invoke<int>("get_port");
 
     // Configuration methods
     public void SetBoundariesRespawnDormantVehicles(double lowerBound, double upperBound)

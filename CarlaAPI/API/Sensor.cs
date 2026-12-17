@@ -18,3 +18,15 @@ public class Sensor : Actor
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<Sensor: {Id}>";
 }
+
+public class ServerSideSensor : Sensor
+{
+    public ServerSideSensor(PyObject pythonObject) : base(pythonObject) { }
+    public ServerSideSensor() : base(Create("ServerSideSensor")) { }
+}
+
+public class ClientSideSensor : Sensor
+{
+    public ClientSideSensor(PyObject pythonObject) : base(pythonObject) { }
+    public ClientSideSensor() : base(Create("ClientSideSensor")) { }
+}

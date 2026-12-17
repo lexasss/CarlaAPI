@@ -28,9 +28,6 @@ public sealed class Client : PythonObject
     public World World => 
         Invoke<World>("get_world")!;
 
-    // missed:
-    // get_required_files
-
     // Methods
 
     public void LoadWorld(string name, bool resetSettings = true, MapLayer mapLayers = MapLayer.All) => 
@@ -49,9 +46,8 @@ public sealed class Client : PythonObject
 
     // missed:
     //
-    // apply_batch
-    // apply_batch_sync
     // generate_opendrive_world
+    // get_required_files
     // replay_file
     // request_file
     // show_recorder_actors_blocked

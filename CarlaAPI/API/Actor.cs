@@ -15,14 +15,14 @@ public class Actor : PythonObject
     public Actor() : base(Create("Actor")) { }
 
     // Instance variables
-    public ActorState ActorState => GetProperty<ActorState>("actor_state");
+    //public ActorState ActorState => GetProperty<ActorState>("actor_state");
     public IReadOnlyDictionary<string, string?> Attributes => 
         GetProperty<IReadOnlyDictionary<string, string?>>("attributes")!;
-    public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
+    //public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
     public int Id => GetProperty<int>("id");
-    public bool IsActive => GetProperty<bool>("is_active");
+    //public bool IsActive => GetProperty<bool>("is_active");
     public bool IsAlive => GetProperty<bool>("is_alive");
-    public bool IsDormant => GetProperty<bool>("is_dormant");
+    //public bool IsDormant => GetProperty<bool>("is_dormant");
     public Actor? Parent => GetProperty<Actor>("parent");
     public IReadOnlyList<string> SemanticTags => 
         GetProperty<IReadOnlyList<string>>("semantic_tags") ?? [];
@@ -87,6 +87,19 @@ public class Actor : PythonObject
         Invoke<bool>("__ne__", other);
     public override string ToString() => 
         Invoke<string>("__str__") ?? $"<Actor: {TypeId} ({Id})>";
+
+    // New
+    public bool IsVehicle => this is Vehicle;
+    public bool IsWalker => this is Walker;
+    public bool IsWalkerAIController => this is WalkerAIController;
+    public bool IsSensor => this is Sensor;
+    public bool IsTrafficSign => this is TrafficSign;
+
+    public Vehicle? AsVehicle => this is Vehicle ? (Vehicle)this : null;
+    public Walker? AsWalker => this is Walker ? (Walker)this : null;
+    public WalkerAIController? AsWalkerAIController => this is WalkerAIController ? (WalkerAIController)this : null;
+    public Sensor? AsSensor => this is Sensor ? (Sensor)this : null;
+    public TrafficSign? AsTrafficSign => this is TrafficSign ? (TrafficSign)this : null;
 
     // missed:
     // enable_chrono_physics
