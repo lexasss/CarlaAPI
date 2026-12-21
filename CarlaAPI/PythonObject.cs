@@ -11,12 +11,12 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
         using (Py.GIL())
         {
             var classNames = className.Split('.');
-            PyObject result = Runtime.Carla;
+            PyObject cls = Runtime.Carla;
             foreach (var clsName in classNames)
-                result = result.GetAttr(clsName);
+                cls = cls.GetAttr(clsName);
 
             var pargs = PythonUtils.ToPythonArgs(args);
-            return result.Invoke(pargs);
+            return cls.Invoke(pargs);
         }
     }
 
@@ -24,9 +24,10 @@ public abstract class PythonObject(PyObject pythonObject) : IDisposable
     {
         using (Py.GIL())
         {
-            using var cls = Runtime.Carla.GetAttr(nameof(T));
-            using var memeber = cls.GetAttr(memberName);
-            return PythonUtils.ToManaged<T>(memeber);
+            var className = typeof(T).ToString().Split('.').Last();
+            PyObject cls = Runtime.Carla.GetAttr(className);
+            var member = cls.GetAttr(memberName);
+            return PythonUtils.ToManaged<T>(member);
         }
     }
 

@@ -26,15 +26,17 @@ internal class Program
 
         try
         {
-            _world = _client.World;
+            ChooseMap(_client);
 
+            _world = _client.World;
             Console.WriteLine($"CARLA client connected to {CARLA_IP}:{CARLA_PORT}");
-            Console.WriteLine($"\nThe map is '{_world.Map.Name}'");
-            Console.WriteLine($"The cloudness is '{_world.Weather.Cloudiness}'");
 
             _library = _world.BlueprintLibrary;
 
-            ListLibraryCars();
+            ChooseWeather(_world);
+            Console.WriteLine($"Cloudness is '{_world.Weather.Cloudiness}'");
+
+            //ListLibraryCars();
             //ListLibraryWalkers();
             //ListLibraryStaticObjects();
 
@@ -118,6 +120,57 @@ internal class Program
         }
 
         return true;
+    }
+
+    static void ChooseMap(Carla.API.Client client)
+    {
+        int i = 1;
+        Console.WriteLine("Choose a map:");
+        var maps = client.Maps
+            .Where(map => !map.EndsWith("_Opt"))
+            .Select(map => map.Split('/').Last())
+            .ToArray();
+        foreach (var map in maps)
+        {
+            Console.WriteLine($"{i++}: {map}");
+        }
+
+        var key = Console.ReadKey().KeyChar;
+        int id = key - '1';
+        if (id >= 0 && id < maps.Length)
+        {
+            Console.Write($". Loading {maps[id]}... ");
+            client.LoadWorld(maps[id]);
+            Console.WriteLine("  done.");
+        }
+        else
+        {
+            Console.WriteLine($"\nInvalid map ID.");
+        }
+    }
+
+    static void ChooseWeather(Carla.API.World world)
+    {
+        int i = 1;
+        Console.WriteLine("Choose weather:");
+        var wps = Carla.API.WeatherParameters.GetKnownPresets();
+        foreach (var wp in wps)
+        {
+            Console.WriteLine($"{i++}: {wp.Key}");
+        }
+
+        var key = Console.ReadKey().KeyChar;
+        int id = key - '1';
+        if (id >= 0 && id < wps.Count)
+        {
+            var wpName = wps.Keys.ToArray()[id];
+            world.Weather = wps[wpName];
+            Console.WriteLine($". Weather is sets to `{wpName}`");
+        }
+        else
+        {
+            Console.WriteLine("Invalid weather ID.");
+        }
     }
 
     static void OnWorldTick(Carla.API.WorldSnapshot snapshot)

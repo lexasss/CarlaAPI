@@ -1,6 +1,8 @@
 # CARLA simulator Python API wrapper for C# .NET
 
-The library wraps the classes listed belows, but only little fraction of them and their methods were tested proved functioning corectly
+The library wraps the classes listed belows, but only little fraction of them and their methods were tested proved functioning corectly.
+
+Current supported CARLA version is 0.9.13. Support for higher versions is planned using preprocessing directives.
 
 ## Core classes
 
