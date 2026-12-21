@@ -26,11 +26,11 @@ internal class Program
 
         try
         {
+            Console.WriteLine($"CARLA client connecting to {CARLA_IP}:{CARLA_PORT}");
+
             ChooseMap(_client);
 
             _world = _client.World;
-            Console.WriteLine($"CARLA client connected to {CARLA_IP}:{CARLA_PORT}");
-
             _library = _world.BlueprintLibrary;
 
             ChooseWeather(_world);
@@ -125,11 +125,12 @@ internal class Program
     static void ChooseMap(Carla.API.Client client)
     {
         int i = 1;
-        Console.WriteLine("Choose a map:");
         var maps = client.Maps
             .Where(map => !map.EndsWith("_Opt"))
             .Select(map => map.Split('/').Last())
             .ToArray();
+
+        Console.WriteLine("Choose a map:");
         foreach (var map in maps)
         {
             Console.WriteLine($"{i++}: {map}");

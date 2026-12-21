@@ -58,6 +58,7 @@ public sealed class Client : PythonObject
     // stop_replayer
     // set_files_base_folder
     // set_replayer_ignore_hero
+    // set_replayer_ignore_spectator - 0.9.15
     // set_replayer_time_factor
     static Client? _ref;
 }

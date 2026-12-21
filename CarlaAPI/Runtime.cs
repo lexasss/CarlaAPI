@@ -35,6 +35,8 @@ public static class Runtime
         {
             CarlaVersion = p[1];
             CarlaPythonVersion = p[2][2..];
+
+            EnsureAPIMatch();
         }
 
         if (!PythonEngine.IsInitialized)
@@ -98,6 +100,21 @@ public static class Runtime
 
     private static Dictionary<string, PyObject> _modules = [];
     private static Dictionary<string, PyObject> _carlaTypes= [];
+
+    private static void EnsureAPIMatch()
+    {
+        int loadedVersion = int.Parse(CarlaVersion.Split('.').Last());
+        int expectedVersion = 13;
+#if CARLA_VERSION_16_OR_GREATER
+        expectedVersion = 16;
+#elif CARLA_VERSION_15_OR_GREATER
+        expectedVersion = 15;
+#elif CARLA_VERSION_14_OR_GREATER
+        expectedVersion = 14;
+#endif
+        if (loadedVersion < expectedVersion)
+            throw new Exception($"Version mismatch: expected 0.9.{expectedVersion} or higher, but loaded {CarlaVersion}");
+    }
 
     #endregion
 }

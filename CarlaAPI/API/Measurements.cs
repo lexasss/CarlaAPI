@@ -3,11 +3,27 @@ using System.Collections;
 
 namespace Carla.API;
 
-public sealed class GnssMeasurement : SensorData
+public sealed class CAMData(PyObject pythonObject)
+    : SensorData(pythonObject)
 {
-    public GnssMeasurement(PyObject pythonObject) : base(pythonObject) { }
-    public GnssMeasurement() : base(Create("GnssMeasurement")) { }
+    public float Power => GetProperty<float>("power");
 
+    public IReadOnlyDictionary<object, object?> Get() =>
+        Invoke<IReadOnlyDictionary<object, object?>>("get")!;
+}
+
+public sealed class CustomV2XData(PyObject pythonObject)
+    : SensorData(pythonObject)
+{
+    public float Power => GetProperty<float>("power");
+
+    public IReadOnlyDictionary<object, object?> Get() =>
+        Invoke<IReadOnlyDictionary<object, object?>>("get")!;
+}
+
+public sealed class GnssMeasurement(PyObject pythonObject)
+    : SensorData(pythonObject)
+{
     public double Altitude => GetProperty<double>("altitude");
     public double Latitude => GetProperty<double>("latitude");
     public double Longitude => GetProperty<double>("longitude");
@@ -16,11 +32,9 @@ public sealed class GnssMeasurement : SensorData
         Invoke<string>("__str__") ?? $"<GnssMeasurement: {Latitude}, {Longitude}, {Altitude}>";
 }
 
-public sealed class ImuMeasurement : SensorData
+public sealed class ImuMeasurement(PyObject pythonObject)
+    : SensorData(pythonObject)
 {
-    public ImuMeasurement(PyObject pythonObject) : base(pythonObject) { }
-    public ImuMeasurement() : base(Create("ImuMeasurement")) { }
-
     public Vector3D Accelerometer => GetProperty<Vector3D>("accelerometer")!;
     public double Compass => GetProperty<double>("compass");
     public Vector3D Gyroscope => GetProperty<Vector3D>("gyroscope")!;
@@ -29,11 +43,9 @@ public sealed class ImuMeasurement : SensorData
         Invoke<string>("__str__") ?? $"<ImuMeasurement: {Accelerometer}, {Compass}, {Gyroscope}>";
 }
 
-public sealed class LidarDetection : PythonObject
+public sealed class LidarDetection(PyObject pythonObject)
+    : SensorData(pythonObject)
 {
-    public LidarDetection(PyObject pythonObject) : base(pythonObject) { }
-    public LidarDetection() : base(Create("LidarDetection")) { }
-
     public Location Point => GetProperty<Location>("point")!;
     public double Intensity => GetProperty<double>("intensity");
 
@@ -81,11 +93,9 @@ public sealed class LidarMeasurement : SensorData, IReadOnlyList<LidarDetection>
     #endregion
 }
 
-public sealed class RadarDetection : PythonObject
+public sealed class RadarDetection(PyObject pythonObject)
+    : SensorData(pythonObject)
 {
-    public RadarDetection(PyObject pythonObject) : base(pythonObject) { }
-    public RadarDetection() : base(Create("RadarDetection")) { }
-
     public double Altitude => GetProperty<double>("altitude");
     public double Azimuth => GetProperty<double>("azimuth");
     public double Depth => GetProperty<double>("depth");
@@ -130,11 +140,9 @@ public sealed class RadarMeasurement : SensorData, IReadOnlyList<RadarDetection>
     #endregion
 }
 
-public sealed class SemanticLidarDetection : PythonObject
+public sealed class SemanticLidarDetection(PyObject pythonObject)
+    : SensorData(pythonObject)
 {
-    public SemanticLidarDetection(PyObject pythonObject) : base(pythonObject) { }
-    public SemanticLidarDetection() : base(Create("SemanticLidarDetection")) { }
-
     public Location Point => GetProperty<Location>("point")!;
     public double CosIncAngle => GetProperty<double>("cos_inc_angle");
     public uint ObjectIdx => GetProperty<uint>("object_idx");

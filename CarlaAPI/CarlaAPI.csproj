@@ -10,4 +10,11 @@
     <PackageReference Include="pythonnet" Version="3.0.5" />
   </ItemGroup>
 
+  <PropertyGroup>
+	  <DefineConstants>CARLA_VERSION_13_OR_GREATER</DefineConstants>
+	  <!-->DefineConstants>CARLA_VERSION_14_OR_GREATER</DefineConstants-->
+	  <!-->DefineConstants>CARLA_VERSION_15_OR_GREATER</DefineConstants-->
+	  <!-->DefineConstants>CARLA_VERSION_16_OR_GREATER</DefineConstants-->
+  </PropertyGroup>
+
 </Project>

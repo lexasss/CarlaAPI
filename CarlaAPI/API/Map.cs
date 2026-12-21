@@ -39,6 +39,11 @@ public sealed class Map : PythonObject
     public GeoLocation? TransformToGeoLocation(Location location) =>
         Invoke<GeoLocation>("transform_to_geolocation", location);
 
+#if CARLA_VERSION_16_OR_GREATER
+    public Location GeoLocationToTransform(GeoLocation location) =>
+        Invoke<Location>("geolocation_to_transform", location);
+#endif
+
     // Getter methods
     public IReadOnlyList<Landmark> AllLandmarks =>
         Invoke<IReadOnlyList<Landmark>>("get_all_landmarks") ?? [];

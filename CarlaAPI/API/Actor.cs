@@ -2,12 +2,14 @@
 
 namespace Carla.API;
 
+#if CARLA_VERSION_15_OR_GREATER
 public enum ActorState
 {
     Invalid,
     Active,
     Dormant
 }
+#endif
 
 public class Actor : PythonObject
 {
@@ -15,14 +17,22 @@ public class Actor : PythonObject
     public Actor() : base(Create("Actor")) { }
 
     // Instance variables
-    //public ActorState ActorState => GetProperty<ActorState>("actor_state");
+#if CARLA_VERSION_15_OR_GREATER
+    public ActorState ActorState => GetProperty<ActorState>("actor_state");
+#endif
     public IReadOnlyDictionary<string, string?> Attributes => 
         GetProperty<IReadOnlyDictionary<string, string?>>("attributes")!;
-    //public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
+#if CARLA_VERSION_15_OR_GREATER
+    public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
+#endif
     public int Id => GetProperty<int>("id");
-    //public bool IsActive => GetProperty<bool>("is_active");
+#if CARLA_VERSION_15_OR_GREATER
+    public bool IsActive => GetProperty<bool>("is_active");
+#endif
     public bool IsAlive => GetProperty<bool>("is_alive");
-    //public bool IsDormant => GetProperty<bool>("is_dormant");
+#if CARLA_VERSION_15_OR_GREATER
+    public bool IsDormant => GetProperty<bool>("is_dormant");
+#endif
     public Actor? Parent => GetProperty<Actor>("parent");
     public IReadOnlyList<string> SemanticTags => 
         GetProperty<IReadOnlyList<string>>("semantic_tags") ?? [];

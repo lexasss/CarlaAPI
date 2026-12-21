@@ -39,6 +39,16 @@ public enum VehicleWheelLocation : byte
     Back_Wheel = 1
 }
 
+#if CARLA_VERSION_14_OR_GREATER
+public enum VehicleFailureState
+{
+    None,
+    Rollover,
+    Engine,
+    TirePuncture,
+}
+#endif
+
 public sealed class WheelPhysicsControl : PythonObject
 {
     public WheelPhysicsControl(PyObject pythonObject) : base(pythonObject) { }
@@ -214,18 +224,121 @@ public sealed class VehiclePhysicsControl : PythonObject
         $"<VehiclePhysicsControl: Mass={Mass}>";
 }
 
+#if CARLA_VERSION_15_OR_GREATER
+public sealed class VehicleAckermannControl : PythonObject
+{
+    public VehicleAckermannControl(PyObject pythonObject) : base(pythonObject) { }
+    public VehicleAckermannControl(
+            double steer = 0,
+            double steerSpeed = 0,
+            double speed = 0,
+            double acceleration = 0,
+            double jerk = 0) :
+        base(Create("VehicleAckermannControl",
+            steer,
+            steerSpeed,
+            speed,
+            acceleration,
+            jerk))
+    { }
+    public double steer =>
+        GetProperty<double>("steer");
+    public double steerSpeed =>
+        GetProperty<double>("steer_speed");
+    public double speed =>
+        GetProperty<double>("speed");
+    public double acceleration =>
+        GetProperty<double>("acceleration");
+    public double jerk =>
+        GetProperty<double>("jerk");
+
+    public bool Equals(VehicleAckermannControl other) =>
+        Invoke<bool>("__eq__", other);
+
+    public bool NotEquals(VehicleAckermannControl other) =>
+        Invoke<bool>("__ne__", other);
+
+    public override string ToString() =>
+        Invoke<string>("__str__") ??
+        $"<VehicleAckermannControl: Speed={speed}>";
+}
+
+public sealed class AckermannControllerSettings : PythonObject
+{
+    public AckermannControllerSettings(PyObject pythonObject) : base(pythonObject) { }
+    public AckermannControllerSettings(
+            double speed_kp = 0,
+            double speed_ki = 0,
+            double speed_kd = 0,
+            double accel_kp = 0,
+            double accel_ki = 0,
+            double accel_kd = 0) :
+        base(Create("AckermannControllerSettings",
+            speed_kp,
+            speed_ki,
+            speed_kd,
+            accel_kp,
+            accel_ki,
+            accel_kd))
+    { }
+    public double SpeedKp =>
+        GetProperty<double>("speed_kp");
+    public double SpeedKi =>
+        GetProperty<double>("speed_ki");
+    public double SpeedKd =>
+        GetProperty<double>("speed_kd");
+    public double AccelKp =>
+        GetProperty<double>("accel_kp");
+    public double AccelKi =>
+        GetProperty<double>("accel_ki");
+    public double AccelKd =>
+        GetProperty<double>("accel_kd");
+
+    public bool Equals(AckermannControllerSettings other) =>
+        Invoke<bool>("__eq__", other);
+
+    public bool NotEquals(AckermannControllerSettings other) =>
+        Invoke<bool>("__ne__", other);
+
+    public override string ToString() =>
+        Invoke<string>("__str__") ??
+        $"<AckermannControllerSettings>";
+}
+#endif
+
+
 public sealed class Vehicle : Actor
 {
     public Vehicle(PyObject pythonObject) : base(pythonObject) { }
     public Vehicle() : base(Create("Vehicle")) { }
 
+#if CARLA_VERSION_15_OR_GREATER
+#else
     public BoundingBox BoundingBox => GetProperty<BoundingBox>("bounding_box")!;
+#endif
+
+#if CARLA_VERSION_15_OR_GREATER
+    public void ApplyAckermannControl(VehicleAckermannControl control) =>
+        Invoke("apply_ackermann_control", control);
+    public void ApplyAckermannControlerSettings(AckermannControllerSettings settings) =>
+        Invoke("apply_ackermann_controller_settings", settings);
+#endif
 
     public void ApplyControl(VehicleControl control) =>
         Invoke("apply_control", control);
 
     public VehicleControl? Control =>
         Invoke<VehicleControl>("get_control");
+
+#if CARLA_VERSION_14_OR_GREATER
+    public void GetFailureState() =>
+        Invoke<VehicleFailureState>("get_failure_state");
+#endif
+
+#if CARLA_VERSION_15_OR_GREATER
+    public AckermannControllerSettings GetAckermannControlerSettings() =>
+        Invoke<AckermannControllerSettings>("get_ackermann_controller_settings");
+#endif
 
     public void ApplyPhysicsControl(VehiclePhysicsControl physicsControl) =>
         Invoke("apply_physics_control", physicsControl);
@@ -239,20 +352,24 @@ public sealed class Vehicle : Actor
     public double SpeedLimit =>
         Invoke<double>("get_speed_limit");
 
-    public TrafficLightState TrafficLightState =>
-        Invoke<TrafficLightState>("get_traffic_light_state");
-
     public bool IsAtTrafficLight =>
         Invoke<bool>("is_at_traffic_light");
 
     public TrafficLight? TrafficLight =>
         Invoke<TrafficLight>("get_traffic_light");
+    public TrafficLightState TrafficLightState =>
+        Invoke<TrafficLightState>("get_traffic_light_state");
 
     public VehicleLightState LightState
     {
         get => Invoke<VehicleLightState>("get_light_state");
         set => Invoke("set_light_state", value);
     }
+
+    public double GetWheelSteerAngle(VehicleWheelLocation wheelLocation) =>
+        Invoke<double>("get_wheel_steer_angle", wheelLocation);
+    public void SetWheelSteerDirection(VehicleWheelLocation wheelLocation, double angle) =>
+        Invoke<double>("set_wheel_steer_direction", wheelLocation, angle);
 
     public override string ToString() =>
         Invoke<string>("__str__") ?? $"<Vehicle: {Id}>";

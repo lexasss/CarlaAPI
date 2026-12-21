@@ -227,6 +227,11 @@ public sealed class World : PythonObject
         set => Invoke("set_weather", value);
     }
 
+#if CARLA_VERSION_16_OR_GREATER
+    public void SetAnnotationsTraverseTranslucency(bool enable)
+        => Invoke("set_annotations_traverse_translucency", enable);
+#endif
+
     public void SetPedestriansCrossFactor(double percentage = 0f)
         => Invoke("set_pedestrians_cross_factor", percentage);
     public void SetPedestriansCrossFactor(int seed)

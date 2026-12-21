@@ -6,8 +6,25 @@ public sealed class WorldSettings : PythonObject
 {
     public WorldSettings(PyObject pythonObject) : base(pythonObject) { }
 
-    public WorldSettings(bool synchronousMode = false, bool noRenderingMode = false, double fixedDeltaSeconds = 0.0f)
-        : base(Create("WorldSettings", synchronousMode, noRenderingMode, fixedDeltaSeconds)) { }
+    public WorldSettings(
+        bool synchronousMode = false, 
+        bool noRenderingMode = false, 
+        double fixedDeltaSeconds = 0.0f
+#if CARLA_VERSION_15_OR_GREATER
+        , 
+        double maxCullingDistance = 0.0,
+        bool deterministicRagdolls = false,
+        double tileStreamDistance = 3000,
+        double actorActiveDistance = 2000,
+        bool spectatorAsEgo = True
+#endif
+        )
+        : base(Create("WorldSettings", synchronousMode, noRenderingMode, fixedDeltaSeconds
+#if CARLA_VERSION_15_OR_GREATER
+            maxCullingDistance, deterministicRagdolls, tileStreamDistance, actorActiveDistance, spectatorAsEgo
+#endif
+            ))
+    { }
 
     // Instance variables
 
@@ -40,6 +57,11 @@ public sealed class WorldSettings : PythonObject
 
     public double ActorActiveDistance
         => GetProperty<double>("actor_active_distance");
+
+#if CARLA_VERSION_15_OR_GREATER
+    public bool SpectatorAsEgo
+        => GetProperty<bool>("spectator_as_ego");
+#endif
 
 
     // Dunder methods

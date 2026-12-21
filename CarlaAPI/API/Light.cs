@@ -66,6 +66,8 @@ public sealed class Light : PythonObject
         Invoke("turn_on");
 }
 
+#if CARLA_VERSION_16_OR_GREATER
+#else
 public sealed class LightManager : PythonObject
 {
     public LightManager(PyObject pythonObject) : base(pythonObject) { }
@@ -149,3 +151,4 @@ public sealed class LightManager : PythonObject
         IEnumerable<LightState> lightStates) =>
         Invoke("set_light_states", lights, lightStates);
 }
+#endif
