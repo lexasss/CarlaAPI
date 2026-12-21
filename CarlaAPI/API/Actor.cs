@@ -98,19 +98,6 @@ public class Actor : PythonObject
     public override string ToString() => 
         Invoke<string>("__str__") ?? $"<Actor: {TypeId} ({Id})>";
 
-    // New
-    public bool IsVehicle => this is Vehicle;
-    public bool IsWalker => this is Walker;
-    public bool IsWalkerAIController => this is WalkerAIController;
-    public bool IsSensor => this is Sensor;
-    public bool IsTrafficSign => this is TrafficSign;
-
-    public Vehicle? AsVehicle => this is Vehicle ? (Vehicle)this : null;
-    public Walker? AsWalker => this is Walker ? (Walker)this : null;
-    public WalkerAIController? AsWalkerAIController => this is WalkerAIController ? (WalkerAIController)this : null;
-    public Sensor? AsSensor => this is Sensor ? (Sensor)this : null;
-    public TrafficSign? AsTrafficSign => this is TrafficSign ? (TrafficSign)this : null;
-
     // missed:
     // enable_chrono_physics
 }

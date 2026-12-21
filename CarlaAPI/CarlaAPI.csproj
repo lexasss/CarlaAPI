@@ -4,17 +4,32 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Authors>Oleg Špakov</Authors>
+    <Company>Tampere University</Company>
+    <PackageId>Tuni.CarlaAPI</PackageId>
+    <Version>1.0.0</Version>
+    <Description>CARLA API wrapper for C#</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/lexasss/CarlaAPI</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\"/>
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="pythonnet" Version="3.0.5" />
   </ItemGroup>
 
   <PropertyGroup>
-	  <DefineConstants>CARLA_VERSION_13_OR_GREATER</DefineConstants>
-	  <!-->DefineConstants>CARLA_VERSION_14_OR_GREATER</DefineConstants-->
-	  <!-->DefineConstants>CARLA_VERSION_15_OR_GREATER</DefineConstants-->
-	  <!-->DefineConstants>CARLA_VERSION_16_OR_GREATER</DefineConstants-->
+    <DefineConstants>CARLA_VERSION_13_OR_GREATER</DefineConstants>
+    <!-->DefineConstants>CARLA_VERSION_14_OR_GREATER</DefineConstants-->
+    <!-->DefineConstants>CARLA_VERSION_15_OR_GREATER</DefineConstants-->
+    <!-->DefineConstants>CARLA_VERSION_16_OR_GREATER</DefineConstants-->
   </PropertyGroup>
 
 </Project>

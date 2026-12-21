@@ -11,17 +11,17 @@ public static class Runtime
     public static string CarlaVersion { get; private set; } = string.Empty;
     public static string CarlaPythonVersion { get; private set; } = string.Empty;
 
-    public static void Initialize(string? pythonDll = null, string? eggPath = null)
+    public static void Initialize(string? pythonDllPath = null, string? eggPath = null)
     {
         if (_initialized)
             return;
 
-        if (!Path.Exists(pythonDll))
-            pythonDll = Environment.GetEnvironmentVariable("CARLA_PYTHON_DLL", EnvironmentVariableTarget.User);
+        if (!Path.Exists(pythonDllPath))
+            pythonDllPath = Environment.GetEnvironmentVariable("CARLA_PYTHON_DLL", EnvironmentVariableTarget.User);
         if (!Path.Exists(eggPath))
             eggPath = Environment.GetEnvironmentVariable("CARLA_EGG", EnvironmentVariableTarget.User);
 
-        if (pythonDll is null)
+        if (pythonDllPath is null)
             throw new InvalidOperationException(
                 "No python DLL specified. Set CARLA_PYTHON_DLL user environment variable or pass it as a parameter.");
 
@@ -41,7 +41,7 @@ public static class Runtime
 
         if (!PythonEngine.IsInitialized)
         {
-            Python.Runtime.Runtime.PythonDLL = pythonDll;
+            Python.Runtime.Runtime.PythonDLL = pythonDllPath;
             PythonEngine.Initialize();
             PythonEngine.BeginAllowThreads();
         }

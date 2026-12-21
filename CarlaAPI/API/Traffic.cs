@@ -17,9 +17,6 @@ public class TrafficSign : Actor
     public TrafficSign() : base(Create("TrafficSign")) { }
 
     public BoundingBox? TriggerVolume => GetProperty<BoundingBox>("trigger_volume");
-
-    // New
-    public TrafficLight? AsTrafficLight => this is TrafficLight ? (TrafficLight)this : null;
 }
 
 public sealed class TrafficLight : TrafficSign

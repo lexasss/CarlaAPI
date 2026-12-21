@@ -1,6 +1,6 @@
 ﻿using Carla.API;
 
-namespace Carla.Helpers;
+namespace Carla.Extensions;
 
 public static class WorldExtension
 {
@@ -11,7 +11,7 @@ public static class WorldExtension
             get
             {
                 var actor501 = world.GetActor(501);
-                if (actor501 != null)
+                if (actor501 != null && actor501.TypeId == "vehicle.dreyevr.egovehicle")
                     return actor501;
 
                 var allActors = world.GetActors(Enumerable.Range(0, 1000));

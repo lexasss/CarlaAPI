@@ -1,6 +1,6 @@
 ﻿using Carla.API;
 
-namespace Carla.Helpers;
+namespace Carla.Extensions;
 
 public static class BlueprintLibraryExtension
 {

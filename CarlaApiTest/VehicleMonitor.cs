@@ -2,10 +2,10 @@
 
 internal static class VehicleMonitor
 {
-    public static void CheckDistance(Carla.API.Vehicle ego, Carla.API.Transform tesla)
+    public static void CheckDistance(Carla.API.Transform actor1, Carla.API.Transform actor2)
     {
         var area = CreateFrontVehicleSensorArea(_warningDistance);
-        bool isInsideArea = area.Contains(tesla.Location, ego.Transform);
+        bool isInsideArea = area.Contains(actor2.Location, actor1);
 
         //var distance = ego.Location.Distance(tesla.Location);
         //bool isInsideArea = distance < _warningDistance;
