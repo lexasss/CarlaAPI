@@ -7,14 +7,15 @@
     <Authors>Oleg Špakov</Authors>
     <Company>Tampere University</Company>
     <PackageId>Tuni.CarlaAPI</PackageId>
-    <Version>1.0.0</Version>
-    <Description>CARLA API wrapper for C#</Description>
+    <Version>0.1.0</Version>
+    <Description>CARLA Python API wrapper for C#</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/lexasss/CarlaAPI</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Copyright>2026 @ Oleg Špakov</Copyright>
   </PropertyGroup>
 
   <ItemGroup>

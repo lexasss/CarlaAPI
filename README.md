@@ -1,22 +1,25 @@
 # CARLA simulator Python API wrapper for C# .NET
 
-The package wraps CARLA classes listed below, but only little fraction of them and their methods were tested and proved functioning correctly.
+The package wraps CARLA's Python classes listed below.
+However, only a small fraction of them and their methods were tested and proved functioning correctly.
 
-The package primarily supports CARLA version 0.9.13. Support for higher versions is implemented using preprocessing directives: 
+The package primarily supports CARLA version 0.9.13. Support for higher versions can be enabled with preprocessing directives: 
 edit the `CarlaAPI` project file and uncomment all `<DefineConstants>CARLA_VERSION_XX_OR_GREATER</DefineConstants>` up to the version that must tbe supported.
 Note that possibly not all new class members in versions higher than 0.9.13 are defined yet.
 
-Note that Carla's Python API is not available if no network is available on the machine running the code.
+Also note that Carla's Python API is not available if no network is available on the machine running the code.
+
+Python.NET Nuget package is the only dependency. It must be of version 3.0.5, as higher versions do not support Python 3.7 which is required for CARLA 0.9.13.
 
 ## Usage
 
-Here is an example of
-- Carla's runtime initialization
-- loading a 'Town1' map
-- settings weather parameters
-- spawning a car
-- detecting short distance between the ego car and the spawned car
-- destroying the spawned car
+The following code demosgtrates how to
+- initialize Carla's runtime
+- load a 'Town01' map
+- set weather parameters
+- spawn a car
+- detect short distance between the ego car and the spawned car
+- destroy the spawned car
 
 ```c#
 using Carla.API;
@@ -218,9 +221,6 @@ internal static class VehicleMonitor
         var area = CreateFrontVehicleSensorArea(_warningDistance);
         bool isInsideArea = area.Contains(tesla.Location, ego.Transform);
 
-        //var distance = ego.Location.Distance(tesla.Location);
-        //bool isInsideArea = distance < _warningDistance;
-
         if (isInsideArea)
         {
             if (!_isWarningVisible)
@@ -382,7 +382,7 @@ internal static class VehicleMonitor
 
 ## Other notes
 
-There are few classes existing in the Python library but not visible in API docs. These were not wrapped in this library either.
+There are few classes existing in the Python library v0.9.13 but not visible in API docs. These were not wrapped in this package either.
 
 - ClientSideSensor
 - DReyeVREvent
