@@ -13,7 +13,7 @@ Python.NET Nuget package is the only dependency. It must be of version 3.0.5, as
 
 ## Usage
 
-The following code demosgtrates how to
+The following code demostrates how to
 - initialize Carla's runtime
 - load a 'Town01' map
 - set weather parameters
@@ -105,7 +105,7 @@ internal class CarlaApiUsageExample
             if (!Carla.Runtime.PythonVersion.StartsWith(Carla.Runtime.CarlaPythonVersion))  // does Python version match?
                 throw new Exception(
                     $"Carla requires Python version '{Carla.Runtime.CarlaPythonVersion}', " +
-                    "but the runtime was initilized with Python version '{Carla.Runtime.PythonVersion}'");
+                    $"but the runtime was initilized with Python version '{Carla.Runtime.PythonVersion}'");
 
             client = new Client(CARLA_IP, CARLA_PORT);
 

@@ -105,7 +105,7 @@ internal class Program
             if (!Carla.Runtime.PythonVersion.StartsWith(Carla.Runtime.CarlaPythonVersion))  // does Python version match?
                 throw new Exception(
                     $"Carla requires Python version '{Carla.Runtime.CarlaPythonVersion}', " +
-                    "but the runtime was initilized with Python version '{Carla.Runtime.PythonVersion}'");
+                    $"but the runtime was initilized with Python version '{Carla.Runtime.PythonVersion}'");
 
             client = new Carla.API.Client(CARLA_IP, CARLA_PORT);
 
