@@ -13,6 +13,8 @@ internal class Program
     static Carla.API.Vehicle? _egoCar;
     static int _teslaId = 0;
 
+    enum Lane { Same, Right, Left }
+
     static async Task Main(string[] args)
     {
         Console.WriteLine("CARLA wrapper test");
@@ -59,10 +61,12 @@ internal class Program
                 //SpawnStaticObjectsAroundEgoCar(ego, "barrel", 16, spawnedObjects);
                 //SpawnStaticObjectInFrontOfEgoCar(ego, "barrel", spawnedObjectIds);
 
-                var teslaBlueprint = _library.Cars.First(bp => bp.Id.Contains("tesla")); 
-                SpawnInFrontOfEgoCar(teslaBlueprint, 20, spawnedObjectIds);
-                _teslaId = spawnedObjectIds.LastOrDefault();
+                var teslaBlueprint = _library.Cars.First(bp => bp.Id.Contains("tesla"));
+                
+                //SpawnInFrontOfEgoCar(_egoCar, teslaBlueprint, 20, spawnedObjectIds);
+                Spawn(_egoCar, teslaBlueprint, Lane.Right, 10, spawnedObjectIds);
 
+                _teslaId = spawnedObjectIds.LastOrDefault();
                 EnableAutopilot(spawnedObjectIds);
             }
 
@@ -135,17 +139,20 @@ internal class Program
             Console.WriteLine($"{i++}: {map}");
         }
 
-        var key = Console.ReadKey().KeyChar;
-        int id = key - '1';
-        if (id >= 0 && id < maps.Length)
+        var key = Console.ReadKey(true);
+        if (key.Key != ConsoleKey.Escape)
         {
-            Console.Write($" -- Loading {maps[id]}... ");
-            client.LoadWorld(maps[id]);
-            Console.WriteLine("  done.");
-        }
-        else
-        {
-            Console.WriteLine($"\nInvalid map ID.");
+            int id = key.KeyChar - '1';
+            if (id >= 0 && id < maps.Length)
+            {
+                Console.Write($" -- Loading {maps[id]}... ");
+                client.LoadWorld(maps[id]);
+                Console.WriteLine("  done.");
+            }
+            else
+            {
+                Console.WriteLine($"\nInvalid map ID.");
+            }
         }
     }
 
@@ -159,17 +166,20 @@ internal class Program
             Console.WriteLine($"{i++}: {wp.Key}");
         }
 
-        var key = Console.ReadKey().KeyChar;
-        int id = key - '1';
-        if (id >= 0 && id < wps.Count)
+        var key = Console.ReadKey(true);
+        if (key.Key != ConsoleKey.Escape)
         {
-            var wpName = wps.Keys.ToArray()[id];
-            world.Weather = wps[wpName];
-            Console.WriteLine($". Weather is sets to `{wpName}`");
-        }
-        else
-        {
-            Console.WriteLine("\nInvalid weather ID.");
+            int id = key.KeyChar - '1';
+            if (id >= 0 && id < wps.Count)
+            {
+                var wpName = wps.Keys.ToArray()[id];
+                world.Weather = wps[wpName];
+                Console.WriteLine($". Weather is sets to `{wpName}`");
+            }
+            else
+            {
+                Console.WriteLine("\nInvalid weather ID.");
+            }
         }
     }
 
@@ -254,17 +264,19 @@ internal class Program
         ArgumentNullException.ThrowIfNull(_library);
 
         using var blueprint = _library.StaticObjects.First(abp => abp.Id.EndsWith($".{objectName}"));
-        SpawnInFrontOfEgoCar(blueprint, distance, spawnedObjectIds);
+        SpawnInFrontOfEgoCar(ego, blueprint, distance, spawnedObjectIds);
     }
 
     static void SpawnInFrontOfEgoCar(
+        Carla.API.Actor ego,
         Carla.API.ActorBlueprint blueprint,
         double distance,
         List<int> spawnedObjectIds)
     {
         ArgumentNullException.ThrowIfNull(_client);
+        ArgumentNullException.ThrowIfNull(_world);
 
-        using var egoTransform = _egoCar!.Transform;
+        using var egoTransform = ego.Transform;
 
         var angle = Math.PI * (egoTransform.Rotation.Yaw + 90) / 180;
         var objTransform = new Carla.API.Transform(
@@ -280,6 +292,54 @@ internal class Program
 
         var actorIds = HandleBatchResponses($"Spawning '{blueprint.Id}' in front of the EGO car", responses);
         spawnedObjectIds.AddRange(actorIds);
+    }
+
+    static void Spawn(
+        Carla.API.Actor ego,
+        Carla.API.ActorBlueprint blueprint,
+        Lane lane,
+        double distance,
+        List<int> spawnedObjectIds)
+    {
+        ArgumentNullException.ThrowIfNull(_client);
+        ArgumentNullException.ThrowIfNull(_world);
+
+        using var egoTransform = ego.Transform;
+
+        var waypoint = _world.Map.GetWaypoint(egoTransform.Location);
+        if (waypoint != null)
+        {
+            Console.WriteLine($"Current waypoint lane: {waypoint.LaneId}");
+
+            var waypoints = distance > 0
+                ? waypoint.Next(distance)
+                : waypoint.Previous(Math.Abs(distance));
+
+            foreach (Carla.API.Waypoint wp in waypoints)
+                Console.WriteLine($"Close waypoint lane: {wp.LaneId}");
+
+            waypoint = waypoints.FirstOrDefault();
+
+            if (lane == Lane.Right)
+                waypoint = waypoint?.RightLane;
+            else if (lane == Lane.Left)
+                waypoint = waypoint?.LeftLane;
+        }
+
+        if (waypoint != null)
+        {
+            Console.WriteLine($"Spawning waypoint lane: {waypoint.LaneId}");
+
+            var cmdSpawn = new Carla.API.Commands.SpawnActor(blueprint, waypoint.Transform);
+            var responses = _client.ApplyBatchSync([cmdSpawn]);
+
+            var actorIds = HandleBatchResponses($"Spawning '{blueprint.Id}' on the {lane} lane", responses);
+            spawnedObjectIds.AddRange(actorIds);
+        }
+        else
+        {
+            Console.WriteLine($"No waypoint is available to spawn '{blueprint.Id}' on the {lane} lane");
+        }
     }
 
     static void DestroyObjects(IEnumerable<int> spawnedObjectIds)
